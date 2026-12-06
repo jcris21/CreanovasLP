@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  html, body { margin: 0; padding: 0; background: #150F2E; }
+</style>
+<script>window.OM_SCENES = '[{"name":"Drift","dur":1,"desc":"Stars twinkle softly, scattered across the sky","nat":1.6},{"name":"Forming","dur":2.2,"desc":"Gold lines draw one by one, connecting stars into a rocket silhouette"},{"name":"Hold","dur":0.4,"desc":"The completed rocket outline glows steadily"},{"name":"Pulse","dur":3,"desc":"A soft light pulse travels once around the rocket outline","nat":1.6},{"name":"Fade","dur":1.6,"desc":"The gold lines and glow fade, stars return to normal","nat":1.4},{"name":"Rest","dur":0.3,"desc":"Stars twinkle alone, matching the opening for a seamless loop","nat":0.8}]';</script>
+<script>window.OM_PLAYBACK = '{"mode":"loop"}';</script>
+</helmet>
+<div style="position:fixed;inset:0;background:#150F2E;">
+  <x-import component-from-global-scope="CompositionStage" from="./animations-v3.jsx" width="1920" height="1080" bg="#150F2E" scenes="{{ OM_SCENES }}" playback="{{ OM_PLAYBACK }}" hint-size="100%,100%">
+    <x-import component-from-global-scope="RocketPiece" from="./rocket-piece.js" star-density="{{ starDensity }}" glow-intensity="{{ glowIntensity }}" line-color="{{ lineColor }}" hint-size="100%,100%"></x-import>
+  </x-import>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;starDensity&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:240,&quot;min&quot;:60,&quot;max&quot;:260,&quot;step&quot;:10,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Starfield&quot;},&quot;glowIntensity&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1.8,&quot;min&quot;:0.5,&quot;max&quot;:1.8,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Constellation&quot;},&quot;lineColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#FFC857&quot;,&quot;options&quot;:[&quot;#FFC857&quot;,&quot;#8FE3D9&quot;,&quot;#C9A6FF&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Constellation&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      OM_SCENES: window.OM_SCENES,
+      OM_PLAYBACK: window.OM_PLAYBACK,
+      starDensity: this.props.starDensity ?? 140,
+      glowIntensity: this.props.glowIntensity ?? 1,
+      lineColor: this.props.lineColor ?? '#FFC857',
+    };
+  }
+}
+
+</script>
+</body>
+</html>
