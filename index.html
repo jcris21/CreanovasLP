@@ -28,6 +28,13 @@
   a{color:#5EEAD4;}
   a:hover{color:#FFC857;}
   @media (max-width:760px){
+    .nav-link-extra{display:none !important;}
+  }
+  @media (max-width:640px){
+    .lesson-row{grid-template-columns:1fr !important;}
+    .lesson-row>div:last-child{order:-1;}
+  }
+  @media (max-width:760px){
     .nb-book{grid-template-columns:1fr !important;}
     .nb-rings{flex-direction:row !important;top:0 !important;bottom:auto !important;left:0 !important;right:0 !important;transform:none !important;width:auto !important;height:34px;justify-content:space-evenly;padding:0 12px !important;}
     .nb-rings span{width:15px !important;height:32px !important;transform:rotate(7deg) !important;background:linear-gradient(90deg,#FFFFFF 0%,#D8D3E4 30%,#8D86A4 62%,#6B6482 78%,#C2BCD2 100%) !important;}
@@ -215,10 +222,10 @@
         </div>
         <a href="#inicio" style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;text-decoration:none;color:#F5F1FF;margin-right:auto;">crea<span style="color:#FFC857;">nova</span></a>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <a href="#resultados" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Resultados</a>
-          <a href="#contenido" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Programa</a>
-          <a href="#testimonios" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Testimonios</a>
-          <a href="#faq" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">FAQ</a>
+          <a href="#resultados" class="nav-link-extra" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Resultados</a>
+          <a href="#contenido" class="nav-link-extra" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Programa</a>
+          <a href="#testimonios" class="nav-link-extra" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Testimonios</a>
+          <a href="#faq" class="nav-link-extra" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">FAQ</a>
           <a href="#oferta" style="font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:700;color:#2A1A00;text-decoration:none;background:linear-gradient(135deg,#FFC857,#FFB020);padding:7px 16px;border-radius:999px;white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 4px 12px rgba(255,200,87,.25);" style-hover="transform:translateY(-1px);box-shadow:0 6px 16px rgba(255,200,87,.35);" style-active="transform:translateY(0);">Inscríbete</a>
           <a href="https://inspire-canvas-spark.lovable.app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:700;color:#5EEAD4;text-decoration:none;border:1px solid #0F766E;padding:6px 14px;border-radius:999px;white-space:nowrap;transition:background .2s ease;" style-hover="background:rgba(94,234,212,.1);"><span style="width:8px;height:8px;border-radius:50%;background:#5EEAD4;box-shadow:0 0 6px 2px rgba(94,234,212,.7),0 0 16px 5px rgba(94,234,212,.3);animation:twinkle 1.6s ease-in-out infinite;flex:0 0 auto;"></span>Ver Creanovas en Vivo</a>
         </div>
