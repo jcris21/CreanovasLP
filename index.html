@@ -8,7 +8,7 @@
 <body>
 <x-dc>
 <helmet>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TVG9R52S"></script>
+<script async="" src="https://www.googletagmanager.com/gtm.js?id=GTM-TVG9R52S"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -21,6 +21,12 @@
   *{box-sizing:border-box;}
   body{margin:0;}
   @keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:.75;}}
+  @keyframes cnGalaxyDrift{0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.5;}50%{transform:translate3d(0,-14px,0) scale(1.06);opacity:.8;}}
+  @keyframes cnCstGlow{0%,100%{opacity:.22;}50%{opacity:.55;}}
+  .cn-galaxy{position:absolute;border-radius:50%;animation:cnGalaxyDrift var(--gd,16s) ease-in-out infinite;will-change:transform;}
+  .cn-cst{animation:cnCstGlow var(--cd,9s) ease-in-out infinite;}
+  @media (prefers-reduced-motion:reduce){.cn-galaxy,.cn-cst{animation:none;}}
+  section[data-reveal]:not(#inicio){content-visibility:auto;contain-intrinsic-size:auto 800px;}
   [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;}
   [data-reveal].is-visible{opacity:1;transform:translateY(0);}
   .bar-fill{height:6px;border-radius:3px;width:0;transition:width 1.1s cubic-bezier(.22,1,.36,1);}
@@ -220,13 +226,13 @@
         <div style="position:relative;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#FFC857,#FF6B6B);display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto;">🚀
           <span style="position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:#FFC857;box-shadow:0 0 8px 3px rgba(255,200,87,.6),0 0 20px 6px rgba(255,200,87,.25);animation:twinkle 2.4s ease-in-out infinite;"></span>
         </div>
-        <a href="#inicio" style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;text-decoration:none;color:#F5F1FF;margin-right:auto;">crea<span style="color:#FFC857;">nova</span></a>
+        <a href="#inicio" style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;text-decoration:none;color:#F5F1FF;margin-right:auto;">crea<span style="color:#FFC857;">novas</span></a>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <a href="#resultados" class="nav-link-extra" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Resultados</a>
           <a href="#contenido" class="nav-link-extra" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Programa</a>
           <a href="#testimonios" class="nav-link-extra" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Testimonios</a>
           <a href="#faq" class="nav-link-extra" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">FAQ</a>
-          <a href="#oferta" style="font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:700;color:#2A1A00;text-decoration:none;background:linear-gradient(135deg,#FFC857,#FFB020);padding:7px 16px;border-radius:999px;white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 4px 12px rgba(255,200,87,.25);" style-hover="transform:translateY(-1px);box-shadow:0 6px 16px rgba(255,200,87,.35);" style-active="transform:translateY(0);">Inscríbete</a>
+          <a href="#oferta" style="font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:700;color:#2A1A00;text-decoration:none;background:linear-gradient(135deg,#FFC857,#FFB020);padding:7px 16px;border-radius:999px;white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 4px 12px rgba(255,200,87,.25);" style-hover="transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,200,87,.55),0 0 24px rgba(255,200,87,.4);" style-active="transform:translateY(0);">Inscríbete</a>
           <a href="https://inspire-canvas-spark.lovable.app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:700;color:#5EEAD4;text-decoration:none;border:1px solid #0F766E;padding:6px 14px;border-radius:999px;white-space:nowrap;transition:background .2s ease;" style-hover="background:rgba(94,234,212,.1);"><span style="width:8px;height:8px;border-radius:50%;background:#5EEAD4;box-shadow:0 0 6px 2px rgba(94,234,212,.7),0 0 16px 5px rgba(94,234,212,.3);animation:twinkle 1.6s ease-in-out infinite;flex:0 0 auto;"></span>Ver Creanovas en Vivo</a>
         </div>
       </div>
@@ -238,6 +244,39 @@
         <x-import component-from-global-scope="CompositionStage" from="./animations-v3.jsx" width="1920" height="1080" bg="#150F2E" chromeless="true" scenes="{{ heroScenes }}" hint-size="100%,100%">
           <x-import component-from-global-scope="RocketPiece" from="./rocket-piece.js" star-density="180" glow-intensity="1.3" line-color="#FFC857" hint-size="100%,100%"></x-import>
         </x-import>
+      </div>
+      <div aria-hidden="true" style="position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
+        <div class="cn-galaxy" style="--gd:19s;top:8%;left:6%;width:300px;height:200px;background:radial-gradient(ellipse at center,rgba(192,132,252,.22),rgba(138,8,171,.08) 38%,transparent 62%);"></div>
+        <div class="cn-galaxy" style="--gd:23s;top:48%;right:4%;width:340px;height:220px;background:radial-gradient(ellipse at center,rgba(94,234,212,.16),rgba(45,160,180,.07) 38%,transparent 62%);animation-delay:-6s;"></div>
+        <div class="cn-galaxy" style="--gd:27s;bottom:2%;left:28%;width:420px;height:180px;background:radial-gradient(ellipse at center,rgba(255,200,87,.12),rgba(255,107,107,.05) 38%,transparent 64%);animation-delay:-11s;"></div>
+        <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;">
+          <g class="cn-cst" style="--cd:11s;" fill="none" stroke="#C084FC" stroke-width="1" stroke-linecap="round">
+            <path d="M90 120 L148 92 L206 128 L188 190 L120 182 Z"></path>
+            <path d="M206 128 L268 104"></path>
+          </g>
+          <g class="cn-cst" style="--cd:11s;" fill="#F5F1FF">
+            <circle cx="90" cy="120" r="2"></circle><circle cx="148" cy="92" r="2.4"></circle><circle cx="206" cy="128" r="1.8"></circle><circle cx="188" cy="190" r="2"></circle><circle cx="120" cy="182" r="1.6"></circle><circle cx="268" cy="104" r="1.6"></circle>
+          </g>
+          <g class="cn-cst" style="--cd:14s;animation-delay:-4s;" fill="none" stroke="#5EEAD4" stroke-width="1" stroke-linecap="round">
+            <path d="M960 500 L1024 462 L1092 492 L1070 560"></path>
+            <path d="M1024 462 L1012 398"></path>
+          </g>
+          <g class="cn-cst" style="--cd:14s;animation-delay:-4s;" fill="#F5F1FF">
+            <circle cx="960" cy="500" r="1.8"></circle><circle cx="1024" cy="462" r="2.4"></circle><circle cx="1092" cy="492" r="1.8"></circle><circle cx="1070" cy="560" r="1.6"></circle><circle cx="1012" cy="398" r="2"></circle>
+          </g>
+          <g class="cn-cst" style="--cd:13s;animation-delay:-8s;" fill="none" stroke="#FFC857" stroke-width="1" stroke-linecap="round">
+            <path d="M300 606 L362 572 L430 596 L472 548"></path>
+          </g>
+          <g class="cn-cst" style="--cd:13s;animation-delay:-8s;" fill="#F5F1FF">
+            <circle cx="300" cy="606" r="1.6"></circle><circle cx="362" cy="572" r="2.2"></circle><circle cx="430" cy="596" r="1.6"></circle><circle cx="472" cy="548" r="2"></circle>
+          </g>
+          <g class="cn-cst" style="--cd:16s;animation-delay:-2s;" fill="none" stroke="#C084FC" stroke-width="1" stroke-linecap="round">
+            <path d="M880 112 L944 140 L1002 108 L1058 146"></path>
+          </g>
+          <g class="cn-cst" style="--cd:16s;animation-delay:-2s;" fill="#F5F1FF">
+            <circle cx="880" cy="112" r="1.6"></circle><circle cx="944" cy="140" r="2"></circle><circle cx="1002" cy="108" r="1.8"></circle><circle cx="1058" cy="146" r="1.6"></circle>
+          </g>
+        </svg>
       </div>
       <div data-hero-side="" aria-hidden="true" style="position:absolute;top:70px;right:max(24px,calc(50% - 600px));width:180px;height:300px;z-index:0;pointer-events:none;opacity:.8;">
         <svg viewBox="0 0 180 300" width="180" height="300" style="overflow:visible;">
@@ -266,15 +305,15 @@
         </svg>
       </div>
       <div style="position:relative;z-index:1;max-width:720px;margin:0 auto;padding:52px 24px 40px;text-align:center;">
-      <div style="display:inline-flex;align-items:center;gap:6px;background:#2B2153;border:1px solid #3C3168;color:#FFC857;font-family:'Baloo 2',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;padding:6px 14px;border-radius:999px;margin-bottom:22px;">CreaNova</div>
+      <div style="display:inline-flex;align-items:center;gap:6px;background:#2B2153;border:1px solid #3C3168;color:#FFC857;font-family:'Baloo 2',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;padding:6px 14px;border-radius:999px;margin-bottom:22px;">CreaNovas</div>
       <h1 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.16;margin:0 0 18px;text-wrap:pretty;">Tu hijo ya sabe usar tecnología. Ahora enséñale a construir el futuro con ella.</h1>
-      <p style="color:#B4A9DE;font-size:17px;line-height:1.65;max-width:600px;margin:0 auto 28px;text-wrap:pretty;">En 5 módulos, tu hij@ desbloquea su potencial como tecnoemprendedor social: identifica un problema de su comunidad que le importe, da forma a su primera solución con apoyo de herramientas de IA, y la defiende con confianza — sin memorizar teoría de negocios.</p>
+      <p style="color:#B4A9DE;font-size:17px;line-height:1.65;max-width:600px;margin:0 auto 28px;text-wrap:pretty;">Desbloqueamos su potencial como creador de soluciones mediante habilidades de tecnoemprendimiento social&nbsp;</p>
       <div style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(255,200,87,.14),rgba(94,234,212,.08));border:1px solid #3C3168;border-radius:16px;padding:12px 18px;margin:0 0 28px;text-align:left;max-width:480px;">
         <span style="font-size:22px;">🏆</span>
-        <span style="font-size:14px;line-height:1.4;"><strong style="font-family: &quot;Baloo 2&quot;, sans-serif;">Finalista Global Technovation 2025.</strong><br><span style="color: rgb(180, 169, 222);">La metodología detrás de un caso de éxito real</span></span>
+        <span style="font-size:14px;line-height:1.4;"><strong style="font-family: &quot;Baloo 2&quot;, sans-serif;">De la mano de una Finalista Concurso Global .</strong><br><span style="color: rgb(180, 169, 222);">La metodología detrás de su caso de éxito real</span></span>
       </div>
       <div>
-        <a href="https://pay.hotmart.com/Q108125564Y?checkoutMode=10&amp;bid=1794104083961" target="_blank" rel="noopener" style="display:inline-block;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:17px;color:#2A1A00;background:linear-gradient(135deg,#FFC857,#FFB020);padding:16px 32px;border-radius:14px;text-decoration:none;box-shadow:0 10px 24px rgba(255,200,87,.25);transition:transform .15s ease, box-shadow .15s ease;" style-hover="transform:translateY(-2px);box-shadow:0 14px 30px rgba(255,200,87,.35);" style-active="transform:translateY(0);">Quiero que mi hijo/a construya, no solo consuma →</a>
+        <a href="https://pay.hotmart.com/Q108125564Y?offDiscount=OFERTA-FUNDADOR26&amp;bid=1796672107815" target="_blank" rel="noopener" style="display:inline-block;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:17px;color:#2A1A00;background:linear-gradient(135deg,#FFC857,#FFB020);padding:16px 32px;border-radius:14px;text-decoration:none;box-shadow:0 10px 24px rgba(255,200,87,.25);transition:transform .15s ease, box-shadow .15s ease;" style-hover="transform:translateY(-2px);box-shadow:0 18px 44px rgba(255,200,87,.6),0 0 60px rgba(255,200,87,.45);" style-active="transform:translateY(0);">Quiero que mi hijo/a construya, no solo consuma →</a>
       </div>
       <p style="color:#8579B0;font-size:13px;margin-top:14px;">Acceso inmediato al Tópico 0 · Precio Fundador · Para hacer en familia</p>
       </div>
@@ -282,7 +321,8 @@
 
     <!-- 2. VIDEO -->
     <section data-reveal="" style="max-width:760px;margin:0 auto;padding:32px 24px;">
-      <div style="position:relative;border-radius:24px;overflow:hidden;background:#211A42;border:1px solid #3C3168;aspect-ratio:16/9;box-shadow:0 20px 50px rgba(6,3,20,.45);">
+      <div style="position:relative;border-radius:24px;background:#211A42;border:1px solid #3C3168;aspect-ratio:16/9;box-shadow:0 20px 50px rgba(6,3,20,.45);">
+        <div style="position:absolute;inset:0;border-radius:24px;overflow:hidden;">
         <sc-if value="{{ heroVideoPlaying }}" hint-placeholder-val="{{ false }}">
           <iframe src="https://www.youtube-nocookie.com/embed/r8YwOVQ_CIk?autoplay=1&amp;rel=0&amp;playsinline=1" title="Video CreaNova" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
         </sc-if>
@@ -293,6 +333,7 @@
             <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#FFC857,#FFB020);color:#2A1A00;display:flex;align-items:center;justify-content:center;font-size:28px;padding-left:5px;box-shadow:0 12px 34px rgba(255,200,87,.4);transition:transform .2s ease;">▶</span>
           </div>
         </sc-if>
+        </div>
       </div>
       
     </section>
@@ -1031,7 +1072,7 @@
                 <div style="position:relative;border-radius:12px;overflow:hidden;background:#150F2E;border:1px solid #3C3168;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:8px;opacity:.55;">
                   <div style="width:32px;height:32px;border-radius:50%;background:#3C3168;color:#8579B0;display:flex;align-items:center;justify-content:center;font-size:14px;">🔒</div>
                 </div>
-                <a href="https://pay.hotmart.com/Q108125564Y?checkoutMode=10&amp;bid=1794104083961" target="_blank" rel="noopener" style="display:block;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;color:#F5F1FF;background:#362965;border:1px solid #4A3B80;padding:9px;border-radius:9px;text-decoration:none;">🔒 Libera tu acceso hoy</a>
+                <a href="https://pay.hotmart.com/Q108125564Y?offDiscount=OFERTA-FUNDADOR26&amp;bid=1796672107815" target="_blank" rel="noopener" style="display:block;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;color:#F5F1FF;background:#362965;border:1px solid #4A3B80;padding:9px;border-radius:9px;text-decoration:none;">🔒 Libera tu acceso hoy</a>
               </div>
             </div>
 
@@ -1051,7 +1092,7 @@
                 <div style="position:relative;border-radius:12px;overflow:hidden;background:#150F2E;border:1px solid #3C3168;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:8px;opacity:.55;">
                   <div style="width:32px;height:32px;border-radius:50%;background:#3C3168;color:#8579B0;display:flex;align-items:center;justify-content:center;font-size:14px;">🔒</div>
                 </div>
-                <a href="https://pay.hotmart.com/Q108125564Y?checkoutMode=10&amp;bid=1794104083961" target="_blank" rel="noopener" style="display:block;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;color:#F5F1FF;background:#362965;border:1px solid #4A3B80;padding:9px;border-radius:9px;text-decoration:none;">🔒 Libera tu acceso hoy</a>
+                <a href="https://pay.hotmart.com/Q108125564Y?offDiscount=OFERTA-FUNDADOR26&amp;bid=1796672107815" target="_blank" rel="noopener" style="display:block;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;color:#F5F1FF;background:#362965;border:1px solid #4A3B80;padding:9px;border-radius:9px;text-decoration:none;">🔒 Libera tu acceso hoy</a>
               </div>
             </div>
 
@@ -1071,7 +1112,7 @@
                 <div style="position:relative;border-radius:12px;overflow:hidden;background:#150F2E;border:1px solid #3C3168;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:8px;opacity:.55;">
                   <div style="width:32px;height:32px;border-radius:50%;background:#3C3168;color:#8579B0;display:flex;align-items:center;justify-content:center;font-size:14px;">🔒</div>
                 </div>
-                <a href="https://pay.hotmart.com/Q108125564Y?checkoutMode=10&amp;bid=1794104083961" target="_blank" rel="noopener" style="display:block;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;color:#F5F1FF;background:#362965;border:1px solid #4A3B80;padding:9px;border-radius:9px;text-decoration:none;">🔒 Libera tu acceso hoy</a>
+                <a href="https://pay.hotmart.com/Q108125564Y?offDiscount=OFERTA-FUNDADOR26&amp;bid=1796672107815" target="_blank" rel="noopener" style="display:block;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;color:#F5F1FF;background:#362965;border:1px solid #4A3B80;padding:9px;border-radius:9px;text-decoration:none;">🔒 Libera tu acceso hoy</a>
               </div>
             </div>
 
@@ -1091,7 +1132,7 @@
                 <div style="position:relative;border-radius:12px;overflow:hidden;background:#150F2E;border:1px solid #3C3168;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:8px;opacity:.55;">
                   <div style="width:32px;height:32px;border-radius:50%;background:#3C3168;color:#8579B0;display:flex;align-items:center;justify-content:center;font-size:14px;">🔒</div>
                 </div>
-                <a href="https://pay.hotmart.com/Q108125564Y?checkoutMode=10&amp;bid=1794104083961" target="_blank" rel="noopener" style="display:block;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;color:#F5F1FF;background:#362965;border:1px solid #4A3B80;padding:9px;border-radius:9px;text-decoration:none;">🔒 Libera tu acceso hoy</a>
+                <a href="https://pay.hotmart.com/Q108125564Y?offDiscount=OFERTA-FUNDADOR26&amp;bid=1796672107815" target="_blank" rel="noopener" style="display:block;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;color:#F5F1FF;background:#362965;border:1px solid #4A3B80;padding:9px;border-radius:9px;text-decoration:none;">🔒 Libera tu acceso hoy</a>
               </div>
             </div>
 
@@ -1111,7 +1152,7 @@
                 <div style="position:relative;border-radius:12px;overflow:hidden;background:#150F2E;border:1px solid #3C3168;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:8px;opacity:.55;">
                   <div style="width:32px;height:32px;border-radius:50%;background:#3C3168;color:#8579B0;display:flex;align-items:center;justify-content:center;font-size:14px;">🔒</div>
                 </div>
-                <a href="https://pay.hotmart.com/Q108125564Y?checkoutMode=10&amp;bid=1794104083961" target="_blank" rel="noopener" style="display:block;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;color:#F5F1FF;background:#362965;border:1px solid #4A3B80;padding:9px;border-radius:9px;text-decoration:none;">🔒 Libera tu acceso hoy</a>
+                <a href="https://pay.hotmart.com/Q108125564Y?offDiscount=OFERTA-FUNDADOR26&amp;bid=1796672107815" target="_blank" rel="noopener" style="display:block;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;color:#F5F1FF;background:#362965;border:1px solid #4A3B80;padding:9px;border-radius:9px;text-decoration:none;">🔒 Libera tu acceso hoy</a>
               </div>
             </div>
 
@@ -1573,7 +1614,7 @@
         </div>
 
         <div style="margin-top:14px;">
-          <a href="https://pay.hotmart.com/Q108125564Y?checkoutMode=10&amp;bid=1794104083961" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:16px;color:#2A1A00;background:linear-gradient(135deg,#FFC857,#FFB020);padding:15px 24px;border-radius:14px;text-decoration:none;box-shadow:0 10px 24px rgba(255,200,87,.25);transition:transform .15s ease, box-shadow .15s ease;margin-bottom:16px;" style-hover="transform:translateY(-2px);box-shadow:0 14px 30px rgba(255,200,87,.35);" style-active="transform:translateY(0);">🛒 Quiero Acceso para mi hijo/a</a>
+          <a href="https://pay.hotmart.com/Q108125564Y?offDiscount=OFERTA-FUNDADOR26&amp;bid=1796672107815" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:16px;color:#2A1A00;background:linear-gradient(135deg,#FFC857,#FFB020);padding:15px 24px;border-radius:14px;text-decoration:none;box-shadow:0 10px 24px rgba(255,200,87,.25);transition:transform .15s ease, box-shadow .15s ease;margin-bottom:16px;" style-hover="transform:translateY(-2px);box-shadow:0 18px 44px rgba(255,200,87,.6),0 0 60px rgba(255,200,87,.45);" style-active="transform:translateY(0);">🛒 Quiero Acceso para mi hijo/a</a>
           <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;">
             <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:17px;border-radius:4px;background:#5EEAD4;color:#0F2B27;font-size:11px;">💳</span>
             <p style="margin:0;font-size:13.5px;color:#5EEAD4;text-align:center;font-weight:700;">Se acepta pago en cuotas sin tarifas (Meses Sin Intereses)</p>
@@ -1635,7 +1676,7 @@
       </div>
 
       <div style="text-align:center;">
-        <a href="https://pay.hotmart.com/Q108125564Y?checkoutMode=10&amp;bid=1794104083961" target="_blank" rel="noopener" style="display:inline-block;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:17px;color:#2A1A00;background:linear-gradient(135deg,#FFC857,#FFB020);padding:16px 32px;border-radius:14px;text-decoration:none;box-shadow:0 10px 24px rgba(255,200,87,.25);transition:transform .15s ease, box-shadow .15s ease;" style-hover="transform:translateY(-2px);box-shadow:0 14px 30px rgba(255,200,87,.35);" style-active="transform:translateY(0);">Quiero el Acceso Fundador para mi hijo/a por $27 →</a>
+        <a href="https://pay.hotmart.com/Q108125564Y?offDiscount=OFERTA-FUNDADOR26&amp;bid=1796672107815" target="_blank" rel="noopener" style="display:inline-block;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:17px;color:#2A1A00;background:linear-gradient(135deg,#FFC857,#FFB020);padding:16px 32px;border-radius:14px;text-decoration:none;box-shadow:0 10px 24px rgba(255,200,87,.25);transition:transform .15s ease, box-shadow .15s ease;" style-hover="transform:translateY(-2px);box-shadow:0 18px 44px rgba(255,200,87,.6),0 0 60px rgba(255,200,87,.45);" style-active="transform:translateY(0);">Quiero el Acceso Fundador para mi hijo/a por $27 →</a>
         <div style="display:inline-flex;align-items:center;gap:10px;background:#0B0D0F;border:1px solid #241C45;border-radius:999px;padding:8px 16px 8px 14px;margin-top:16px;">
           <div style="text-align:center;line-height:1.1;">
             <div style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;color:#FFFFFF;">4.9</div>
@@ -1754,7 +1795,7 @@
         <p style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:19px;color:#FFC857;margin:0 0 14px;">Toda gran estrella comienza con una chispa.</p>
         <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(32px,5.4vw,52px);line-height:1.08;color:#FFFFFF;margin:0 0 18px;text-wrap:pretty;text-shadow:0 0 40px rgba(255,200,87,.25);">¿Y si la próxima Nova fuera tu hij@?</h2>
         <p style="color:#D9D1F5;font-size:17px;line-height:1.65;max-width:520px;margin:0 auto 32px;text-wrap:pretty;">Ayúdale a descubrir su potencial, crear con IA y transformar sus ideas en proyectos con propósito.</p>
-        <a href="https://pay.hotmart.com/Q108125564Y?checkoutMode=10&amp;bid=1794104083961" target="_blank" rel="noopener" style="display:inline-block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;letter-spacing:.04em;color:#2A1A00;background:linear-gradient(135deg,#FFC857,#FFB020);padding:17px 34px;border-radius:999px;text-decoration:none;box-shadow:0 12px 32px rgba(255,200,87,.35),0 0 60px rgba(138,8,171,.35);transition:transform .15s ease, box-shadow .15s ease;" style-hover="transform:translateY(-2px);box-shadow:0 16px 38px rgba(255,200,87,.45),0 0 70px rgba(138,8,171,.45);" style-active="transform:scale(.97);">QUIERO IMPULSAR SU POTENCIAL →</a>
+        <a href="https://pay.hotmart.com/Q108125564Y?offDiscount=OFERTA-FUNDADOR26&amp;bid=1796672107815" target="_blank" rel="noopener" style="display:inline-block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;letter-spacing:.04em;color:#2A1A00;background:linear-gradient(135deg,#FFC857,#FFB020);padding:17px 34px;border-radius:999px;text-decoration:none;box-shadow:0 12px 32px rgba(255,200,87,.35),0 0 60px rgba(138,8,171,.35);transition:transform .15s ease, box-shadow .15s ease;" style-hover="transform:translateY(-2px);box-shadow:0 20px 50px rgba(255,200,87,.65),0 0 90px rgba(255,200,87,.5),0 0 60px rgba(138,8,171,.55);" style-active="transform:scale(.97);">QUIERO IMPULSAR SU POTENCIAL →</a>
         <p style="color:#8579B0;font-size:13px;margin-top:18px;">Garantía de 7 días + Garantía Fundador · Acceso inmediato al Tópico 0 · Familia Fundadora CreaNova</p>
       </div>
     </section>
@@ -1800,7 +1841,7 @@ class Component extends DCLogic {
 
   constructor(props) {
     super(props);
-    this._stars = Array.from({ length: 50 }, () => ({
+    this._stars = Array.from({ length: 28 }, () => ({
       top: (Math.random() * 100).toFixed(1),
       left: (Math.random() * 100).toFixed(1),
       size: (Math.random() * 2 + 1).toFixed(1),
