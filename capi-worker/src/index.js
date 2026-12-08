@@ -51,12 +51,19 @@ async function handleTrack(request, env) {
   const clientUa = request.headers.get('User-Agent') || undefined;
 
   // Stash this browser session so the eventual Hotmart Purchase webhook can find it via `sck`.
+  // Wrapped in try/catch: the free KV plan caps writes at 1,000/day — if that's ever exceeded
+  // (e.g. a traffic spike), we'd rather still send the InitiateCheckout event below than fail
+  // the whole request over a KV quota error.
   if (env.CAPI_KV) {
-    await env.CAPI_KV.put(
-      `checkout:${external_id}`,
-      JSON.stringify({ fbc, fbp, client_ip_address: clientIp, client_user_agent: clientUa, event_source_url, ts: Date.now() }),
-      { expirationTtl: CHECKOUT_TTL_SECONDS }
-    );
+    try {
+      await env.CAPI_KV.put(
+        `checkout:${external_id}`,
+        JSON.stringify({ fbc, fbp, client_ip_address: clientIp, client_user_agent: clientUa, event_source_url, ts: Date.now() }),
+        { expirationTtl: CHECKOUT_TTL_SECONDS }
+      );
+    } catch (err) {
+      console.error('KV put failed (/track) — continuing without stored correlation:', err);
+    }
   }
 
   try {
@@ -116,8 +123,12 @@ async function handleHotmart(request, env) {
   const externalId = getExternalId(payload);
   let stored = null;
   if (externalId && env.CAPI_KV) {
-    const raw = await env.CAPI_KV.get(`checkout:${externalId}`);
-    if (raw) stored = JSON.parse(raw);
+    try {
+      const raw = await env.CAPI_KV.get(`checkout:${externalId}`);
+      if (raw) stored = JSON.parse(raw);
+    } catch (err) {
+      console.error('KV get failed (/hotmart) — sending Purchase without browser correlation:', err);
+    }
   }
 
   const userData = {
