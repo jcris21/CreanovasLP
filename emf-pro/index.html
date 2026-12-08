@@ -21,7 +21,7 @@
     <p class="lead">Este cuestionario lo responde tu hija, sola. Lo que ella piensa de verdad es lo que más ayuda; no hay respuestas que corregir.</p>
 
     <div id="a-1">
-      <label class="field" for="code">Código de acceso <span class="hint">(el mismo para todas las familias inscritas; lo recibiste por correo)</span></label>
+      <label class="field" for="code">Tu código personal <span class="hint">(no lo compartas con nadie ajeno a tu familia)</span></label>
       <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Escribe o pega el código">
       <p class="okline" id="code-ok" role="status" hidden>✓ Código válido</p>
       <p class="err" id="e-code" role="alert"></p>
@@ -65,7 +65,7 @@
       </div>
 
       <fieldset id="slot-wrap" style="border:0;padding:0;margin:0" hidden>
-        <legend class="field" style="padding:0">¿Qué hija va a responder?</legend>
+        <legend class="field" style="padding:0">¿Qué hij@ va a responder?</legend>
         <div class="choices" id="slot-list"></div>
       </fieldset>
       <p class="note" id="fase-note"></p>
@@ -73,10 +73,10 @@
       <p class="note" id="rec-wrap" hidden><button class="link" id="b-recover" type="button">¿Se borró el navegador? Intentar recuperar el inicio</button> <span id="rec-msg"></span></p>
 
       <fieldset style="border:0;padding:0;margin:0">
-        <legend class="field" style="padding:0">¿Quién va a responder?</legend>
+        <legend class="field" style="padding:0">Quién responde</legend>
         <div class="choices row">
-          <label class="choice"><input type="radio" name="genero" value="f"><span class="box">Una niña</span></label>
-          <label class="choice"><input type="radio" name="genero" value="m"><span class="box">Un niño</span></label>
+          <label class="choice"><input type="radio" name="genero" value="f" aria-label="Niña"><span class="box gbox f"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22M8.5 18.5h7"/></svg><span class="gcap">Niña</span></span></label>
+          <label class="choice"><input type="radio" name="genero" value="m" aria-label="Niño"><span class="box gbox m"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/></svg><span class="gcap">Niño</span></span></label>
         </div>
         <p class="note">Lo usamos solo para escribir bien el reporte (ella o él). No cambia las preguntas ni el resultado.</p>
       </fieldset>
@@ -84,7 +84,7 @@
       <fieldset style="border:0;padding:0;margin:0">
         <legend class="field" style="padding:0">¿De quién es este dispositivo?</legend>
         <div class="choices row">
-          <label class="choice"><input type="radio" name="dispositivo" value="hija"><span class="box">De ella</span></label>
+          <label class="choice"><input type="radio" name="dispositivo" value="hija"><span class="box">De mi hij@</span></label>
           <label class="choice"><input type="radio" name="dispositivo" value="adulto"><span class="box">Mío (adulto)</span></label>
           <label class="choice"><input type="radio" name="dispositivo" value="compartido"><span class="box">Compartido</span></label>
         </div>
@@ -271,7 +271,7 @@
 
   function setAdultStep(step) { $("a-1").hidden = step !== 1; $("a-2").hidden = step !== 2; var f = step === 1 ? ($("email-block").hidden ? $("code") : $("email")) : $("a-ok"); if (step === 2) f.tabIndex = -1; f.focus({ preventScroll: true }); }
   function slotNum(slot) { return slot.replace("H", ""); }
-  function slotLabel(h) { return "Hija " + slotNum(h.slot) + " · " + (F.nextFase(h) === "pre" ? "falta el inicio" : F.nextFase(h) === "post" ? "falta el final" : "ya completó ambas"); }
+  function slotLabel(h) { return "Hij@ " + slotNum(h.slot) + " · " + (F.nextFase(h) === "pre" ? "falta el inicio" : F.nextFase(h) === "post" ? "falta el final" : "ya completó ambas"); }
   function updateFaseNote() {
     var n = $("fase-note"), v = radio("slot"); if (!ACCESS) return;
     if (!v) { n.textContent = ""; return; }
@@ -374,10 +374,10 @@
     var err = $("e-adult"); err.textContent = "";
     if (!ACCESS) { setAdultStep(1); return; }
     var slot = radio("slot");
-    if (!slot) { err.textContent = "Elige qué hija va a responder."; return; }
+    if (!slot) { err.textContent = "Elige qué hij@ va a responder."; return; }
     var h = ACCESS.hijas.filter(function (x) { return x.slot === slot; })[0], fase = F.nextFase(h);
     if (isLocal() && !h.pre && !h.post && $("c-final").checked) fase = "post";
-    if (fase === "completo") { err.textContent = "Esa hija ya completó el inicio y el final."; return; }
+    if (fase === "completo") { err.textContent = "Ese hij@ ya completó el inicio y el final."; return; }
     if (!$("confirm-wrap").hidden) {
       var e2 = F.normalizeEmail($("email2").value);
       if (!e2 || e2.key !== S.email.key) { err.textContent = "Los dos correos no coinciden. Revísalos."; return; }

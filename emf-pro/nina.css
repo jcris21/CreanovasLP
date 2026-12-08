@@ -76,6 +76,12 @@ input[type=email]:focus-visible{outline:none;border-color:var(--spark);box-shado
 input[readonly]{opacity:.7}
 .gwrap{margin-top:14px;text-align:center}.gwrap .or{color:var(--faint);font-size:13px;margin-bottom:8px}#g-btn{display:flex;justify-content:center}
 .verified{background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.3);color:var(--teal);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.choice span.box.gbox{flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 10px;text-align:center}
+.gbox .gcap{font-size:13px;color:var(--muted)}
+.gbox.f svg{color:#ff7eb6}.gbox.m svg{color:#6cc8ff}
+.choice input:checked+span.box.gbox.f{border-color:#ff7eb6;background:rgba(255,126,182,.16)}
+.choice input:checked+span.box.gbox.m{border-color:#6cc8ff;background:rgba(108,200,255,.16)}
+.choice input:focus-visible+span.box.gbox{outline:3px solid var(--teal);outline-offset:2px}
 .choice input:disabled+span.box{opacity:.5;cursor:not-allowed}
 .link.back{margin-top:10px}
 .okline{color:var(--teal);font-size:14px;margin:8px 0 0}
