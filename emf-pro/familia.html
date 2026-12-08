@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Creanova · Reporte familiar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="familia.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><div class="brand-mark" aria-hidden="true">🚀</div><div class="brand-name">crea<em>nova</em></div></div>
+  <div class="demo" id="demo" hidden>Modo demostración: se leen los datos guardados en este navegador. <button type="button" id="b-seed">Cargar familia de ejemplo</button></div>
+
+  <section class="panel" id="p-code" hidden>
+    <h1>Reporte familiar</h1>
+    <p class="lead" id="msg">Para ver los reportes, entra con tu código de acceso y tu correo.</p>
+    <a class="btn" id="a-enter" href="./?v=hijos" style="display:inline-block;text-decoration:none">Entrar</a>
+    <p class="privacy">Este reporte muestra fortalezas y áreas de entrenamiento por área. No incluye lo que respondió tu hija o hijo en cada pregunta, no es una nota y no es un diagnóstico.</p>
+  </section>
+
+  <div id="out" aria-live="polite"></div>
+</main>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="auth.js"></script>
+<script src="radar.js"></script>
+<script src="report_api.js"></script>
+<script src="retos.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CFG = window.FMRA_CONFIG, F = window.FMRA, D = window.FMRA_DATA;
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var DEMO_KEY = FMRA_REPORT.KEYS.db, DEMO_FAM = FMRA_REPORT.KEYS.fam;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  /* ---------- Datos ---------- */
+  // Sin enlaces por correo: el adulto entró en la página de entrada (index.html) con código + correo y eligió la hija o hijo.
+  // Esta página lee esa sesión y pide al servidor el registro de ESA hija o hijo (action "report").
+  var SESS_KEY = "fmra_session";
+  function ssGet(k) { try { var v = sessionStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  $("b-seed").addEventListener("click", function () {
+    var raw = function (a) { var o = {}; D.DIMENSIONS.forEach(function (d, i) { o[d.id] = a[i]; }); return o; };
+    var tot = function (a) { return a.reduce(function (s, x) { return s + x; }, 0); };
+    var preA = [7, 6, 5, 8, 6, 7, 7, 6, 7, 8], postA = [9, 8, 7, 9, 6, 9, 8, 7, 8, 10], preB = [9, 7, 6, 8, 9, 7, 8, 8, 9, 10];
+    var db = lsGet(DEMO_KEY, {});
+    db["CN-D3M234-H1"] = { pre: { dims: raw(preA), total_raw: tot(preA), acomp: "sola", variant: "v10", genero: "f", ts: "2026-11-02T15:00:00Z" },
+                           post: { dims: raw(postA), total_raw: tot(postA), acomp: "cerca", variant: "v10", genero: "f", ts: "2026-11-23T15:00:00Z" } };
+    db["CN-D3M234-H2"] = { pre: { dims: raw(preB), total_raw: tot(preB), acomp: "sola", variant: "v13", genero: "m", ts: "2026-11-02T16:00:00Z" }, post: null };
+    lsSet(DEMO_KEY, db);
+    var fam = lsGet(DEMO_FAM, {}); fam["demo@creanova.test"] = { email: "demo@creanova.test", family_id: "CN-D3M234" }; lsSet(DEMO_FAM, fam);
+    ssSet(SESS_KEY, { code: "", email: "demo@creanova.test", slot: params.get("slot") === "H2" ? "H2" : "H1" }); load();
+  });
+
+  /* ---------- Render ---------- */
+  var ZONE_SIZE = [3, 3, 2, 2]; // raw 3-5, 6-8, 9-10, 11-12
+  function markerLeft(raw) {
+    var z = F.stateOf(raw), zi = { ent: 0, con: 1, fue: 2, sup: 3 }[z], start = [3, 6, 9, 11][zi];
+    return (zi * 25 + ((raw - start + 0.5) / ZONE_SIZE[zi]) * 25).toFixed(1) + "%";
+  }
+  var CHIP = { crecio: "Creció", estable: "Estable", atencion: "Para conversar", techo: "En su máximo" };
+
+  function renderChild(ch, family) {
+    var key = family + "-" + ch.slot;
+    var pre = ch.pre, post = ch.post, now = post || pre;
+    var g = ch.genero || (now && now.genero) || "f"; // lo indicó el adulto al empezar; si falta, queda el texto base
+    var sPre = pre ? F.summarizeRaw(pre.dims) : null, sNow = F.summarizeRaw(now.dims);
+    var cmp = (pre && post) ? F.compare(pre, post) : null;
+    var cmpBy = {}; if (cmp) cmp.dims.forEach(function (x) { cmpBy[x.id] = x; });
+
+    var art = el("article", "panel");
+    var head = el("div", "child-head");
+    var name = document.createElement("input"); name.type = "text"; name.maxLength = 40; name.setAttribute("aria-label", F.gen("Nombre de tu hija (solo se guarda en este dispositivo)", g));
+    name.placeholder = F.gen("Hija ", g) + ch.slot.replace("H", ""); try { name.value = localStorage.getItem("fmra_label_" + key) || ""; } catch (e) {}
+    name.addEventListener("input", function () { try { localStorage.setItem("fmra_label_" + key, name.value); } catch (e) {} });
+    head.appendChild(name);
+    var badges = el("div", "badges");
+    if (sPre && post) { badges.appendChild(el("span", "badge", "Al inicio: " + sPre.level.name)); badges.appendChild(el("span", "badge now", "Ahora: " + sNow.level.name)); }
+    else badges.appendChild(el("span", "badge now", sNow.level.name));
+    head.appendChild(badges); art.appendChild(head);
+    art.appendChild(el("p", "phase", pre && post ? "Cuestionario inicial y final completados." : pre ? "Cuestionario inicial completado." : "Cuestionario final completado (no encontramos el inicial)."));
+    art.appendChild(el("p", "small", sNow.level.family));
+
+    if (pre && !post) {
+      var pb = el("div", "postbox");
+      pb.appendChild(el("div", null, "Cuando termine el curso, vuelvan a entrar con el código y el mismo correo para repetir el cuestionario y ver cómo avanzó. Esta es la página:"));
+      var link = new URL(CFG.CHILD_PAGE || "./", location.href); 
+      var a = el("a", null, link.toString()); a.href = link.toString(); pb.appendChild(el("div")).appendChild(a);
+      var cp = el("button", "btn ghost", "Copiar enlace"); cp.type = "button";
+      cp.addEventListener("click", function () { var done = function () { cp.textContent = "Copiado"; }; if (navigator.clipboard) navigator.clipboard.writeText(link.toString()).then(done, function () { window.prompt("Copia este enlace:", link.toString()); }); else window.prompt("Copia este enlace:", link.toString()); });
+      pb.appendChild(cp); art.appendChild(pb);
+    }
+
+    art.appendChild(el("h3", "sec", "Lo que más brilla hoy"));
+    var shine = el("div", "shine");
+    F.topStrengths(sNow.dims, 3).forEach(function (id) { var d = F.dimById(id); shine.appendChild(el("span", null, d.icon + " " + d.fam)); });
+    art.appendChild(shine);
+
+    if (cmp) {
+      art.appendChild(el("h3", "sec", "Cómo avanzó desde el inicio"));
+      var sm = el("div", "summary"), c = cmp.counts;
+      sm.appendChild(el("p", null, "Entre el cuestionario inicial y el final, creció en " + c.crecio + " de 10 áreas, se mantuvo estable en " + c.estable + (c.techo ? ", ya estaba en su máximo en " + c.techo : "") + " y en " + c.atencion + " conviene conversar."));
+      if (c.atencion) sm.appendChild(el("p", null, "Cuando un área baja después de un curso, muchas veces significa que ahora se evalúa con más criterio, no que haya retrocedido. Úsenlo como tema de conversación."));
+      art.appendChild(sm);
+      if (cmp.flags.indexOf("confundido") !== -1) art.appendChild(el("div", "caution", "En alguna de las dos aplicaciones ella indicó que recibió ayuda para responder, así que esta comparación conviene leerla con cautela."));
+      if (cmp.flags.indexOf("variante_distinta") !== -1) art.appendChild(el("div", "caution", "Entre una aplicación y otra cambió su rango de edad, por lo que el cuestionario tuvo redacciones distintas. Compara con cautela."));
+    }
+
+    art.appendChild(el("h3", "sec", "Mapa por áreas"));
+    var rh = el("div"); art.appendChild(rh);
+    FMRA_RADAR.render(rh, { items: FMRA_RADAR.items(D, F, now.dims, (pre && post) ? pre.dims : null),
+      aria: "Mapa de las 10 áreas" + (pre && post ? ", al inicio y ahora" : ""),
+      names: { up: "Creció", same: "Estable", down: "Para conversar", top: "En su máximo", ref: "Para reforzar" },
+      colors: { ink: "#1B1533", mute: "#5B5280", grid: "#D9D2F0", bg: "#FFFFFF", now: "#4B3BA8", nowFill: "rgba(75,59,168,.14)", pre: "#8B84B0", up: "#0F766E", same: "#6B6490", down: "#B45309", top: "#4B3BA8", ref: "#B45309" },
+      labels: { pre: "Al inicio", now: pre && post ? "Ahora" : (pre ? "Al inicio" : "Ahora") } });
+    var lg = el("div", "legend");
+    if (pre && post) { var s1 = el("span"); s1.innerHTML = "<b></b>"; s1.appendChild(document.createTextNode("Al inicio")); lg.appendChild(s1); var s2 = el("span"); s2.innerHTML = '<b class="now"></b>'; s2.appendChild(document.createTextNode("Ahora")); lg.appendChild(s2); }
+    else { var s3 = el("span"); s3.innerHTML = '<b class="now"></b>'; s3.appendChild(document.createTextNode(pre ? "Al inicio" : "Ahora")); lg.appendChild(s3); }
+    art.appendChild(lg);
+    var zones = el("div", "zones"); ["En entrenamiento", "En construcción", "Fuerte", "Superpoder"].forEach(function (z) { zones.appendChild(el("span", null, z)); }); art.appendChild(zones);
+
+    D.DIMENSIONS.forEach(function (d) {
+      var nowRaw = now.dims[d.id], st = F.stateOf(nowRaw), box = el("div", "dim");
+      var top = el("div", "dim-top"); top.appendChild(el("span", "dim-name", d.icon + " " + d.fam));
+      var chips = el("div", "chips"); chips.appendChild(el("span", "chip", D.STATES[st].name));
+      if (cmpBy[d.id]) chips.appendChild(el("span", "chip " + cmpBy[d.id].label, CHIP[cmpBy[d.id].label]));
+      top.appendChild(chips); box.appendChild(top);
+      var tr = el("div", "track"); ["z0", "z1", "z2", "z3"].forEach(function (z) { tr.appendChild(el("i", z)); });
+      var desc = D.STATES[st].name; tr.setAttribute("role", "img");
+      if (pre && post) {
+        var m1 = el("span", "mk pre"); m1.style.left = markerLeft(pre.dims[d.id]); tr.appendChild(m1);
+        desc = "Al inicio: " + D.STATES[F.stateOf(pre.dims[d.id])].name + ". Ahora: " + D.STATES[st].name + ".";
+      } else desc = (pre ? "Al inicio: " : "Ahora: ") + D.STATES[st].name + ".";
+      var m2 = el("span", "mk now"); m2.style.left = markerLeft(nowRaw); tr.appendChild(m2);
+      tr.setAttribute("aria-label", d.fam + ". " + desc);
+      box.appendChild(tr); box.appendChild(el("p", null, d.family[st])); art.appendChild(box);
+    });
+
+    // Siguiente paso del adulto: qué, por qué y cómo (retos.js), según el área, el resultado y la edad de la hija o hijo.
+    var nx = FMRA_RETOS.next(F, D, sNow.dims, cmp, now.edad_rango || "10-12", "auto"), f = nx.d, ad = nx.adult;
+    art.appendChild(el("h3", "sec", "Para conversar esta semana"));
+    var talk = el("div", "talk");
+    var tg = el("p"); tg.appendChild(el("span", "tagp", ad.tag)); tg.appendChild(document.createTextNode(" " + f.icon + " " + f.fam)); talk.appendChild(tg);
+    if (ad.txt) talk.appendChild(el("p", null, ad.txt));
+    else { var p1 = el("p"); p1.appendChild(el("b", null, "Pregunta para abrir la conversación: ")); p1.appendChild(document.createTextNode(f.conversa)); talk.appendChild(p1); }
+    var dl = el("dl", "qpc");
+    [["Qué", ad.qpc.que], ["Por qué", ad.qpc.por], ["Cómo", ad.qpc.como]].forEach(function (z) { dl.appendChild(el("dt", null, z[0])); dl.appendChild(el("dd", null, z[1])); });
+    talk.appendChild(dl);
+    if (ad.les) talk.appendChild(el("p", "lessonp", "📘 " + ad.les));
+    art.appendChild(talk);
+    art.appendChild(el("p", "small", "Sugerencia: pregúntale primero, con curiosidad, cómo se sintió al responder. Evita compararla con otras personas."));
+    F.genDom(art, g);
+    return art;
+  }
+
+  function bar(g) {
+    var b = el("div", "viewbar");
+    var k = el("a", "btn ghost", "Vista de la hija"); k.href = "./?v=hija";
+    var o = el("a", "btn ghost", "Ver otra hija o hijo"); o.href = "./?v=hijos";
+    b.appendChild(k); b.appendChild(o); F.genDom(b, g); return b;
+  }
+  function notice(text) { $("msg").textContent = text; $("p-code").hidden = false; }
+  function load() {
+    var sess = ssGet(SESS_KEY), out = $("out"); out.innerHTML = ""; $("p-code").hidden = true;
+    if (!sess || !sess.email || !sess.slot) { notice("Para ver los reportes, entra con tu código de acceso y tu correo."); return; }
+    FMRA_REPORT.fetch(sess).then(function (r) {
+      if (r.tooMany) { notice("Demasiados intentos. Espera unos minutos y vuelve a entrar."); return; }
+      if (!r.child) { notice("No encontramos resultados de esa hija o hijo. Vuelve a entrar y elige otra."); return; }
+      var g = r.child.genero || "f";
+      out.appendChild(bar(g));
+      try { out.appendChild(renderChild(r.child, r.family_id || "f")); } catch (e) { out.appendChild(el("div", "panel", "No pudimos mostrar los resultados. Escribe a Creanova.")); }
+      var foot = el("div", "foot"); var pr = el("button", "btn ghost", "Imprimir o guardar como PDF"); pr.type = "button"; pr.addEventListener("click", function () { window.print(); });
+      var fg = el("button", "btn ghost", "Borrar los datos de este dispositivo"); fg.type = "button"; fg.addEventListener("click", function () { FMRA_REPORT.forget(); try { sessionStorage.removeItem(SESS_KEY); } catch (e) {} location.href = "./"; });
+      foot.appendChild(pr); foot.appendChild(fg); foot.appendChild(el("span", "small", "Este reporte es una guía para conversar y acompañar. No es una nota ni un diagnóstico."));
+      out.appendChild(foot);
+    }, function () { notice("No pudimos conectar. Revisa tu internet e intenta de nuevo."); });
+  }
+  if (!CFG.WEBHOOK_URL) $("demo").hidden = false;
+  FMRA_REPORT.purge();
+  load();
+})();
+</script>
+</body>
+</html>

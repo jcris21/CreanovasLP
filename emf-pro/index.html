@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Creanova · Descubre tu mentalidad de creadora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nina.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><div class="brand-mark" aria-hidden="true">🚀</div><div class="brand-name">crea<em>nova</em></div></div>
+  <div class="demo" id="demo" hidden>Modo demostración: las respuestas se guardan solo en este navegador.</div>
+
+  <!-- 1. Adulto -->
+  <section class="card" id="s-adult" aria-labelledby="h-adult">
+    <span class="adult-tag">Para el adulto</span>
+    <h1 id="h-adult" tabindex="-1">Antes de empezar</h1>
+    <p class="lead">Este cuestionario lo responde tu hija, sola. Lo que ella piensa de verdad es lo que más ayuda; no hay respuestas que corregir.</p>
+
+    <div id="a-1">
+      <label class="field" for="code">Código de acceso <span class="hint">(el mismo para todas las familias inscritas; lo recibiste por correo)</span></label>
+      <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Escribe o pega el código">
+      <p class="okline" id="code-ok" role="status" hidden>✓ Código válido</p>
+      <p class="err" id="e-code" role="alert"></p>
+
+      <div id="email-block" hidden>
+        <label class="field" for="email">Tu correo <span class="hint">(usa el mismo al empezar y al terminar el curso; con él podrás volver a ver los reportes)</span></label>
+        <input id="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="nombre@correo.com">
+        <div class="gwrap" id="g-wrap" hidden><div class="or">o</div><div id="g-btn"></div></div>
+        <p class="err" id="e-a1" role="alert"></p>
+        <button class="cta" id="b-validate" type="button">Continuar</button>
+      </div>
+    </div>
+
+    <div id="a-2" hidden>
+      <div class="verified" id="a-ok" role="status"></div>
+
+      <fieldset id="mode-wrap" style="border:0;padding:0;margin:14px 0 0" hidden>
+        <legend class="field" style="padding:0">¿Qué quieres hacer?</legend>
+        <div class="choices row">
+          <label class="choice"><input type="radio" name="modo" value="quiz"><span class="box">Responder el cuestionario</span></label>
+          <label class="choice"><input type="radio" name="modo" value="view"><span class="box">Ver reportes</span></label>
+        </div>
+      </fieldset>
+
+      <div id="view-form" hidden>
+        <fieldset style="border:0;padding:0;margin:14px 0 0">
+          <legend class="field" style="padding:0">¿De cuál hija o hijo quieres ver el reporte?</legend>
+          <div class="choices" id="v-slot-list"></div>
+        </fieldset>
+        <p class="err" id="e-view" role="alert"></p>
+        <button class="cta" id="b-v-adult" type="button">Ver como adulto</button>
+        <button class="cta teal" id="b-v-kid" type="button">Ver como la hija o el hijo</button>
+        <p class="note">Los reportes se leen del registro de esa hija o hijo, con tu correo.</p>
+      </div>
+
+      <div id="quiz-form">
+
+      <div id="confirm-wrap" hidden>
+        <label class="field" for="email2">Confirma tu correo <span class="hint">(es la primera vez que lo usas; así evitamos errores de escritura)</span></label>
+        <input id="email2" type="email" inputmode="email" autocomplete="off" spellcheck="false" placeholder="nombre@correo.com">
+      </div>
+
+      <fieldset id="slot-wrap" style="border:0;padding:0;margin:0" hidden>
+        <legend class="field" style="padding:0">¿Qué hija va a responder?</legend>
+        <div class="choices" id="slot-list"></div>
+      </fieldset>
+      <p class="note" id="fase-note"></p>
+      <label class="check" id="final-wrap" hidden style="display:flex;gap:8px;align-items:flex-start;margin:6px 0 0"><input type="checkbox" id="c-final"><span>Ya hicimos el test al inicio del curso (en otro dispositivo): este es el final.</span></label>
+      <p class="note" id="rec-wrap" hidden><button class="link" id="b-recover" type="button">¿Se borró el navegador? Intentar recuperar el inicio</button> <span id="rec-msg"></span></p>
+
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend class="field" style="padding:0">¿Quién va a responder?</legend>
+        <div class="choices row">
+          <label class="choice"><input type="radio" name="genero" value="f"><span class="box">Una niña</span></label>
+          <label class="choice"><input type="radio" name="genero" value="m"><span class="box">Un niño</span></label>
+        </div>
+        <p class="note">Lo usamos solo para escribir bien el reporte (ella o él). No cambia las preguntas ni el resultado.</p>
+      </fieldset>
+
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend class="field" style="padding:0">¿De quién es este dispositivo?</legend>
+        <div class="choices row">
+          <label class="choice"><input type="radio" name="dispositivo" value="hija"><span class="box">De ella</span></label>
+          <label class="choice"><input type="radio" name="dispositivo" value="adulto"><span class="box">Mío (adulto)</span></label>
+          <label class="choice"><input type="radio" name="dispositivo" value="compartido"><span class="box">Compartido</span></label>
+        </div>
+      </fieldset>
+
+      <label class="check"><input type="checkbox" id="c-tutor"><span>Doy mi consentimiento como madre, padre o tutor/a para que Creanova use estas respuestas, vinculadas a mi correo, para enviarme el reporte familiar y comparar el inicio con el final del curso.</span></label>
+      <label class="check"><input type="checkbox" id="c-agg"><span><b>Opcional:</b> autorizo que, de forma anónima y agregada, estos resultados se usen como evidencia del impacto del curso.</span></label>
+      <label class="check"><input type="checkbox" id="c-solo"><span>Voy a dejar que responda sola y no voy a mirar sus respuestas mientras lo hace.</span></label>
+
+      <p class="err" id="e-adult" role="alert"></p>
+      <button class="cta" id="b-adult" type="button">Entregar a mi hija</button>
+      <p class="note">Entrégale el dispositivo y aléjate mientras responde. Toma unos 8 minutos.</p>
+      </div>
+      <button class="link" id="b-change" type="button">← Cambiar código o correo</button>
+      <button class="link" id="b-forget" type="button">Borrar los datos de este dispositivo</button>
+      <p class="note">Por privacidad, los resultados se guardan solo en este dispositivo. Bórralos si no es tuyo.</p>
+    </div>
+  </section>
+
+  <!-- 2. Intro de la niña -->
+  <section class="card" id="s-intro" hidden aria-labelledby="h-intro">
+    <h1 id="h-intro" tabindex="-1">¡Hola! Vamos a descubrir <span>cómo piensas</span></h1>
+    <p class="lead">Son 30 situaciones cortas. Elige la que más se parece a ti, no la que crees que está mejor.</p>
+
+    <label class="field" for="apodo">¿Cómo te gusta que te llamen? <span class="hint">(opcional; solo aparece en tu pantalla, no se guarda)</span></label>
+    <input id="apodo" type="text" maxlength="24" autocomplete="off" placeholder="Tu nombre o apodo">
+
+    <fieldset style="border:0;padding:0;margin:0">
+      <legend class="field" style="padding:0">¿Cuántos años tienes?</legend>
+      <div class="choices row">
+        <label class="choice"><input type="radio" name="edad" value="10-12"><span class="box">10 a 12</span></label>
+        <label class="choice"><input type="radio" name="edad" value="13-14"><span class="box">13 a 14</span></label>
+        <label class="choice"><input type="radio" name="edad" value="15-17"><span class="box">15 a 17</span></label>
+      </div>
+    </fieldset>
+
+    <div class="promise">
+      <h3>Lo que tienes que saber</h3>
+      <ul>
+        <li>No es una nota ni un examen. No hay respuestas buenas o malas.</li>
+        <li>Tu familia verá un resumen de tus fortalezas y de lo que estás entrenando.</li>
+        <li>No verán qué respondiste en cada pregunta.</li>
+      </ul>
+    </div>
+    <p class="err" id="e-intro" role="alert"></p>
+    <button class="cta" id="b-intro" type="button">Empezar</button>
+  </section>
+
+  <!-- 3. Preguntas -->
+  <section class="card" id="s-quiz" hidden aria-labelledby="q-stem">
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="prog"><i id="prog-bar"></i></div>
+    <div class="meta"><span id="q-count">Pregunta 1 de 30</span><span id="q-pct">0%</span></div>
+    <h2 class="q-stem" id="q-stem" tabindex="-1"></h2>
+    <fieldset style="border:0;padding:0;margin:0"><legend class="sr" style="position:absolute;left:-9999px">Elige una opción</legend>
+      <div class="choices" id="q-options"></div>
+    </fieldset>
+    <div class="quiz-actions"><button class="link" id="b-prev" type="button">← Anterior</button><button class="link" id="b-next" type="button" style="color:var(--spark);visibility:hidden">Siguiente →</button></div>
+  </section>
+
+  <!-- 4. Acompañamiento -->
+  <section class="card" id="s-acomp" hidden aria-labelledby="h-acomp">
+    <h2 id="h-acomp" tabindex="-1">Última pregunta</h2>
+    <p class="lead">¿Cómo respondiste hoy? Cualquier respuesta sirve; solo nos ayuda a entender mejor tus resultados.</p>
+    <div class="choices">
+      <label class="choice"><input type="radio" name="acomp" value="sola"><span class="box">Respondí yo, sin nadie cerca</span></label>
+      <label class="choice"><input type="radio" name="acomp" value="cerca"><span class="box">Respondí yo, con alguien cerca que no intervino</span></label>
+      <label class="choice"><input type="radio" name="acomp" value="ayuda"><span class="box">Alguien me ayudó a responder</span></label>
+      <label class="choice"><input type="radio" name="acomp" value="nodice"><span class="box">Prefiero no decir</span></label>
+    </div>
+    <p class="err" id="e-acomp" role="alert"></p>
+    <button class="cta" id="b-finish" type="button">Terminar</button>
+    <div class="quiz-actions"><button class="link" id="b-back-acomp" type="button">← Anterior</button><span></span></div>
+  </section>
+
+  <!-- 5. Reporte de la niña -->
+  <section class="card" id="s-report" hidden aria-labelledby="h-report">
+    <div class="views" role="group" aria-label="Vista del reporte">
+      <button type="button" id="v-kid" aria-pressed="true">Vista de la hija</button>
+      <button type="button" id="v-adult" aria-pressed="false" disabled>Vista del adulto</button>
+    </div>
+    <div class="level"><div class="badge" aria-hidden="true">🌟</div><h2 id="h-report" tabindex="-1"></h2><p id="r-level"></p></div>
+    <div class="sec" id="r-map-h">Tu mapa de superpoderes</div>
+    <div id="r-radar"></div>
+    <div class="sec">Tus superpoderes</div>
+    <div class="powers" id="r-powers"></div>
+    <div class="sec">Tu próxima misión</div>
+    <p class="lead" id="r-intro" style="margin-bottom:8px"></p>
+    <ol class="missions" id="r-missions"></ol>
+    <p class="lesson" id="r-lesson" hidden></p>
+    <div class="closing">No estás tratando de demostrar que ya eres una fundadora. Estás entrenando los hábitos que usan las fundadoras todos los días.</div>
+    <p class="note" id="r-views-note"></p>
+    <div class="status" id="status" role="status"></div>
+    <button class="link back" id="b-r-back" type="button" hidden>← Volver a elegir</button>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="auth.js"></script>
+<script src="radar.js"></script>
+<script src="report_api.js"></script>
+<script src="retos.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CFG = window.FMRA_CONFIG, F = window.FMRA, D = window.FMRA_DATA, N = F.N;
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var SESS_KEY = "fmra_session", PROG_KEY = "fmra_prog", OUTBOX_KEY = "fmra_outbox", DEMO_KEY = FMRA_REPORT.KEYS.db, DEMO_FAM = FMRA_REPORT.KEYS.fam, LAST_KEY = FMRA_REPORT.KEYS.last, PREFILL = "";
+  function isLocal() { return FMRA_REPORT.local(); }   // piloto: la comparación y los reportes salen del caché de este dispositivo
+  var S = { stage: "adult", code: null, email: null, googleCred: null, slot: null, fase: null, dispositivo: null, genero: null, consentAgg: false, apodo: "", edad: null, variant: null,
+            i: 0, answers: [], pos: [], acomp: null, t0: null, submissionId: null };
+  var lock = false, VIEWMODE = false, SAVED = false, FORCE_VIEW = false;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function ssGet(k) { try { var v = sessionStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function ssDel(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); });
+  }
+  function radio(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : null; }
+
+  var SCREENS = ["adult", "intro", "quiz", "acomp", "report"];
+  function show(stage) {
+    S.stage = stage;
+    SCREENS.forEach(function (s) { $("s-" + s).hidden = (s !== stage); });
+    var focusId = { adult: "h-adult", intro: "h-intro", quiz: "q-stem", acomp: "h-acomp", report: "h-report" }[stage];
+    if (stage !== "adult") F.genDom($("s-" + stage), S.genero);
+    window.scrollTo(0, 0); var f = $(focusId); if (f) f.focus({ preventScroll: true });
+  }
+  function save() {
+    if (S.stage === "quiz" || S.stage === "acomp") ssSet(PROG_KEY, S);
+  }
+
+  /* ---------- Red ---------- */
+  function api(method, query, body) {
+    var u = new URL(CFG.WEBHOOK_URL, location.href);
+    Object.keys(query || {}).forEach(function (k) { u.searchParams.set(k, query[k]); });
+    var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, CFG.REQUEST_TIMEOUT_MS || 10000);
+    return fetch(u.toString(), { method: method, headers: body ? { "Content-Type": "application/json" } : undefined, body: body ? JSON.stringify(body) : undefined, signal: ctl.signal })
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (data) { return { status: r.status, data: data }; }); })
+      .then(function (x) { clearTimeout(to); return x; }, function (e) { clearTimeout(to); throw e; });
+  }
+  /* Todas las llamadas son POST con {action:...}: el correo nunca viaja en la URL. */
+  function normCode(x) { return String(x == null ? "" : x).toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  function checkCode(code) {
+    if (!CFG.WEBHOOK_URL || !CFG.CHECK_CODE_REMOTE) return Promise.resolve({ ok: normCode(code) === normCode(CFG.DEMO_ACCESS_CODE) });
+    return api("POST", null, { action: "check_code", code: code }).then(function (r) {
+      if (r.status === 200 && r.data && r.data.ok === true) return { ok: true };
+      if (r.status === 429) return { ok: false, reason: "demasiados_intentos" };
+      if (r.status >= 500) return { ok: false, reason: "sin_conexion" };
+      return { ok: false, reason: "codigo_invalido" };
+    }, function () { return { ok: false, reason: "sin_conexion" }; });
+  }
+  function checkAccess(code, email, cred) {
+    if (isLocal()) return Promise.resolve(demoCheck(email));
+    return api("POST", null, { action: "check", code: code, email: email.display, google_credential: cred || undefined }).then(function (r) {
+      if (r.status === 200 && r.data && r.data.ok === true) return r.data;
+      if (r.data && r.data.ok === false) return { ok: false, reason: r.data.reason };
+      if (r.status === 429) return { ok: false, reason: "demasiados_intentos" };
+      return { ok: false, reason: "sin_conexion" };
+    }, function () { return { ok: false, reason: "sin_conexion" }; });
+  }
+  // Modo demostración: el servidor lo simula en este navegador. La familia se identifica por su correo.
+  function demoCheck(email) {
+    var fam = lsGet(DEMO_FAM, {}), db = lsGet(DEMO_KEY, {}), rec = fam[email.key];
+    var hijas = [1, 2, 3].map(function (n) { var d = rec ? (db[rec.family_id + "-H" + n] || {}) : {}; return { slot: "H" + n, pre: !!d.pre, post: !!d.post, genero: (d.post || d.pre || {}).genero || null }; });
+    return { ok: true, estado: rec ? "existente" : "nuevo", hijas_max: 3, hijas: hijas };
+  }
+
+  /* ---------- Pantalla del adulto ---------- */
+  var MSG = {
+    codigo_invalido: "No reconocemos ese código. Revisa que esté bien escrito.",
+    demasiados_intentos: "Demasiados intentos. Espera unos minutos y vuelve a probar.",
+    sin_conexion: "No pudimos conectar. Revisa tu internet e intenta de nuevo."
+  };
+  var ACCESS = null;      // respuesta de la validación del correo
+  var CODE_OK = null;     // código ya validado
+
+  function setAdultStep(step) { $("a-1").hidden = step !== 1; $("a-2").hidden = step !== 2; var f = step === 1 ? ($("email-block").hidden ? $("code") : $("email")) : $("a-ok"); if (step === 2) f.tabIndex = -1; f.focus({ preventScroll: true }); }
+  function slotNum(slot) { return slot.replace("H", ""); }
+  function slotLabel(h) { return "Hija " + slotNum(h.slot) + " · " + (F.nextFase(h) === "pre" ? "falta el inicio" : F.nextFase(h) === "post" ? "falta el final" : "ya completó ambas"); }
+  function updateFaseNote() {
+    var n = $("fase-note"), v = radio("slot"); if (!ACCESS) return;
+    if (!v) { n.textContent = ""; return; }
+    var h = ACCESS.hijas.filter(function (x) { return x.slot === v; })[0], f = F.nextFase(h);
+    var fw = $("final-wrap"), noCache = !(h.pre || h.post); fw.hidden = !(isLocal() && noCache);
+    if (fw.hidden) $("c-final").checked = false;
+    $("rec-wrap").hidden = fw.hidden || !CFG.WEBHOOK_URL || !CFG.RECOVER; $("rec-msg").textContent = "";
+    if (!fw.hidden && $("c-final").checked) n.textContent = "Será la medición del final del curso. No tenemos el inicio en este dispositivo, así que aquí no se mostrará la comparación; sí se guarda para compararla después.";
+    else n.textContent = f === "pre" ? "Será la medición del inicio del curso." : "Será la medición del final del curso. Se comparará con la del inicio.";
+    if (h && (h.genero === "f" || h.genero === "m")) { var g = document.querySelector('input[name="genero"][value="' + h.genero + '"]'); if (g) g.checked = true; }
+  }
+
+  /* Validación automática del código: al dejar de escribir, al pegar o al salir del campo. */
+  var codeTimer = null, codeSeq = 0;
+  function runCode() {
+    var raw = $("code").value.trim(), ok = $("code-ok"), err = $("e-code");
+    if (raw.length < 4) { err.textContent = ""; ok.hidden = true; $("email-block").hidden = true; CODE_OK = null; return; }
+    var seq = ++codeSeq;
+    checkCode(raw).then(function (r) {
+      if (seq !== codeSeq) return; // llegó tarde: el campo ya cambió
+      if (r.ok) { CODE_OK = raw; err.textContent = ""; ok.hidden = false; if ($("email-block").hidden) { $("email-block").hidden = false; } if (PREFILL && !$("email").value) $("email").value = PREFILL; }
+      else { CODE_OK = null; ok.hidden = true; $("email-block").hidden = true; if (r.reason !== "codigo_invalido" || raw.length >= 6) err.textContent = MSG[r.reason] || MSG.codigo_invalido; }
+    });
+  }
+  $("code").addEventListener("input", function () { clearTimeout(codeTimer); CODE_OK = null; $("code-ok").hidden = true; codeTimer = setTimeout(runCode, 600); });
+  $("code").addEventListener("paste", function () { setTimeout(runCode, 0); });
+  $("code").addEventListener("blur", function () { clearTimeout(codeTimer); runCode(); });
+
+  function setMode(m) {
+    $("quiz-form").hidden = m !== "quiz"; $("view-form").hidden = m !== "view";
+    var r = document.querySelector('input[name="modo"][value="' + m + '"]'); if (r) r.checked = true;
+  }
+  [].forEach.call(document.querySelectorAll('input[name="modo"]'), function (r) { r.addEventListener("change", function () { setMode(r.value); }); });
+  function buildStep2(r) {
+      $("a-ok").textContent = r.estado === "nuevo" ? "Bienvenida a Creanova. Esta es tu primera vez." : "Te reconocimos. Continuemos.";
+      $("confirm-wrap").hidden = r.estado !== "nuevo" || !!S.googleCred; $("email2").value = "";
+      var list = $("slot-list"); list.innerHTML = "";
+      var multi = (r.hijas_max || 1) > 1;
+      $("slot-wrap").hidden = !multi;
+      (r.hijas || []).slice(0, r.hijas_max || 1).forEach(function (h) {
+        var lab = el("label", "choice"), inp = document.createElement("input"); inp.type = "radio"; inp.name = "slot"; inp.value = h.slot;
+        if (F.nextFase(h) === "completo") inp.disabled = true;
+        if (!multi) inp.checked = true;
+        inp.addEventListener("change", updateFaseNote);
+        var box = el("span", "box", slotLabel(h)); lab.appendChild(inp); lab.appendChild(box); list.appendChild(lab);
+      });
+      var open = (r.hijas || []).filter(function (h) { return F.nextFase(h) !== "completo"; });
+      if (multi && open.length === 1) { var only = list.querySelector('input[value="' + open[0].slot + '"]'); if (only) only.checked = true; }
+      updateFaseNote();
+    var seen = (r.hijas || []).filter(function (h) { return h.pre || h.post; });
+    var vl = $("v-slot-list"); vl.innerHTML = "";
+    seen.forEach(function (h) {
+      var lab = el("label", "choice"), inp = document.createElement("input"); inp.type = "radio"; inp.name = "vslot"; inp.value = h.slot;
+      var t = F.gen("Hija ", h.genero) + slotNum(h.slot) + " · inicio " + (h.pre ? "✓" : "—") + " · final " + (h.post ? "✓" : "—");
+      lab.appendChild(inp); lab.appendChild(el("span", "box", t)); vl.appendChild(lab);
+    });
+    if (seen.length === 1) vl.querySelector("input").checked = true;
+    var canView = r.estado === "existente" && seen.length > 0, canQuiz = (r.hijas || []).some(function (h) { return F.nextFase(h) !== "completo"; });
+    $("mode-wrap").hidden = !(canView && canQuiz);
+    $("e-view").textContent = "";
+    var due = (r.hijas || []).some(function (h) { return h.pre && !h.post; });   // toca el final de alguna hija o hijo
+    setMode(canView && (FORCE_VIEW || !canQuiz || (!due && seen.length > 0)) ? "view" : "quiz");
+    FORCE_VIEW = false;
+    setAdultStep(2);
+  }
+  function validate() {
+    var err = $("e-a1"); err.textContent = "";
+    if (!CODE_OK) { $("e-code").textContent = "Primero escribe el código de acceso."; $("code").focus(); return; }
+    var em = F.normalizeEmail($("email").value);
+    if (!em) { err.textContent = "Escribe un correo válido."; return; }
+    var btn = $("b-validate"); btn.textContent = "Verificando…"; btn.disabled = true;
+    checkAccess(CODE_OK, em, S.googleCred).then(function (r) {
+      btn.textContent = "Continuar"; btn.disabled = false;
+      if (!r.ok) { err.textContent = MSG[r.reason] || MSG.codigo_invalido; return; }
+      ACCESS = r; S.code = CODE_OK; S.email = em;
+      try { localStorage.setItem(LAST_KEY, JSON.stringify({ code: CODE_OK, email: em.display, ts: Date.now() })); } catch (e) {}
+      buildStep2(r);
+    });
+  }
+  $("b-validate").addEventListener("click", validate);
+  $("email").addEventListener("keydown", function (e) { if (e.key === "Enter") validate(); });
+  $("b-forget").addEventListener("click", function () {
+    FMRA_REPORT.forget(); ACCESS = null; PREFILL = ""; S.googleCred = null; $("email").readOnly = false; $("email").value = ""; $("email2").value = "";
+    $("a-ok").textContent = ""; $("e-adult").textContent = "Listo: borramos los datos de este dispositivo."; setAdultStep(1);
+  });
+  $("c-final").addEventListener("change", updateFaseNote);
+  $("b-recover").addEventListener("click", function () {
+    var slot = radio("slot"), b = $("b-recover"), m = $("rec-msg"); if (!slot || !S.email) return;
+    b.disabled = true; m.textContent = "Buscando…";
+    FMRA_REPORT.recover({ code: S.code, email: S.email.display, cred: S.googleCred, slot: slot }).then(function (r) {
+      b.disabled = false;
+      if (r.ok) { ACCESS = demoCheck(S.email); buildStep2(ACCESS); var rd = document.querySelector('input[name="slot"][value="' + slot + '"]'); if (rd) { rd.checked = true; updateFaseNote(); } $("e-adult").textContent = "Listo: recuperamos el inicio."; }
+      else m.textContent = r.tooMany ? "Demasiados intentos. Espera unos minutos." : "No encontramos un inicio con ese correo. Puedes marcar la casilla de arriba y continuar.";
+    }, function () { b.disabled = false; m.textContent = "No pudimos conectar. Intenta de nuevo."; });
+  });
+  $("b-change").addEventListener("click", function () { ACCESS = null; S.googleCred = null; $("email").readOnly = false; setAdultStep(1); });
+  if (window.FMRA_AUTH && FMRA_AUTH.enabled()) FMRA_AUTH.mount($("g-btn"), function (email, cred) { $("email").value = email; $("email").readOnly = true; S.googleCred = cred; validate(); });
+
+  $("b-adult").addEventListener("click", function () {
+    var err = $("e-adult"); err.textContent = "";
+    if (!ACCESS) { setAdultStep(1); return; }
+    var slot = radio("slot");
+    if (!slot) { err.textContent = "Elige qué hija va a responder."; return; }
+    var h = ACCESS.hijas.filter(function (x) { return x.slot === slot; })[0], fase = F.nextFase(h);
+    if (isLocal() && !h.pre && !h.post && $("c-final").checked) fase = "post";
+    if (fase === "completo") { err.textContent = "Esa hija ya completó el inicio y el final."; return; }
+    if (!$("confirm-wrap").hidden) {
+      var e2 = F.normalizeEmail($("email2").value);
+      if (!e2 || e2.key !== S.email.key) { err.textContent = "Los dos correos no coinciden. Revísalos."; return; }
+    }
+    var gen = radio("genero");
+    if (!gen) { err.textContent = "Cuéntanos si responde una niña o un niño."; return; }
+    var disp = radio("dispositivo");
+    if (!disp) { err.textContent = "Cuéntanos de quién es este dispositivo."; return; }
+    if (!$("c-tutor").checked) { err.textContent = "Necesitamos tu consentimiento para continuar."; return; }
+    if (!$("c-solo").checked) { err.textContent = "Confirma que dejarás que responda sola."; return; }
+    S.slot = slot; S.fase = fase; S.genero = gen; S.dispositivo = disp; S.consentAgg = $("c-agg").checked; S.submissionId = uuid();
+    ssDel(PROG_KEY); show("intro");
+  });
+
+  /* ---------- Intro ---------- */
+  $("b-intro").addEventListener("click", function () {
+    var edad = radio("edad");
+    if (!edad) { $("e-intro").textContent = "Elige cuántos años tienes para empezar."; return; }
+    $("e-intro").textContent = "";
+    S.edad = edad; S.variant = F.variantFor(edad); S.apodo = $("apodo").value.trim().slice(0, 24);
+    S.answers = Array(N).fill(null); S.pos = Array(N).fill(""); S.i = 0; S.t0 = Date.now();
+    show("quiz"); renderQ(); save();
+  });
+
+  /* ---------- Preguntas ---------- */
+  function renderQ() {
+    var item = D.ITEMS[S.i], v = F.itemView(item, S.variant), order = F.optionOrder(S.submissionId, S.fase, item.id);
+    $("q-count").textContent = "Pregunta " + (S.i + 1) + " de " + N;
+    $("q-pct").textContent = Math.round(S.i / N * 100) + "%";
+    $("prog-bar").style.width = (S.i / N * 100) + "%";
+    $("prog").setAttribute("aria-valuenow", String(S.i));
+    $("q-stem").textContent = F.gen(v.stem, S.genero);
+    var list = $("q-options"); list.innerHTML = "";
+    order.forEach(function (optIdx, pos) {
+      var lab = el("label", "choice"), inp = document.createElement("input");
+      inp.type = "radio"; inp.name = "q"; inp.value = String(pos);
+      if (S.answers[S.i] === optIdx + 1) inp.checked = true;
+      var box = el("span", "box"); box.appendChild(el("span", "letter", F.LETTERS[pos])); box.appendChild(el("span", null, F.gen(v.options[optIdx], S.genero)));
+      lab.appendChild(inp); lab.appendChild(box); list.appendChild(lab);
+      // El teclado (flechas/espacio) solo registra la respuesta; el avance automático es solo para toque o clic.
+      inp.addEventListener("change", function () { record(pos, optIdx); });
+      inp.addEventListener("click", function () { record(pos, optIdx); if (!usingKeyboard) advance(); });
+    });
+    $("b-prev").style.visibility = S.i === 0 ? "hidden" : "visible";
+    $("b-next").style.visibility = S.answers[S.i] ? "visible" : "hidden";
+    lock = false;
+  }
+  var usingKeyboard = false;
+  $("q-options").addEventListener("keydown", function () { usingKeyboard = true; });
+  $("q-options").addEventListener("pointerdown", function () { usingKeyboard = false; });
+  function record(pos, optIdx) {
+    S.answers[S.i] = optIdx + 1; S.pos[S.i] = F.LETTERS[pos];
+    $("b-next").style.visibility = "visible"; save();
+  }
+  function advance() {
+    if (lock || !S.answers[S.i]) return; lock = true;
+    setTimeout(function () {
+      if (S.i < N - 1) { S.i++; renderQ(); $("q-stem").focus({ preventScroll: true }); save(); }
+      else { show("acomp"); save(); }
+    }, 220);
+  }
+  $("b-next").addEventListener("click", advance);
+  $("b-prev").addEventListener("click", function () { if (S.i > 0) { S.i--; renderQ(); save(); } });
+  $("b-back-acomp").addEventListener("click", function () { show("quiz"); S.i = N - 1; renderQ(); save(); });
+
+  /* ---------- Acompañamiento y cierre ---------- */
+  $("b-finish").addEventListener("click", function () {
+    var a = radio("acomp");
+    if (!a) { $("e-acomp").textContent = "Elige una opción para terminar."; return; }
+    S.acomp = a; finish();
+  });
+
+  function finish() {
+    var res = F.scoreAnswers(S.answers);
+    renderReport(res, S.fase === "post" && isLocal() ? demoPre() : null);
+    var rawDims = {}; D.DIMENSIONS.forEach(function (d) { rawDims[d.id] = res.dims[d.id].raw; });
+    var payload = {
+      action: "submit", instrument_version: CFG.INSTRUMENT_VERSION, consent_version: CFG.CONSENT_VERSION, submission_id: S.submissionId,
+      code: S.code, email: S.email.display, google_credential: S.googleCred || undefined,
+      variant: S.variant, fase: S.fase, child_slot: S.slot, genero: S.genero,
+      edad_rango: S.edad, acompanamiento: S.acomp, dispositivo: S.dispositivo,
+      consent_tutor: true, consent_agregados: !!S.consentAgg,
+      answers: S.answers.slice(), posiciones: S.pos.join(""), duracion_seg: Math.round((Date.now() - S.t0) / 1000),
+      ts_cliente: new Date().toISOString(), total_raw: res.total_raw, dims_raw: rawDims
+    };
+    ssDel(PROG_KEY);
+    setViews(false);
+    submit(payload);
+  }
+
+  var LAST = null;
+  function drawRadar(res, preDims) {
+    var now = {}; D.DIMENSIONS.forEach(function (d) { now[d.id] = res.dims[d.id].raw; });
+    FMRA_RADAR.render($("r-radar"), { items: FMRA_RADAR.items(D, F, now, preDims), aria: "Tu mapa de áreas" + (preDims ? ", al inicio y ahora" : ""),
+      names: { up: "Creciste", same: "Igual", down: "Para mirar con calma", top: "En tu máximo", ref: "Para entrenar" },
+      colors: { ink: "#F5F1FF", mute: "#B9AEE3", grid: "#3C3168", bg: "#211A42", now: "#FFC857", nowFill: "rgba(255,200,87,.18)", pre: "#B9AEE3", up: "#5EEAD4", same: "#B9AEE3", down: "#FFA94D", top: "#C4B5FD", ref: "#FFC857" },
+      labels: { pre: "Al inicio", now: "Ahora" } });
+  }
+  function demoPre() {
+    var fam = lsGet(DEMO_FAM, {})[S.email.key], db = lsGet(DEMO_KEY, {});
+    var rec = fam && db[fam.family_id + "-" + S.slot]; return rec && rec.pre ? rec.pre.dims : null;
+  }
+  // Siguiente paso: 3 miniretos según el resultado y la edad (retos.js). Si bajó un área frente al inicio, el tono es más suave.
+  function drawMissions(res, preDims) {
+    var cmp = null;
+    if (preDims) { var raw = {}; D.DIMENSIONS.forEach(function (d) { raw[d.id] = res.dims[d.id].raw; }); cmp = F.compare({ dims: preDims, variant: "v10", acomp: "sola" }, { dims: raw, variant: "v10", acomp: "sola" }); }
+    var n = FMRA_RETOS.next(F, D, res.dims, cmp, S.edad || "10-12", "auto").kid;
+    $("r-intro").textContent = n.txt;
+    var ms = $("r-missions"); ms.innerHTML = ""; n.list.forEach(function (r) { ms.appendChild(el("li", null, r)); });
+    var ls = $("r-lesson"); ls.hidden = !n.les; ls.textContent = n.les ? "📘 " + n.les : "";
+  }
+  function renderReport(res, preDims) {
+    LAST = res;
+    drawRadar(res, preDims);
+    $("h-report").textContent = (S.apodo ? "¡Listo, " + S.apodo + "! " : "¡Listo! ") + "Eres " + res.level.name;
+    $("r-level").textContent = res.level.child;
+    var pw = $("r-powers"); pw.innerHTML = "";
+    F.topStrengths(res.dims, 3).forEach(function (id) {
+      var d = F.dimById(id), c = el("div", "power"); c.appendChild(el("div", "i", d.icon)); c.appendChild(el("b", null, d.child)); pw.appendChild(c);
+    });
+    drawMissions(res, preDims);
+    show("report");
+  }
+
+  /* ---------- Vistas del reporte: hija/hijo y adulto ---------- */
+  // El adulto no recibe enlaces por correo: vuelve a entrar con el código y el mismo correo y elige la vista.
+  // La vista del adulto (familia.html) lee el registro de la hija o hijo elegido; por eso solo se activa cuando ya quedó guardado.
+  function setViews(saved) {
+    SAVED = saved; var b = $("v-adult"); b.disabled = !saved;
+    $("r-views-note").textContent = saved ? (isLocal() ? "El adulto puede ver su reporte aquí. Los resultados se guardan en este dispositivo: no borres los datos del navegador hasta terminar el curso." : "El adulto puede ver su reporte aquí, o volver a entrar más tarde con el mismo correo.") : "Guardando… la vista del adulto se activa cuando termine.";
+  }
+  function goAdult(slot) {
+    ssSet(SESS_KEY, { code: S.code, email: S.email.display, cred: S.googleCred || null, slot: slot });
+    location.href = "familia.html";
+  }
+  $("v-adult").addEventListener("click", function () { if (!$("v-adult").disabled) goAdult(S.slot); });
+  $("b-v-adult").addEventListener("click", function () { var v = radio("vslot"); if (!v) { $("e-view").textContent = "Elige de cuál hija o hijo."; return; } goAdult(v); });
+  function openKid(slot) {
+    var err = $("e-view"); err.textContent = ""; S.slot = slot;
+    return FMRA_REPORT.fetch({ code: S.code, email: S.email.display, cred: S.googleCred, slot: slot }).then(function (r) {
+      if (r.tooMany) { err.textContent = MSG.demasiados_intentos; return; }
+      if (!r.child) { err.textContent = "No encontramos resultados de esa hija o hijo."; return; }
+      var c = r.child, now = c.post || c.pre;
+      VIEWMODE = true; S.edad = now.edad_rango || S.edad; S.genero = c.genero || "f"; S.fase = c.post ? "post" : "pre"; S.apodo = "";
+      renderReport(F.summarizeRaw(now.dims), c.pre && c.post ? c.pre.dims : null);
+      $("status").textContent = ""; $("b-r-back").hidden = false; setViews(true);
+    }, function () { err.textContent = MSG.sin_conexion; });
+  }
+  $("b-v-kid").addEventListener("click", function () { var v = radio("vslot"); if (!v) { $("e-view").textContent = "Elige de cuál hija o hijo."; return; } openKid(v); });
+  $("b-r-back").addEventListener("click", function () { VIEWMODE = false; $("b-r-back").hidden = true; FORCE_VIEW = true; validate(); show("adult"); });
+
+  /* ---------- Envío ---------- */
+  function setStatus(text, kind, retryPayload) {
+    var s = $("status"); s.className = "status " + (kind || ""); s.textContent = text;
+    if (retryPayload) { var b = el("button", null, "Reintentar"); b.type = "button"; b.addEventListener("click", function () { submit(retryPayload); }); s.appendChild(b); }
+  }
+  function outbox() { return lsGet(OUTBOX_KEY, []); }
+  function pushOutbox(p) { var o = outbox().filter(function (x) { return x.submission_id !== p.submission_id; }); o.push(p); lsSet(OUTBOX_KEY, o); }
+  function dropOutbox(id) { lsSet(OUTBOX_KEY, outbox().filter(function (x) { return x.submission_id !== id; })); }
+
+  function demoSave(p) {
+    var db = lsGet(DEMO_KEY, {}), fam = lsGet(DEMO_FAM, {}), em = F.normalizeEmail(p.email);
+    if (!fam[em.key]) { fam[em.key] = { email: em.display, family_id: F.generateFamilyCode(), token: uuid() }; lsSet(DEMO_FAM, fam); }
+    var key = fam[em.key].family_id + "-" + p.child_slot;
+    db[key] = db[key] || {};
+    db[key][p.fase] = { dims: p.dims_raw, total_raw: p.total_raw, acomp: p.acompanamiento, variant: p.variant, edad_rango: p.edad_rango, genero: p.genero, ts: p.ts_cliente };
+    lsSet(DEMO_KEY, db);
+  }
+  function submit(p) {
+    setStatus("Guardando…", "");
+    demoSave(p);   // caché local (solo puntajes): permite comparar y ver los reportes sin que el servidor devuelva nada
+    if (!CFG.WEBHOOK_URL) { setStatus("Guardado en modo demostración (solo en este navegador).", "ok"); setViews(true); return; }
+    pushOutbox(p); // primero a la bandeja local; se quita al confirmar
+    api("POST", null, p).then(function (r) {
+      if (r.status >= 200 && r.status < 300) { dropOutbox(p.submission_id); setStatus("Guardado ✓", "ok"); setViews(true); if (r.data && r.data.pre_dims && LAST) { drawRadar(LAST, r.data.pre_dims); drawMissions(LAST, r.data.pre_dims); F.genDom($("s-report"), S.genero); } }
+      else if (r.status === 409) { dropOutbox(p.submission_id); setStatus("Esta parte ya estaba guardada con este código.", "warn"); setViews(true); }
+      else if (r.status >= 400 && r.status < 500) { dropOutbox(p.submission_id); setStatus("No pudimos guardar tus respuestas (" + ((r.data && r.data.error) || r.status) + "). Avisa a un adulto.", "warn"); }
+      else throw new Error("http " + r.status);
+    }).catch(function () { setStatus("Sin conexión: tus respuestas quedaron guardadas en este dispositivo.", "warn", p); });
+  }
+  function flushOutbox() {
+    if (!CFG.WEBHOOK_URL) return;
+    outbox().forEach(function (p) {
+      api("POST", null, p).then(function (r) { if (r.status < 500) dropOutbox(p.submission_id); }, function () {});
+    });
+  }
+
+  /* ---------- Arranque ---------- */
+  function init() {
+    if (!CFG.WEBHOOK_URL) $("demo").hidden = false;
+    FMRA_REPORT.purge();
+    var last = lsGet(LAST_KEY, null); if (last && last.email) PREFILL = last.email;
+    var c = params.get("c"); if (c) { $("code").value = c; runCode(); }
+    else if (last && last.code) { $("code").value = last.code; runCode(); }
+    flushOutbox();
+    var sess = ssGet(SESS_KEY), v = params.get("v");
+    if (v && sess && sess.code && sess.email) {
+      var em0 = F.normalizeEmail(sess.email);
+      if (em0) {
+        S.code = CODE_OK = sess.code; S.email = em0; S.googleCred = sess.cred || null;
+        $("code").value = sess.code; $("code-ok").hidden = false; $("email-block").hidden = false; $("email").value = em0.display; if (S.googleCred) $("email").readOnly = true;
+        if (v === "hija" && sess.slot) { show("report"); openKid(sess.slot).then(function () { if (!VIEWMODE) show("adult"); }); return; }
+        if (v === "hijos") { FORCE_VIEW = true; show("adult"); validate(); return; }
+      }
+    }
+    var saved = ssGet(PROG_KEY);
+    if (saved && saved.submissionId && saved.email && (saved.stage === "quiz" || saved.stage === "acomp")) {
+      S = saved; lock = false;
+      if (S.stage === "acomp") show("acomp"); else { show("quiz"); renderQ(); }
+    } else show("adult");
+  }
+  init();
+})();
+</script>
+</body>
+</html>
