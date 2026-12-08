@@ -40,11 +40,10 @@ src="https://www.facebook.com/tr?id=1700778161539075&ev=PageView&noscript=1"
   try {
     if (typeof clientParamBuilder === 'undefined') return;
     // Capture _fbc/_fbp as early as possible on the landing page load (Meta best practice:
-    // don't wait for a down-funnel event). No getIpFn is passed: this repo has no server-side
-    // Conversions API integration yet to consume client_ip_address, so there is nothing to send
-    // it to. If a server-side CAPI integration is added later (e.g. a Hotmart webhook -> n8n ->
-    // Meta CAPI), pass a getIpFn here and read clientParamBuilder.getClientIpAddress() /
-    // the _fbi cookie on that backend.
+    // don't wait for a down-funnel event). No getIpFn is passed here: client_ip_address for the
+    // server-side Conversions API events below is read directly from the /track and /hotmart
+    // request headers in capi-worker/ (the visitor's or Hotmart's real connecting IP), which is
+    // more reliable than a client-side IP lookup service.
     clientParamBuilder.processAndCollectAllParams().catch(function (e) {
       console.warn('Meta CAPI Parameter Builder: collection failed', e);
     });
@@ -54,6 +53,80 @@ src="https://www.facebook.com/tr?id=1700778161539075&ev=PageView&noscript=1"
 })();
 </script>
 <!-- End Meta Conversions API Parameter Builder -->
+<!-- Meta Conversions API: InitiateCheckout on Hotmart CTA clicks, correlated server-side with the
+     eventual Purchase webhook via Hotmart's `sck` tracking param. See capi-worker/README.md. -->
+<script>
+(function(){
+  var EXT_ID_KEY = 'cn_ext_id';
+  function uuidv4(){
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c){
+      var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  }
+  var externalId;
+  try {
+    externalId = localStorage.getItem(EXT_ID_KEY);
+    if (!externalId) { externalId = uuidv4(); localStorage.setItem(EXT_ID_KEY, externalId); }
+  } catch (e) {
+    externalId = uuidv4(); // private/blocked storage: still works for this single click
+  }
+
+  // Set once capi-worker/ is deployed — see capi-worker/README.md step 6.
+  // e.g. 'https://creanovaslp-capi.<account>.workers.dev/track'
+  var CAPI_WORKER_URL = '';
+
+  function trackCheckoutClick(){
+    var fbc, fbp;
+    try {
+      if (typeof clientParamBuilder !== 'undefined') {
+        fbc = clientParamBuilder.getFbc();
+        fbp = clientParamBuilder.getFbp();
+      }
+    } catch (e) {}
+
+    if (CAPI_WORKER_URL) {
+      var body = JSON.stringify({
+        event_name: 'InitiateCheckout',
+        external_id: externalId,
+        fbc: fbc,
+        fbp: fbp,
+        event_source_url: location.href
+      });
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(CAPI_WORKER_URL, new Blob([body], { type: 'application/json' }));
+        } else {
+          fetch(CAPI_WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true });
+        }
+      } catch (e) {
+        console.warn('CAPI /track beacon failed', e);
+      }
+    }
+
+    // Mirrors the server-side event client-side for immediate Pixel coverage. Shares the eventID
+    // so the two can be deduplicated by Meta if you ever add a browser Purchase event too.
+    try {
+      if (typeof fbq === 'function') {
+        fbq('track', 'InitiateCheckout', {}, { eventID: externalId + '-InitiateCheckout' });
+      }
+    } catch (e) {}
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    var ctas = document.querySelectorAll('a[href*="pay.hotmart.com"]');
+    ctas.forEach(function(a){
+      try {
+        var url = new URL(a.href);
+        if (!url.searchParams.has('sck')) url.searchParams.set('sck', externalId);
+        a.href = url.toString();
+      } catch (e) {}
+      a.addEventListener('click', trackCheckoutClick);
+    });
+  });
+})();
+</script>
+<!-- End Meta Conversions API CTA tracking -->
 <script src="./image-slot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">

@@ -1,0 +1,22 @@
+name = "creanovaslp-capi"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Created for this integration — stores the correlation between a visitor's fbc/fbp/client_ip
+# (captured when they click a Hotmart CTA) and the external_id passed through Hotmart's `sck`
+# param, so the Purchase webhook can reunite the two.
+[[kv_namespaces]]
+binding = "CAPI_KV"
+id = "a167d20d7d8c408d89d04419942234de"
+
+[vars]
+META_PIXEL_ID = "1700778161539075"
+# ALLOWED_ORIGIN = "https://your-landing-domain.com"   # uncomment + set once you know the final domain
+# SEND_PH = "false"                                     # uncomment to stop sending `ph` if the
+#                                                        # phone-code mapping turns out wrong (see
+#                                                        # README "Verify against a real payload")
+# META_TEST_EVENT_CODE = "TEST12345"                    # uncomment while testing in Meta's Test Events tool
+
+# Secrets (never put these here — set with `wrangler secret put <NAME>`):
+#   META_ACCESS_TOKEN   — system-user token from Meta Events Manager > Settings > Conversions API
+#   HOTMART_HOTTOK       — your Hotmart account's Hottok (Ferramentas > Webhook, when you create it)
