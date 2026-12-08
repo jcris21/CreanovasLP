@@ -31,6 +31,29 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1700778161539075&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<!-- Meta Conversions API Parameter Builder: improves fbc/fbp match-key quality and coverage.
+     Docs: https://developers.facebook.com/docs/marketing-api/conversions-api/parameter-builder-feature-library/client-side-onboarding
+     Repo: https://github.com/facebook/capi-param-builder/tree/main/client_js -->
+<script src="https://cdn.jsdelivr.net/npm/meta-capi-param-builder-clientjs@1.3.3/dist/clientParamBuilder.bundle.js"></script>
+<script>
+(function(){
+  try {
+    if (typeof clientParamBuilder === 'undefined') return;
+    // Capture _fbc/_fbp as early as possible on the landing page load (Meta best practice:
+    // don't wait for a down-funnel event). No getIpFn is passed: this repo has no server-side
+    // Conversions API integration yet to consume client_ip_address, so there is nothing to send
+    // it to. If a server-side CAPI integration is added later (e.g. a Hotmart webhook -> n8n ->
+    // Meta CAPI), pass a getIpFn here and read clientParamBuilder.getClientIpAddress() /
+    // the _fbi cookie on that backend.
+    clientParamBuilder.processAndCollectAllParams().catch(function (e) {
+      console.warn('Meta CAPI Parameter Builder: collection failed', e);
+    });
+  } catch (e) {
+    console.warn('Meta CAPI Parameter Builder: init failed', e);
+  }
+})();
+</script>
+<!-- End Meta Conversions API Parameter Builder -->
 <script src="./image-slot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
