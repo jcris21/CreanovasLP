@@ -31,6 +31,7 @@
 <script src="radar.js"></script>
 <script src="report_api.js"></script>
 <script src="retos.js"></script>
+<script src="report_ui.js"></script>
 <script>
 (function () {
   "use strict";
@@ -62,6 +63,7 @@
   });
 
   /* ---------- Render ---------- */
+  var ADULT_THEME = { ink: "#1B1533", mute: "#5B5280", line: "#E1DBF5", card: "#FFFFFF", soft: "#EEE9FC", acc: "#4B3BA8", accInk: "#FFFFFF", ref: "#B45309", up: "#0F766E", down: "#B45309" };
   var ZONE_SIZE = [3, 3, 2, 2]; // raw 3-5, 6-8, 9-10, 11-12
   function markerLeft(raw) {
     var z = F.stateOf(raw), zi = { ent: 0, con: 1, fue: 2, sup: 3 }[z], start = [3, 6, 9, 11][zi];
@@ -117,46 +119,24 @@
 
     art.appendChild(el("h3", "sec", "Mapa por áreas"));
     var rh = el("div"); art.appendChild(rh);
-    FMRA_RADAR.render(rh, { items: FMRA_RADAR.items(D, F, now.dims, (pre && post) ? pre.dims : null),
+    var ctx = { audience: "adult", dims: sNow.dims, cmp: cmp, age: now.edad_rango || "10-12", g: g, pre: (pre && post) ? pre.dims : null, level: sNow.level, theme: ADULT_THEME, key: key };
+    var cardsHost = el("div"), calHost = el("div"), aiHost = el("div"), liveHost = el("div"), RADAR, CARDS, AI, selKey = "fmra_sel_" + key;
+    RADAR = FMRA_RADAR.render(rh, { items: FMRA_RADAR.items(D, F, now.dims, (pre && post) ? pre.dims : null),
       aria: "Mapa de las 10 áreas" + (pre && post ? ", al inicio y ahora" : ""),
-      names: { up: "Creció", same: "Estable", down: "Para conversar", top: "En su máximo", ref: "Para reforzar" },
-      colors: { ink: "#1B1533", mute: "#5B5280", grid: "#D9D2F0", bg: "#FFFFFF", now: "#4B3BA8", nowFill: "rgba(75,59,168,.14)", pre: "#8B84B0", up: "#0F766E", same: "#6B6490", down: "#B45309", top: "#4B3BA8", ref: "#B45309" },
+      onSelect: function (id) { CARDS.focus(id, true); },
+      names: { up: "Creció", same: "Estable", down: "Para conversar", top: "En su máximo", ref: "Para reforzar", strong: "Fortalezas" },
+      colors: { panel: "#F8F6FF", sel: "#1B1533", ink: "#1B1533", mute: "#5B5280", grid: "#D9D2F0", bg: "#FFFFFF", now: "#4B3BA8", nowFill: "rgba(75,59,168,.14)", pre: "#8B84B0", up: "#0F766E", same: "#6B6490", down: "#B45309", top: "#4B3BA8", ref: "#B45309" },
       labels: { pre: "Al inicio", now: pre && post ? "Ahora" : (pre ? "Al inicio" : "Ahora") } });
-    var lg = el("div", "legend");
-    if (pre && post) { var s1 = el("span"); s1.innerHTML = "<b></b>"; s1.appendChild(document.createTextNode("Al inicio")); lg.appendChild(s1); var s2 = el("span"); s2.innerHTML = '<b class="now"></b>'; s2.appendChild(document.createTextNode("Ahora")); lg.appendChild(s2); }
-    else { var s3 = el("span"); s3.innerHTML = '<b class="now"></b>'; s3.appendChild(document.createTextNode(pre ? "Al inicio" : "Ahora")); lg.appendChild(s3); }
-    art.appendChild(lg);
-    var zones = el("div", "zones"); ["En entrenamiento", "En construcción", "Fuerte", "Superpoder"].forEach(function (z) { zones.appendChild(el("span", null, z)); }); art.appendChild(zones);
-
-    D.DIMENSIONS.forEach(function (d) {
-      var nowRaw = now.dims[d.id], st = F.stateOf(nowRaw), box = el("div", "dim");
-      var top = el("div", "dim-top"); top.appendChild(el("span", "dim-name", d.icon + " " + d.fam));
-      var chips = el("div", "chips"); chips.appendChild(el("span", "chip", D.STATES[st].name));
-      if (cmpBy[d.id]) chips.appendChild(el("span", "chip " + cmpBy[d.id].label, CHIP[cmpBy[d.id].label]));
-      top.appendChild(chips); box.appendChild(top);
-      var tr = el("div", "track"); ["z0", "z1", "z2", "z3"].forEach(function (z) { tr.appendChild(el("i", z)); });
-      var desc = D.STATES[st].name; tr.setAttribute("role", "img");
-      if (pre && post) {
-        var m1 = el("span", "mk pre"); m1.style.left = markerLeft(pre.dims[d.id]); tr.appendChild(m1);
-        desc = "Al inicio: " + D.STATES[F.stateOf(pre.dims[d.id])].name + ". Ahora: " + D.STATES[st].name + ".";
-      } else desc = (pre ? "Al inicio: " : "Ahora: ") + D.STATES[st].name + ".";
-      var m2 = el("span", "mk now"); m2.style.left = markerLeft(nowRaw); tr.appendChild(m2);
-      tr.setAttribute("aria-label", d.fam + ". " + desc);
-      box.appendChild(tr); box.appendChild(el("p", null, d.family[st])); art.appendChild(box);
-    });
-
-    // Siguiente paso del adulto: qué, por qué y cómo (retos.js), según el área, el resultado y la edad de la hija o hijo.
-    var nx = FMRA_RETOS.next(F, D, sNow.dims, cmp, now.edad_rango || "10-12", "auto"), f = nx.d, ad = nx.adult;
-    art.appendChild(el("h3", "sec", "Para conversar esta semana"));
-    var talk = el("div", "talk");
-    var tg = el("p"); tg.appendChild(el("span", "tagp", ad.tag)); tg.appendChild(document.createTextNode(" " + f.icon + " " + f.fam)); talk.appendChild(tg);
-    if (ad.txt) talk.appendChild(el("p", null, ad.txt));
-    else { var p1 = el("p"); p1.appendChild(el("b", null, "Pregunta para abrir la conversación: ")); p1.appendChild(document.createTextNode(f.conversa)); talk.appendChild(p1); }
-    var dl = el("dl", "qpc");
-    [["Qué", ad.qpc.que], ["Por qué", ad.qpc.por], ["Cómo", ad.qpc.como]].forEach(function (z) { dl.appendChild(el("dt", null, z[0])); dl.appendChild(el("dd", null, z[1])); });
-    talk.appendChild(dl);
-    if (ad.les) talk.appendChild(el("p", "lessonp", "📘 " + ad.les));
-    art.appendChild(talk);
+    function drawCal(ids) { FMRA_UI.calendar(calHost, ctx, ids); }
+    var saved = lsGet(selKey, null);
+    CARDS = FMRA_UI.cards(cardsHost, ctx, { selectable: true, selected: saved && saved.length ? saved : null,
+      onFocus: function (id) { RADAR.select(id, false); },
+      onSelection: function (ids) { lsSet(selKey, ids); drawCal(ids); AI.update(ids); F.genDom(calHost, g); } });
+    art.appendChild(cardsHost);
+    CARDS.focus(CARDS.priority[0], false); RADAR.select(CARDS.priority[0], false);
+    art.appendChild(calHost); drawCal(CARDS.selected());
+    AI = FMRA_UI.prompt(aiHost, ctx, CARDS.selected()); art.appendChild(aiHost);
+    art.appendChild(liveHost); FMRA_UI.live(liveHost, ctx);
     art.appendChild(el("p", "small", "Sugerencia: pregúntale primero, con curiosidad, cómo se sintió al responder. Evita compararla con otras personas."));
     F.genDom(art, g);
     return art;

@@ -170,10 +170,7 @@
     <div id="r-radar"></div>
     <div class="sec">Tus superpoderes</div>
     <div class="powers" id="r-powers"></div>
-    <div class="sec">Tu próxima misión</div>
-    <p class="lead" id="r-intro" style="margin-bottom:8px"></p>
-    <ol class="missions" id="r-missions"></ol>
-    <p class="lesson" id="r-lesson" hidden></p>
+    <div id="r-cards"></div>
     <div class="closing">No estás tratando de demostrar que ya eres una fundadora. Estás entrenando los hábitos que usan las fundadoras todos los días.</div>
     <p class="note" id="r-views-note"></p>
     <div class="status" id="status" role="status"></div>
@@ -188,6 +185,7 @@
 <script src="radar.js"></script>
 <script src="report_api.js"></script>
 <script src="retos.js"></script>
+<script src="report_ui.js"></script>
 <script>
 (function () {
   "use strict";
@@ -215,6 +213,7 @@
   var SCREENS = ["adult", "intro", "quiz", "acomp", "report"];
   function show(stage) {
     S.stage = stage;
+    document.querySelector(".wrap").classList.toggle("wide", stage === "report");
     SCREENS.forEach(function (s) { $("s-" + s).hidden = (s !== stage); });
     var focusId = { adult: "h-adult", intro: "h-intro", quiz: "q-stem", acomp: "h-acomp", report: "h-report" }[stage];
     if (stage !== "adult") F.genDom($("s-" + stage), S.genero);
@@ -469,25 +468,26 @@
   }
 
   var LAST = null;
+  var RADAR = null, CARDS = null;
   function drawRadar(res, preDims) {
     var now = {}; D.DIMENSIONS.forEach(function (d) { now[d.id] = res.dims[d.id].raw; });
-    FMRA_RADAR.render($("r-radar"), { items: FMRA_RADAR.items(D, F, now, preDims), aria: "Tu mapa de áreas" + (preDims ? ", al inicio y ahora" : ""),
+    RADAR = FMRA_RADAR.render($("r-radar"), { onSelect: function (id) { if (CARDS) CARDS.focus(id, true); }, items: FMRA_RADAR.items(D, F, now, preDims), aria: "Tu mapa de áreas" + (preDims ? ", al inicio y ahora" : ""),
       names: { up: "Creciste", same: "Igual", down: "Para mirar con calma", top: "En tu máximo", ref: "Para entrenar" },
-      colors: { ink: "#F5F1FF", mute: "#B9AEE3", grid: "#3C3168", bg: "#211A42", now: "#FFC857", nowFill: "rgba(255,200,87,.18)", pre: "#B9AEE3", up: "#5EEAD4", same: "#B9AEE3", down: "#FFA94D", top: "#C4B5FD", ref: "#FFC857" },
+      colors: { panel: "rgba(255,255,255,.04)", sel: "#FFFFFF", ink: "#F5F1FF", mute: "#B9AEE3", grid: "#3C3168", bg: "#211A42", now: "#FFC857", nowFill: "rgba(255,200,87,.18)", pre: "#B9AEE3", up: "#5EEAD4", same: "#B9AEE3", down: "#FFA94D", top: "#C4B5FD", ref: "#FFC857" },
       labels: { pre: "Al inicio", now: "Ahora" } });
   }
   function demoPre() {
     var fam = lsGet(DEMO_FAM, {})[S.email.key], db = lsGet(DEMO_KEY, {});
     var rec = fam && db[fam.family_id + "-" + S.slot]; return rec && rec.pre ? rec.pre.dims : null;
   }
-  // Siguiente paso: 3 miniretos según el resultado y la edad (retos.js). Si bajó un área frente al inicio, el tono es más suave.
+  // Siguiente paso: una tarjeta por área con 3 miniretos según el resultado y la edad (retos.js). Si bajó un área frente al inicio, el tono es más suave.
+  var KID_THEME = { ink: "#F5F1FF", mute: "#B9AEE3", line: "#3C3168", card: "#2B2153", soft: "#362965", acc: "#FFC857", accInk: "#2A1A00", ref: "#FFC857", up: "#5EEAD4", down: "#FFA94D" };
   function drawMissions(res, preDims) {
     var cmp = null;
     if (preDims) { var raw = {}; D.DIMENSIONS.forEach(function (d) { raw[d.id] = res.dims[d.id].raw; }); cmp = F.compare({ dims: preDims, variant: "v10", acomp: "sola" }, { dims: raw, variant: "v10", acomp: "sola" }); }
-    var n = FMRA_RETOS.next(F, D, res.dims, cmp, S.edad || "10-12", "auto").kid;
-    $("r-intro").textContent = n.txt;
-    var ms = $("r-missions"); ms.innerHTML = ""; n.list.forEach(function (r) { ms.appendChild(el("li", null, r)); });
-    var ls = $("r-lesson"); ls.hidden = !n.les; ls.textContent = n.les ? "📘 " + n.les : "";
+    CARDS = FMRA_UI.cards($("r-cards"), { audience: "kid", dims: res.dims, cmp: cmp, age: S.edad || "10-12", g: S.genero || "f", pre: preDims || null, level: res.level, theme: KID_THEME, key: "kid" },
+      { onFocus: function (id) { if (RADAR) RADAR.select(id, false); } });
+    CARDS.focus(CARDS.priority[0], false); if (RADAR) RADAR.select(CARDS.priority[0], false);
   }
   function renderReport(res, preDims) {
     LAST = res;

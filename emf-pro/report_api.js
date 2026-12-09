@@ -39,13 +39,17 @@
         return { ok: true };
       });
   }
-  function fetchReport(s) {
+  function fetchReport(s, again) {
     var em = F.normalizeEmail(s && s.email);
     if (!em || !/^H[1-3]$/.test(s.slot || "")) return Promise.resolve({ notFound: true });
     if (local()) {
       var fam = lsGet(KEYS.fam, {})[em.key], db = lsGet(KEYS.db, {});
       var d = fam && db[fam.family_id + "-" + s.slot];
-      if (!d || (!d.pre && !d.post)) return Promise.resolve({ notFound: true });
+      if (!d || (!d.pre && !d.post)) {
+        // sin caché en este dispositivo: si la recuperación está activa, se pide al servidor el último resultado de esa hija o hijo y se guarda
+        if (!again && CFG.RECOVER && CFG.WEBHOOK_URL) return recover(s).then(function (r) { return r.ok ? fetchReport(s, true) : r; }, function () { return { notFound: true }; });
+        return Promise.resolve({ notFound: true });
+      }
       return Promise.resolve({ ok: true, family_id: fam.family_id, child: { slot: s.slot, genero: (d.post || d.pre || {}).genero || null, pre: d.pre || null, post: d.post || null } });
     }
     var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, CFG.REQUEST_TIMEOUT_MS || 10000);

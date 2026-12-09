@@ -13,8 +13,10 @@ window.FMRA_CONFIG = {
   // (solo puntajes, nunca respuestas). El webhook solo recibe y guarda. Poner true cuando exista una prueba de pertenencia (PIN, código por familia o Google).
   READ_BACK: false,
   // Recuperación opcional: si el caché se borró, un botón pide al servidor SOLO el inicio de la hija o hijo elegido (acción `report`). Requiere WEBHOOK_URL.
-  RECOVER: false,
+  RECOVER: true,
   // El webhook actual solo REGISTRA envíos (action:"submit"). Mientras no atienda `check_code`, el código se compara aquí (puerta suave: el código queda visible en el código de la página). Poner true cuando n8n valide el código.
   CHECK_CODE_REMOTE: false,
+  LIVE_URL: "https://inspire-canvas-spark.lovable.app/",   // enlace de Creanovas in live (el mismo de la landing)
+  LIVE_PROMO: "Promoción especial para familias Creanova.",
   CACHE_DAYS: 180            // el caché local se borra solo pasado este tiempo
 };
