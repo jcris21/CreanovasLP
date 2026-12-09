@@ -31,6 +31,7 @@
     ".dc-mt{padding:0 16px 12px}.mt{position:relative;display:flex;height:12px;border-radius:7px;overflow:hidden}.mt i{flex:1;border-right:2px solid var(--rp-card)}.mt i:last-child{border-right:0}",
     ".mt .z0{background:#F3DDE0}.mt .z1{background:#FBEBC8}.mt .z2{background:#D9EFD9}.mt .z3{background:#C9E8E2}",
     ".mtw{position:relative}.mk{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid var(--rp-ink)}.mk.pre{background:var(--rp-card)}.mk.now{background:var(--rp-ink);border-color:var(--rp-card);box-shadow:0 0 0 2px var(--rp-ink)}",
+    ".mlg{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:13px;font-weight:600;color:var(--rp-ink)}.mlk{display:inline-flex;align-items:center;gap:7px}.mlk .mk{position:static;display:inline-block;transform:none;flex:none}",
     ".mtl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--rp-mute);margin-top:4px}",
     ".dc-b{padding:2px 18px 18px;border-top:1px dashed var(--rp-line);margin:0 0 0}.dc-b p{margin:10px 0 0}.dc-b .small{font-size:14px;color:var(--rp-mute)}",
     ".dc-b dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.dc-b dt{font-weight:700;color:var(--rp-acc);text-transform:uppercase;font-size:12px;letter-spacing:.06em;padding-top:3px}.dc-b dd{margin:0}",
@@ -135,10 +136,14 @@
       // medidor: dónde está hoy (y dónde estaba al inicio)
       var mt = el("div", "dc-mt"), mw = el("div", "mtw"), tr = el("div", "mt"); ["z0", "z1", "z2", "z3"].forEach(function (z) { tr.appendChild(el("i", z)); }); mw.appendChild(tr);
       var desc = "Hoy: " + D.STATES[st].name + ".";
-      if (ctx.pre) { var m1 = el("span", "mk pre"); m1.style.left = markerLeft(ctx.pre[id]); mw.appendChild(m1); desc = "Al inicio: " + D.STATES[F.stateOf(ctx.pre[id])].name + ". Ahora: " + D.STATES[st].name + "."; }
-      var m2 = el("span", "mk now"); m2.style.left = markerLeft(nowRaw); mw.appendChild(m2);
+      if (ctx.pre) { var m1 = el("span", "mk pre"); m1.title = "Resultado anterior"; m1.style.left = markerLeft(ctx.pre[id]); mw.appendChild(m1); desc = "Al inicio: " + D.STATES[F.stateOf(ctx.pre[id])].name + ". Ahora: " + D.STATES[st].name + "."; }
+      var m2 = el("span", "mk now"); m2.title = "Resultado actual"; m2.style.left = markerLeft(nowRaw); mw.appendChild(m2);
       mw.setAttribute("role", "img"); mw.setAttribute("aria-label", (kid ? d.child : d.fam) + ". " + desc); mt.appendChild(mw);
-      var ml = el("div", "mtl"); ["En entrenamiento", "En construcción", "Fuerte", "Superpoder"].forEach(function (z) { ml.appendChild(el("span", null, z)); }); mt.appendChild(ml); card.appendChild(mt);
+      var ml = el("div", "mtl"); ["En entrenamiento", "En construcción", "Fuerte", "Superpoder"].forEach(function (z) { ml.appendChild(el("span", null, z)); }); mt.appendChild(ml);
+      var lg = el("div", "mlg"); lg.setAttribute("aria-hidden", "true");
+      if (ctx.pre) { var k1 = el("span", "mlk"); k1.appendChild(el("i", "mk pre")); k1.appendChild(document.createTextNode("Resultado anterior")); lg.appendChild(k1); }
+      var k2 = el("span", "mlk"); k2.appendChild(el("i", "mk now")); k2.appendChild(document.createTextNode("Resultado actual")); lg.appendChild(k2);
+      mt.appendChild(lg); card.appendChild(mt);
       // cuerpo: el plan
       var body = el("div", "dc-b"); body.id = "dcb-" + id; body.hidden = true;
       if (kid) {
