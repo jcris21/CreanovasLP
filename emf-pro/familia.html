@@ -81,8 +81,8 @@
 
     var art = el("article", "panel");
     var head = el("div", "child-head");
-    var name = document.createElement("input"); name.type = "text"; name.maxLength = 40; name.setAttribute("aria-label", F.gen("Nombre de tu hija (solo se guarda en este dispositivo)", g));
-    name.placeholder = F.gen("Hija ", g) + ch.slot.replace("H", ""); try { name.value = localStorage.getItem("fmra_label_" + key) || ""; } catch (e) {}
+    var name = document.createElement("input"); name.type = "text"; name.maxLength = 40; name.setAttribute("aria-label", "Nombre de tu hij@ (solo se guarda en este dispositivo)");
+    name.placeholder = "Hij@ " + ch.slot.replace("H", ""); try { name.value = localStorage.getItem("fmra_label_" + key) || ""; } catch (e) {}
     name.addEventListener("input", function () { try { localStorage.setItem("fmra_label_" + key, name.value); } catch (e) {} });
     head.appendChild(name);
     var badges = el("div", "badges");
@@ -144,7 +144,7 @@
 
   function bar(g) {
     var b = el("div", "viewbar");
-    var k = el("a", "btn ghost", "Vista de la hija"); k.href = "./?v=hija";
+    var k = el("a", "btn ghost", "Vista de hij@"); k.href = "./?v=hija";
     var o = el("a", "btn ghost", "Ver otra hija o hijo"); o.href = "./?v=hijos";
     b.appendChild(k); b.appendChild(o); F.genDom(b, g); return b;
   }

@@ -18,7 +18,7 @@
   <section class="card" id="s-adult" aria-labelledby="h-adult">
     <span class="adult-tag">Para el adulto</span>
     <h1 id="h-adult" tabindex="-1">Antes de empezar</h1>
-    <p class="lead">Este cuestionario lo responde tu hija, sola. Lo que ella piensa de verdad es lo que más ayuda; no hay respuestas que corregir.</p>
+    <p class="lead">Este cuestionario lo responde tu hij@, sin ayuda. Lo que piensa de verdad es lo que más ayuda; no hay respuestas que corregir.</p>
 
     <div id="a-1">
       <label class="field" for="code">Tu código personal <span class="hint">(no lo compartas con nadie ajeno a tu familia)</span></label>
@@ -92,7 +92,7 @@
 
       <label class="check"><input type="checkbox" id="c-tutor"><span>Doy mi consentimiento como madre, padre o tutor/a para que Creanova use estas respuestas, vinculadas a mi correo, para enviarme el reporte familiar y comparar el inicio con el final del curso.</span></label>
       <label class="check"><input type="checkbox" id="c-agg"><span><b>Opcional:</b> autorizo que, de forma anónima y agregada, estos resultados se usen como evidencia del impacto del curso.</span></label>
-      <label class="check"><input type="checkbox" id="c-solo"><span>Voy a dejar que responda sola y no voy a mirar sus respuestas mientras lo hace.</span></label>
+      <label class="check"><input type="checkbox" id="c-solo"><span>Voy a dejar que mi hij@ responda sin ayuda y no voy a mirar sus respuestas mientras lo hace.</span></label>
 
       <p class="err" id="e-adult" role="alert"></p>
       <button class="cta" id="b-adult" type="button">Permitir que mi hij@ empiece el test</button>
@@ -162,7 +162,7 @@
   <!-- 5. Reporte de la niña -->
   <section class="card" id="s-report" hidden aria-labelledby="h-report">
     <div class="views" role="group" aria-label="Vista del reporte">
-      <button type="button" id="v-kid" aria-pressed="true">Vista de la hija</button>
+      <button type="button" id="v-kid" aria-pressed="true">Vista de hij@</button>
       <button type="button" id="v-adult" aria-pressed="false" disabled>Vista del adulto</button>
     </div>
     <div class="level"><div class="badge" aria-hidden="true">🌟</div><h2 id="h-report" tabindex="-1"></h2><p id="r-level"></p></div>
@@ -324,7 +324,7 @@
     var vl = $("v-slot-list"); vl.innerHTML = "";
     seen.forEach(function (h) {
       var lab = el("label", "choice"), inp = document.createElement("input"); inp.type = "radio"; inp.name = "vslot"; inp.value = h.slot;
-      var t = F.gen("Hija ", h.genero) + slotNum(h.slot) + " · inicio " + (h.pre ? "✓" : "—") + " · final " + (h.post ? "✓" : "—");
+      var t = "Hij@ " + slotNum(h.slot) + " · inicio " + (h.pre ? "✓" : "—") + " · final " + (h.post ? "✓" : "—");
       lab.appendChild(inp); lab.appendChild(el("span", "box", t)); vl.appendChild(lab);
     });
     if (seen.length === 1) vl.querySelector("input").checked = true;
@@ -386,7 +386,7 @@
     var disp = radio("dispositivo");
     if (!disp) { err.textContent = "Cuéntanos de quién es este dispositivo."; return; }
     if (!$("c-tutor").checked) { err.textContent = "Necesitamos tu consentimiento para continuar."; return; }
-    if (!$("c-solo").checked) { err.textContent = "Confirma que dejarás que responda sola."; return; }
+    if (!$("c-solo").checked) { err.textContent = "Confirma que dejarás que responda sin ayuda."; return; }
     S.slot = slot; S.fase = fase; S.genero = gen; S.dispositivo = disp; S.consentAgg = $("c-agg").checked; S.submissionId = uuid();
     ssDel(PROG_KEY); show("intro");
   });
