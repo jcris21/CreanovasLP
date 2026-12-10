@@ -418,8 +418,8 @@ fbq('track', 'PageView');
         </svg>
       </div>
       <div style="position:relative;z-index:1;max-width:720px;margin:0 auto;padding:52px 24px 40px;text-align:center;">
-      <div style="display:inline-flex;align-items:center;gap:6px;background:#2B2153;border:1px solid #3C3168;color:#FFC857;font-family:'Baloo 2',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;padding:6px 14px;border-radius:999px;margin-bottom:22px;">CreaNovas</div>
-      <h1 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.16;margin:0 0 18px;text-wrap:pretty;">Tu hij@ ya sabe usar tecnología. Ahora enséñale a <span id="cn-hero-typed" style="color:#FFC857;"></span><span id="cn-hero-cursor" style="display:inline-block;width:3px;height:0.9em;background:#5EEAD4;vertical-align:-0.12em;margin-left:2px;animation:cnCursorPulse 0.9s ease-in-out infinite;">&nbsp;</span></h1>
+      <img src="./assets/creanovas-logo.png" alt="CreaNovas" style="height:64px;width:auto;margin-bottom:18px;">
+      <h1 id="cn-hero-h1" style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.16;margin:0 0 18px;text-wrap:pretty;">Tu hij@ ya sabe usar tecnología. Ahora enséñale a <span id="cn-hero-typed" style="color:#FFC857;"></span><span id="cn-hero-cursor" style="display:inline-block;width:3px;height:0.9em;background:#5EEAD4;vertical-align:-0.12em;margin-left:2px;animation:cnCursorPulse 0.9s ease-in-out infinite;">&nbsp;</span></h1>
       <p style="color:#B4A9DE;font-size:17px;line-height:1.65;max-width:600px;margin:0 auto 28px;text-wrap:pretty;">Desbloqueamos su potencial como creador de soluciones mediante habilidades de tecnoemprendimiento social&nbsp;</p>
       <div style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(255,200,87,.14),rgba(94,234,212,.08));border:1px solid #3C3168;border-radius:16px;padding:12px 18px;margin:0 0 28px;text-align:left;max-width:480px;">
         <span style="font-size:22px;">🏆</span>
@@ -2323,6 +2323,7 @@ class Component extends DCLogic {
 
   _startTypewriter() {
     const el = document.getElementById('cn-hero-typed');
+    const h1 = document.getElementById('cn-hero-h1');
     if (!el) return;
     const phrases = [
       'construir el futuro con ella.',
@@ -2330,6 +2331,18 @@ class Component extends DCLogic {
       'crear soluciones que transformen su mundo.',
       'usar la IA para crear, no solo consumir.'
     ];
+    const lockHeight = () => {
+      if (!h1) return;
+      const prev = el.textContent;
+      h1.style.minHeight = '';
+      el.textContent = 'crear soluciones que transformen su mundo.';
+      const h = h1.offsetHeight;
+      h1.style.minHeight = h + 'px';
+      el.textContent = prev;
+    };
+    lockHeight();
+    this._twResize = () => lockHeight();
+    window.addEventListener('resize', this._twResize);
     const TYPE_MS = 2000;
     const HOLD_MS = 3000;
     let i = 0;
@@ -2367,6 +2380,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     if (this._typewriterCancel) this._typewriterCancel();
     if (this._twTimer) clearTimeout(this._twTimer);
+    if (this._twResize) window.removeEventListener('resize', this._twResize);
     if (this._revealScroll) {
       window.removeEventListener('scroll', this._revealScroll);
       window.removeEventListener('resize', this._revealScroll);
