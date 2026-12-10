@@ -135,6 +135,7 @@ fbq('track', 'PageView');
   @keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:.75;}}
   @keyframes cnGalaxyDrift{0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.5;}50%{transform:translate3d(0,-14px,0) scale(1.06);opacity:.8;}}
   @keyframes cnCstGlow{0%,100%{opacity:.22;}50%{opacity:.55;}}
+  @keyframes cnCursorPulse{0%,100%{opacity:1;}50%{opacity:.1;}}
   .cn-galaxy{position:absolute;border-radius:50%;animation:cnGalaxyDrift var(--gd,16s) ease-in-out infinite;will-change:transform;}
   .cn-cst{animation:cnCstGlow var(--cd,9s) ease-in-out infinite;}
   @media (prefers-reduced-motion:reduce){.cn-galaxy,.cn-cst{animation:none;}}
@@ -418,7 +419,7 @@ fbq('track', 'PageView');
       </div>
       <div style="position:relative;z-index:1;max-width:720px;margin:0 auto;padding:52px 24px 40px;text-align:center;">
       <div style="display:inline-flex;align-items:center;gap:6px;background:#2B2153;border:1px solid #3C3168;color:#FFC857;font-family:'Baloo 2',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;padding:6px 14px;border-radius:999px;margin-bottom:22px;">CreaNovas</div>
-      <h1 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.16;margin:0 0 18px;text-wrap:pretty;">Tu hij@ ya sabe usar tecnología. Ahora enséñale a construir el futuro con ella.</h1>
+      <h1 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.16;margin:0 0 18px;text-wrap:pretty;">Tu hij@ ya sabe usar tecnología. Ahora enséñale a <span id="cn-hero-typed" style="color:#FFC857;"></span><span id="cn-hero-cursor" style="display:inline-block;width:3px;height:0.9em;background:#5EEAD4;vertical-align:-0.12em;margin-left:2px;animation:cnCursorPulse 0.9s ease-in-out infinite;">&nbsp;</span></h1>
       <p style="color:#B4A9DE;font-size:17px;line-height:1.65;max-width:600px;margin:0 auto 28px;text-wrap:pretty;">Desbloqueamos su potencial como creador de soluciones mediante habilidades de tecnoemprendimiento social&nbsp;</p>
       <div style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(255,200,87,.14),rgba(94,234,212,.08));border:1px solid #3C3168;border-radius:16px;padding:12px 18px;margin:0 0 28px;text-align:left;max-width:480px;">
         <span style="font-size:22px;">🏆</span>
@@ -498,11 +499,11 @@ fbq('track', 'PageView');
           <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px;">
             <li class="fam-item" style="display:flex;gap:12px;color:#F5F1FF;font-size:15.5px;line-height:1.6;transition-delay:120ms;">
               <span style="flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:rgba(94,234,212,.14);border:1px solid #0F766E;color:#5EEAD4;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px;">✓</span>
-              <span>Su hijo/a tiene <strong style="font-weight:700;">entre 10 y 17 años</strong> y pasa tiempo frente a pantallas — como casi todos hoy — pero ustedes quieren que ese tiempo <strong style="font-weight:700;">también construya algo</strong>, no solo lo consuma.</span>
+              <span>Su hijo/a tiene <strong style="font-weight: 700;">entre 10 y 17 años</strong> y pasa tiempo frente a pantallas — pero ustedes quieren que ese tiempo <strong style="font-weight: 700;">también construya algo</strong>, no solo lo consuma.</span>
             </li>
             <li class="fam-item" style="display:flex;gap:12px;color:#F5F1FF;font-size:15.5px;line-height:1.6;transition-delay:220ms;">
               <span style="flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:rgba(94,234,212,.14);border:1px solid #0F766E;color:#5EEAD4;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px;">✓</span>
-              <span>Buscan <strong style="font-weight:700;">formación STEAM</strong> que vaya más allá de "aprender a programar" y toque <strong style="font-weight:700;">propósito, pensamiento crítico y comunicación real</strong>.</span>
+              <span>Aceptan una&nbsp;<strong style="font-weight: 700;">formación STEAM</strong> que vaya más allá de "solo aprender a programar", estimule&nbsp; su&nbsp;<strong style="font-weight: 700;">pensamiento crítico e innovador para proponer soluciones ante problemas reales de la sociedad.&nbsp;</strong></span>
             </li>
             <li class="fam-item" style="display:flex;gap:12px;color:#F5F1FF;font-size:15.5px;line-height:1.6;transition-delay:320ms;">
               <span style="flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:rgba(94,234,212,.14);border:1px solid #0F766E;color:#5EEAD4;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px;">✓</span>
@@ -510,7 +511,7 @@ fbq('track', 'PageView');
             </li>
             <li class="fam-item" style="display:flex;gap:12px;color:#F5F1FF;font-size:15.5px;line-height:1.6;transition-delay:420ms;">
               <span style="flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:rgba(94,234,212,.14);border:1px solid #0F766E;color:#5EEAD4;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px;">✓</span>
-              <span>Valoran que el aprendizaje termine en <strong style="font-weight:700;">algo tangible</strong>: un modelo de negocio, una landing publicada, una presentación con datos reales.</span>
+              <span>Valoran que aprenda tempranamente habilidades de emprendedores exitosos que no se enseña en la vida escolar adaptado a su edad y tendencias technológicas.</span>
             </li>
           </ul>
         </div>
@@ -1854,7 +1855,7 @@ fbq('track', 'PageView');
             <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;">¿Necesita saber programar antes de tomar el curso?</span>
             <span style="color:#8579B0;transition:transform .25s ease;transform:{{ faq0Rot }};">▾</span>
           </div>
-          <sc-if value="{{ faq0Open }}"><p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:12px 0 0;">No. Este curso es sobre propósito, modelo de negocio y comunicación — sin código.</p></sc-if>
+          <sc-if value="{{ faq0Open }}"><p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:12px 0 0;">No. Este curso es sobre propósito, modelo de negocio y comunicación — sin código. Para que aprenda implementar sus soluciones propuestas tenemos un Programa complementario llamado Creanovas en vivo que te recomendamos visitar.</p></sc-if>
         </div>
 
         <div style="background:#211A42;border:1px solid #3C3168;border-radius:16px;padding:20px;">
@@ -1862,7 +1863,7 @@ fbq('track', 'PageView');
             <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;">¿Cuánto tiempo toma completarlo?</span>
             <span style="color:#8579B0;transition:transform .25s ease;transform:{{ faq1Rot }};">▾</span>
           </div>
-          <sc-if value="{{ faq1Open }}"><p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:12px 0 0;">El Tópico 0 lo completan a su propio ritmo,con una duracion de alrededor de 2 horas y tiempo adicional para elaborar sus entregables por lección, donde también incluye momentos de compartir con sus cuidadores.</p></sc-if>
+          <sc-if value="{{ faq1Open }}"><p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:12px 0 0;">El Tópico 0 lo completan a su propio ritmo en su semana ,con una duración de alrededor de 2-3 horas y tiempo adicional para elaborar sus entregables por lección, donde también incluye momentos de compartir con sus cuidadores.</p></sc-if>
         </div>
 
         <div style="background:#211A42;border:1px solid #3C3168;border-radius:16px;padding:20px;">
@@ -1870,7 +1871,7 @@ fbq('track', 'PageView');
             <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;">¿Incluye los Tópicos 1 al 4? ¿Cuándo se liberan?</span>
             <span style="color:#8579B0;transition:transform .25s ease;transform:{{ faq2Rot }};">▾</span>
           </div>
-          <sc-if value="{{ faq2Open }}"><p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:12px 0 0;">Se están construyendo activamente. No hay fecha exacta que prometer, pero como Familia Fundadora tu acceso los incluye automáticamente apenas cada uno esté listo — sin costo adicional.</p></sc-if>
+          <sc-if value="{{ faq2Open }}"><p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:12px 0 0;">Se están construyendo activamente. No hay fecha exacta que prometer, pero como Familia Fundadora tu acceso los incluye automáticamente apenas cada uno esté listo — tendran beneficio exclusivo por formar parte de la comunidad creanova.</p></sc-if>
         </div>
 
         <div style="background:#211A42;border:1px solid #3C3168;border-radius:16px;padding:20px;">
@@ -1878,7 +1879,7 @@ fbq('track', 'PageView');
             <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;">¿Tengo que acompañar a mi hijo/a en cada lección?</span>
             <span style="color:#8579B0;transition:transform .25s ease;transform:{{ faq3Rot }};">▾</span>
           </div>
-          <sc-if value="{{ faq3Open }}"><p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:12px 0 0;">No en cada minuto — hay momentos puntuales donde se pide participación del adulto (por ejemplo, validando su primera campaña juntos).</p></sc-if>
+          <sc-if value="{{ faq3Open }}"><p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:12px 0 0;">No en cada minuto — hay momentos puntuales donde se pide participación del adulto (por ejemplo, validando sus avances escribe en las plantillas del curso tras terminar cada lección. Una oportunidad genuina para crear momentos de conexión única con tu hij@.</p></sc-if>
         </div>
 
         <div style="background:#211A42;border:1px solid #3C3168;border-radius:16px;padding:20px;">
@@ -1991,6 +1992,7 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
+    this._startTypewriter();
     this._checkReveals = () => {
       const vh = window.innerHeight || 800;
       document.querySelectorAll('[data-reveal]:not(.is-visible), .bar-fill:not(.is-visible)').forEach((el) => {
@@ -2319,11 +2321,52 @@ class Component extends DCLogic {
     this._novaCheck();
   }
 
+  _startTypewriter() {
+    const el = document.getElementById('cn-hero-typed');
+    if (!el) return;
+    const phrases = [
+      'construir el futuro con ella.',
+      'convertir sus ideas en proyectos reales.',
+      'crear soluciones que transformen su mundo.',
+      'usar la IA para crear, no solo consumir.'
+    ];
+    const TYPE_MS = 2000;
+    const HOLD_MS = 3000;
+    let i = 0;
+    let cancelled = false;
+    this._typewriterCancel = () => { cancelled = true; };
+    const typeOne = (text, cb) => {
+      let c = 0;
+      const step = () => {
+        if (cancelled) return;
+        c++;
+        el.textContent = text.slice(0, c);
+        if (c < text.length) {
+          this._twTimer = setTimeout(step, TYPE_MS / text.length);
+        } else {
+          this._twTimer = setTimeout(cb, HOLD_MS);
+        }
+      };
+      step();
+    };
+    const loop = () => {
+      if (cancelled) return;
+      el.textContent = '';
+      typeOne(phrases[i], () => {
+        i = (i + 1) % phrases.length;
+        loop();
+      });
+    };
+    loop();
+  }
+
   componentDidUpdate() {
     if (this._checkReveals) this._checkReveals();
   }
 
   componentWillUnmount() {
+    if (this._typewriterCancel) this._typewriterCancel();
+    if (this._twTimer) clearTimeout(this._twTimer);
     if (this._revealScroll) {
       window.removeEventListener('scroll', this._revealScroll);
       window.removeEventListener('resize', this._revealScroll);
