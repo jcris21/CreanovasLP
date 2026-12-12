@@ -151,6 +151,12 @@ fbq('track', 'PageView');
   a:hover{color:#FFC857;}
   @media (max-width:760px){
     .nav-link-extra{display:none !important;}
+    nav > div{padding:8px 14px !important;gap:6px !important;}
+    .cn-nav-icon{display:none !important;}
+    .cn-nav-logo{order:2 !important;margin-left:auto !important;margin-right:0 !important;font-size:16px !important;}
+    .cn-nav-group{order:1 !important;flex-wrap:nowrap !important;gap:6px !important;}
+    .cn-nav-cta{order:2 !important;font-size:10.5px !important;padding:5px 10px !important;}
+    .cn-nav-live{order:1 !important;font-size:10px !important;padding:5px 9px !important;gap:4px !important;}
   }
   @media (max-width:640px){
     .lesson-row{grid-template-columns:1fr !important;}
@@ -317,9 +323,9 @@ fbq('track', 'PageView');
   @keyframes cnQidxPulse{0%,100%{box-shadow:0 6px 16px rgba(6,3,20,.5);}50%{box-shadow:0 6px 16px rgba(6,3,20,.5),0 0 0 4px rgba(255,200,87,.18);}}
   @media (max-width:760px){
     .cn-qidx{display:block;}
-    .cn-qidx-fab{all:unset;cursor:pointer;position:fixed;left:16px;top:70px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FFC857,#FFB020);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(255,200,87,.4);z-index:120;transition:transform .15s ease;}
-    .cn-qidx-fab:active{transform:scale(.94);}
-    .cn-qidx-marker{position:fixed;left:76px;top:82px;z-index:120;display:inline-flex;align-items:center;gap:5px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11.5px;color:#FFC857;background:#211A42;border:1px solid #FFC857;padding:6px 12px 6px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px rgba(6,3,20,.5);animation:cnQidxPulse 1.8s ease-in-out infinite;pointer-events:none;}
+    .cn-qidx-fab{all:unset;cursor:grab;touch-action:none;position:fixed;left:16px;top:54px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FFC857,#FFB020);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(255,200,87,.4);z-index:120;transition:transform .15s ease;}
+    .cn-qidx-fab:active{cursor:grabbing;transform:scale(.94);}
+    .cn-qidx-marker{position:fixed;left:76px;top:66px;z-index:120;display:inline-flex;align-items:center;gap:5px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11.5px;color:#FFC857;background:#211A42;border:1px solid #FFC857;padding:6px 12px 6px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px rgba(6,3,20,.5);animation:cnQidxPulse 1.8s ease-in-out infinite;pointer-events:none;}
     .cn-qidx-marker.is-hidden{display:none;}
     .cn-qidx-scrim{position:fixed;inset:0;background:rgba(6,3,20,.6);z-index:118;opacity:0;pointer-events:none;transition:opacity .25s ease;}
     .cn-qidx-sheet{position:fixed;left:0;right:0;bottom:0;z-index:119;background:#1B1538;border:1px solid #3C3168;border-bottom:none;border-radius:20px 20px 0 0;padding:10px 10px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -20px 50px rgba(6,3,20,.55);transform:translateY(100%);transition:transform .32s cubic-bezier(.22,1,.36,1);max-height:70vh;overflow-y:auto;}
@@ -328,9 +334,11 @@ fbq('track', 'PageView');
     .cn-qidx-grabber{width:36px;height:4px;background:#3C3168;border-radius:2px;margin:4px auto 14px;}
     .cn-qidx-title{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:13px;color:#8579B0;letter-spacing:.08em;text-transform:uppercase;padding:0 10px 10px;}
     .cn-qidx-list{display:flex;flex-direction:column;}
-    .cn-qidx-row{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:12px 10px;border-radius:12px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:14px;color:#B4A9DE;}
+    .cn-qidx-row{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:12px 10px;border-radius:12px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:14px;color:#B4A9DE;transition:transform .12s ease, background .12s ease, color .12s ease;}
     .cn-qidx-row .cn-qidx-dot{width:8px;height:8px;border-radius:50%;background:#3C3168;flex:0 0 auto;transition:background .2s ease;}
     .cn-qidx-row .cn-qidx-tag{margin-left:auto;font-size:11px;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;display:none;}
+    .cn-qidx-row:active{transform:translateX(3px) scale(1.02);background:rgba(94,234,212,.22) !important;color:#F5F1FF !important;}
+    .cn-qidx-row:active .cn-qidx-dot{background:#5EEAD4 !important;}
     .cn-qidx-row.is-active{color:#F5F1FF;background:rgba(94,234,212,.08);}
     .cn-qidx-row.is-active .cn-qidx-dot{background:#5EEAD4;}
     .cn-qidx-row.is-active .cn-qidx-tag{display:inline;}
@@ -366,17 +374,17 @@ fbq('track', 'PageView');
 
     <nav style="position:sticky;top:0;z-index:100;background:rgba(21,15,46,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(60,49,104,.5);">
       <div style="max-width:960px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:10px;">
-        <div style="position:relative;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#FFC857,#FF6B6B);display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto;">🚀
+        <div class="cn-nav-icon" style="position:relative;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#FFC857,#FF6B6B);display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto;">🚀
           <span style="position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:#FFC857;box-shadow:0 0 8px 3px rgba(255,200,87,.6),0 0 20px 6px rgba(255,200,87,.25);animation:twinkle 2.4s ease-in-out infinite;"></span>
         </div>
-        <a href="#inicio" style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;text-decoration:none;color:#F5F1FF;margin-right:auto;">crea<span style="color:#FFC857;">novas</span></a>
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <a href="#inicio" class="cn-nav-logo" style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;text-decoration:none;color:#F5F1FF;margin-right:auto;">crea<span style="color:#FFC857;">novas</span></a>
+        <div class="cn-nav-group" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <a href="#resultados" class="nav-link-extra" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Resultados</a>
           <a href="#contenido" class="nav-link-extra" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Programa</a>
           <a href="#testimonios" class="nav-link-extra" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Testimonios</a>
           <a href="#faq" class="nav-link-extra" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">FAQ</a>
-          <a href="#oferta" style="font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:700;color:#2A1A00;text-decoration:none;background:linear-gradient(135deg,#FFC857,#FFB020);padding:7px 16px;border-radius:999px;white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 4px 12px rgba(255,200,87,.25);" style-hover="transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,200,87,.55),0 0 24px rgba(255,200,87,.4);" style-active="transform:translateY(0);">Inscríbete</a>
-          <a href="https://inspire-canvas-spark.lovable.app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:700;color:#5EEAD4;text-decoration:none;border:1px solid #0F766E;padding:6px 14px;border-radius:999px;white-space:nowrap;transition:background .2s ease;" style-hover="background:rgba(94,234,212,.1);"><span style="width:8px;height:8px;border-radius:50%;background:#5EEAD4;box-shadow:0 0 6px 2px rgba(94,234,212,.7),0 0 16px 5px rgba(94,234,212,.3);animation:twinkle 1.6s ease-in-out infinite;flex:0 0 auto;"></span>Ver Creanovas en Vivo</a>
+          <a href="#oferta" class="cn-nav-cta" style="font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:700;color:#2A1A00;text-decoration:none;background:linear-gradient(135deg,#FFC857,#FFB020);padding:7px 16px;border-radius:999px;white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 4px 12px rgba(255,200,87,.25);" style-hover="transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,200,87,.55),0 0 24px rgba(255,200,87,.4);" style-active="transform:translateY(0);">Inscríbete</a>
+          <a href="https://inspire-canvas-spark.lovable.app/" target="_blank" rel="noopener" class="cn-nav-live" style="display:inline-flex;align-items:center;gap:6px;font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:700;color:#5EEAD4;text-decoration:none;border:1px solid #0F766E;padding:6px 14px;border-radius:999px;white-space:nowrap;transition:background .2s ease;" style-hover="background:rgba(94,234,212,.1);"><span style="width:8px;height:8px;border-radius:50%;background:#5EEAD4;box-shadow:0 0 6px 2px rgba(94,234,212,.7),0 0 16px 5px rgba(94,234,212,.3);animation:twinkle 1.6s ease-in-out infinite;flex:0 0 auto;"></span>Ver Creanovas en Vivo</a>
         </div>
       </div>
     </nav>
@@ -2260,7 +2268,42 @@ class Component extends DCLogic {
       }
     };
 
-    if (fab) fab.addEventListener('click', () => setOpen(!root.classList.contains('is-open')));
+    if (fab) {
+      let dragging = false, moved = false, startX = 0, startY = 0, originLeft = 0, originTop = 0;
+      this._qidxFabMove = (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!moved && Math.hypot(dx, dy) > 6) {
+          moved = true;
+          hideMarker();
+          try { localStorage.setItem(SEEN_KEY, '1'); } catch (err) {}
+        }
+        if (!moved) return;
+        const w = fab.offsetWidth || 52;
+        const h = fab.offsetHeight || 52;
+        const nx = Math.max(8, Math.min(window.innerWidth - w - 8, originLeft + dx));
+        const ny = Math.max(8, Math.min(window.innerHeight - h - 8, originTop + dy));
+        fab.style.left = nx + 'px';
+        fab.style.top = ny + 'px';
+      };
+      this._qidxFabUp = () => { dragging = false; };
+      fab.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        const r = fab.getBoundingClientRect();
+        originLeft = r.left;
+        originTop = r.top;
+      });
+      window.addEventListener('pointermove', this._qidxFabMove);
+      window.addEventListener('pointerup', this._qidxFabUp);
+      fab.addEventListener('click', () => {
+        if (moved) { moved = false; return; }
+        setOpen(!root.classList.contains('is-open'));
+      });
+    }
     if (scrim) scrim.addEventListener('click', () => setOpen(false));
 
     rows.forEach((row) => {
@@ -2507,6 +2550,8 @@ class Component extends DCLogic {
     if (this._novaFallback) clearTimeout(this._novaFallback);
     if (this._novaRaf) cancelAnimationFrame(this._novaRaf);
     if (this._qidxObs) this._qidxObs.disconnect();
+    if (this._qidxFabMove) window.removeEventListener('pointermove', this._qidxFabMove);
+    if (this._qidxFabUp) window.removeEventListener('pointerup', this._qidxFabUp);
   }
 
   toggleObj(i) { this.setState((s) => ({ openObj: s.openObj === i ? null : i })); }
