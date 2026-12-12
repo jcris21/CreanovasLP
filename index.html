@@ -23,6 +23,17 @@ window.__resources = {
   "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "./vendor/react-dom.production.min.js"
 };
 </script>
+<!-- Preload the runtime's critical chain (React vendor files + the hero modules fetched by
+     x-import) so they download in parallel with support.js instead of being discovered only
+     after it executes. Script preloads match loadScript() (no crossorigin); the x-import
+     modules are read with fetch(), hence as="fetch" crossorigin. -->
+<link rel="preload" as="script" href="./vendor/react.production.min.js">
+<link rel="preload" as="script" href="./vendor/react-dom.production.min.js">
+<link rel="preload" as="fetch" crossorigin href="./animations-v3.compiled.js">
+<link rel="preload" as="fetch" crossorigin href="./rocket-piece.js">
+<!-- Paint the brand background immediately: the page body is rendered by JS, so without this
+     the visitor sees white until the runtime finishes. Matches the root div's gradient. -->
+<style>html,body{background:#150F2E;}</style>
 <script src="./support.js"></script>
 </head>
 <body>

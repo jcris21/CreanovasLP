@@ -105,6 +105,8 @@
     var animate = window.animate, Easing = window.Easing;
 
     var starDensity = Math.round(+props.starDensity || 140);
+    // Phones: fewer stars/flares keeps the per-frame canvas work low on slow CPUs.
+    if (typeof window !== 'undefined' && window.innerWidth < 768) starDensity = Math.max(40, Math.round(starDensity * 0.35));
     var glow = props.glowIntensity != null ? +props.glowIntensity : 1;
     var goldColor = props.lineColor || '#FFC857';
 
