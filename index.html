@@ -355,7 +355,7 @@ fbq('track', 'PageView');
 
   <div style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
     <sc-for list="{{ stars }}" as="star" hint-placeholder-count="50">
-      <div style="position:absolute;top:{{ star.top }}%;left:{{ star.left }}%;width:{{ star.size }}px;height:{{ star.size }}px;background:#fff;border-radius:50%;opacity:.4;animation:twinkle {{ star.duration }}s ease-in-out {{ star.delay }}s infinite;"></div>
+      <div style="position:absolute;top:{{ star.top }}%;left:{{ star.left }}%;width:{{ star.size }}px;height:{{ star.size }}px;background:#fff;border-radius:50%;opacity:.65;box-shadow:0 0 6px 1px rgba(255,255,255,.35);animation:twinkle {{ star.duration }}s ease-in-out {{ star.delay }}s infinite;"></div>
     </sc-for>
   </div>
 
@@ -2021,10 +2021,10 @@ class Component extends DCLogic {
 
   constructor(props) {
     super(props);
-    this._stars = Array.from({ length: 28 }, () => ({
+    this._stars = Array.from({ length: 36 }, () => ({
       top: (Math.random() * 100).toFixed(1),
       left: (Math.random() * 100).toFixed(1),
-      size: (Math.random() * 2 + 1).toFixed(1),
+      size: (Math.random() * 3 + 2).toFixed(1),
       delay: (Math.random() * 4).toFixed(2),
       duration: (3 + Math.random() * 3).toFixed(2)
     }));
@@ -2050,12 +2050,14 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
+    document.addEventListener('touchstart', function () {}, { passive: true });
     this._startTypewriter();
     this._checkReveals = () => {
       const vh = window.innerHeight || 800;
       document.querySelectorAll('[data-reveal]:not(.is-visible), .bar-fill:not(.is-visible)').forEach((el) => {
         const r = el.getBoundingClientRect();
-        if (r.top < vh * 0.94 && r.bottom > 0) el.classList.add('is-visible');
+        const revealFactor = window.innerWidth <= 760 ? 0.82 : 0.94;
+        if (r.top < vh * revealFactor && r.bottom > 0) el.classList.add('is-visible');
       });
       if (this._layoutMil) this._layoutMil();
     };
@@ -2305,7 +2307,14 @@ class Component extends DCLogic {
         const id = row.getAttribute('data-target');
         const target = document.getElementById(id);
         setOpen(false);
-        if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 260);
+        if (target) {
+          setTimeout(() => {
+            const navEl = document.querySelector('nav');
+            const navH = navEl ? navEl.getBoundingClientRect().height : 0;
+            const y = target.getBoundingClientRect().top + window.pageYOffset - navH - 8;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+          }, 260);
+        }
       });
     });
 
