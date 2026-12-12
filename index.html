@@ -2303,19 +2303,37 @@ class Component extends DCLogic {
     }
     if (scrim) scrim.addEventListener('click', () => setOpen(false));
 
+    const qidxTargetY = (target) => {
+      const navEl = document.querySelector('nav:not(.cn-qidx-list)');
+      const navH = navEl ? navEl.getBoundingClientRect().height : 0;
+      return Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - navH - 8);
+    };
+
     rows.forEach((row) => {
       row.addEventListener('click', () => {
         const id = row.getAttribute('data-target');
         const target = document.getElementById(id);
         setOpen(false);
-        if (target) {
-          setTimeout(() => {
-            const navEl = document.querySelector('nav:not(.cn-qidx-list)');
-            const navH = navEl ? navEl.getBoundingClientRect().height : 0;
-            const y = target.getBoundingClientRect().top + window.pageYOffset - navH - 8;
-            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-          }, 260);
-        }
+        if (!target) return;
+        let lastY = null;
+        const go = (behavior) => {
+          const y = qidxTargetY(target);
+          // skip a correction if the user has since scrolled away on their own,
+          // or if the position barely moved since our last pass
+          if (lastY !== null) {
+            if (Math.abs(window.scrollY - lastY) > 150) return;
+            if (Math.abs(y - lastY) < 20) { lastY = y; return; }
+          }
+          lastY = y;
+          window.scrollTo({ top: y, behavior });
+        };
+        // initial scroll once the sheet has closed; then two silent corrective
+        // passes, since images/fonts still loading right after a fresh page
+        // load can reflow the page and leave the first scroll short of the
+        // section's actual top
+        setTimeout(() => go('smooth'), 260);
+        setTimeout(() => go('auto'), 700);
+        setTimeout(() => go('auto'), 1500);
       });
     });
 
