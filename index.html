@@ -143,7 +143,7 @@ fbq('track', 'PageView');
   .cn-cst{animation:cnCstGlow var(--cd,9s) ease-in-out infinite;}
   @media (prefers-reduced-motion:reduce){.cn-galaxy,.cn-cst{animation:none;}}
   section[data-reveal]:not(#inicio){content-visibility:auto;contain-intrinsic-size:auto 800px;}
-  [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;}
+  [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .45s ease, transform .6s cubic-bezier(.34,1.56,.64,1);}
   [data-reveal].is-visible{opacity:1;transform:translateY(0);}
   .bar-fill{height:6px;border-radius:3px;width:0;transition:width 1.1s cubic-bezier(.22,1,.36,1);}
   .bar-fill.is-visible{width:var(--tw);}
@@ -170,6 +170,7 @@ fbq('track', 'PageView');
   @keyframes notifIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
   @keyframes cnDrift{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
   @media (hover:hover){.hiw-card:hover{border-color:rgba(255,200,87,.55);box-shadow:0 0 0 1px rgba(255,200,87,.2),0 16px 40px rgba(6,3,20,.5),0 0 30px rgba(255,200,87,.2);transform:translateY(-3px);}}
+  .hiw-card:active{border-color:#5EEAD4 !important;background:#233056 !important;box-shadow:0 0 0 1px rgba(94,234,212,.45),0 0 26px rgba(94,234,212,.35) !important;}
   [data-wall]{columns:3;column-gap:20px;}
   [data-wall]>div{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 20px;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;}
   [data-wall]>div:hover{transform:translateY(-5px) rotate(0deg) !important;box-shadow:0 22px 50px rgba(6,3,20,.6),0 0 0 1px rgba(138,8,171,.5);}
@@ -312,6 +313,32 @@ fbq('track', 'PageView');
     [data-nova-content]{opacity:1;transform:none;transition:none;}
     [data-nova-afterglow]{opacity:1;}
   }
+  .cn-qidx{display:none;}
+  @keyframes cnQidxPulse{0%,100%{box-shadow:0 6px 16px rgba(6,3,20,.5);}50%{box-shadow:0 6px 16px rgba(6,3,20,.5),0 0 0 4px rgba(255,200,87,.18);}}
+  @media (max-width:760px){
+    .cn-qidx{display:block;}
+    .cn-qidx-fab{all:unset;cursor:pointer;position:fixed;left:16px;top:70px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FFC857,#FFB020);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(255,200,87,.4);z-index:120;transition:transform .15s ease;}
+    .cn-qidx-fab:active{transform:scale(.94);}
+    .cn-qidx-marker{position:fixed;left:76px;top:82px;z-index:120;display:inline-flex;align-items:center;gap:5px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11.5px;color:#FFC857;background:#211A42;border:1px solid #FFC857;padding:6px 12px 6px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px rgba(6,3,20,.5);animation:cnQidxPulse 1.8s ease-in-out infinite;pointer-events:none;}
+    .cn-qidx-marker.is-hidden{display:none;}
+    .cn-qidx-scrim{position:fixed;inset:0;background:rgba(6,3,20,.6);z-index:118;opacity:0;pointer-events:none;transition:opacity .25s ease;}
+    .cn-qidx-sheet{position:fixed;left:0;right:0;bottom:0;z-index:119;background:#1B1538;border:1px solid #3C3168;border-bottom:none;border-radius:20px 20px 0 0;padding:10px 10px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -20px 50px rgba(6,3,20,.55);transform:translateY(100%);transition:transform .32s cubic-bezier(.22,1,.36,1);max-height:70vh;overflow-y:auto;}
+    .cn-qidx.is-open .cn-qidx-scrim{opacity:1;pointer-events:auto;}
+    .cn-qidx.is-open .cn-qidx-sheet{transform:translateY(0);}
+    .cn-qidx-grabber{width:36px;height:4px;background:#3C3168;border-radius:2px;margin:4px auto 14px;}
+    .cn-qidx-title{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:13px;color:#8579B0;letter-spacing:.08em;text-transform:uppercase;padding:0 10px 10px;}
+    .cn-qidx-list{display:flex;flex-direction:column;}
+    .cn-qidx-row{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:12px 10px;border-radius:12px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:14px;color:#B4A9DE;}
+    .cn-qidx-row .cn-qidx-dot{width:8px;height:8px;border-radius:50%;background:#3C3168;flex:0 0 auto;transition:background .2s ease;}
+    .cn-qidx-row .cn-qidx-tag{margin-left:auto;font-size:11px;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;display:none;}
+    .cn-qidx-row.is-active{color:#F5F1FF;background:rgba(94,234,212,.08);}
+    .cn-qidx-row.is-active .cn-qidx-dot{background:#5EEAD4;}
+    .cn-qidx-row.is-active .cn-qidx-tag{display:inline;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cn-qidx-marker{animation:none;}
+    .cn-qidx-sheet,.cn-qidx-scrim,.cn-qidx-fab{transition:none;}
+  }
 </style>
 <script>window.OM_SCENES = '[{"name":"Drift","dur":1,"desc":"Stars twinkle softly, scattered across the sky","nat":1.6},{"name":"Forming","dur":2.2,"desc":"Gold lines draw one by one, connecting stars into a rocket silhouette"},{"name":"Hold","dur":0.4,"desc":"The completed rocket outline glows steadily"},{"name":"Pulse","dur":3,"desc":"A soft light pulse travels once around the rocket outline","nat":1.6},{"name":"Fade","dur":1.6,"desc":"The gold lines and glow fade, stars return to normal","nat":1.4},{"name":"Rest","dur":0.3,"desc":"Stars twinkle alone, matching the opening for a seamless loop","nat":0.8}]';</script>
 </helmet>
@@ -353,6 +380,26 @@ fbq('track', 'PageView');
         </div>
       </div>
     </nav>
+
+    <div class="cn-qidx" data-cn-qidx>
+      <button type="button" class="cn-qidx-fab" data-cn-qidx-toggle aria-label="Abrir índice de secciones" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="#2A1A00" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <span class="cn-qidx-marker" data-cn-qidx-marker aria-hidden="true">◀ Toca aquí</span>
+      <div class="cn-qidx-scrim" data-cn-qidx-scrim></div>
+      <div class="cn-qidx-sheet" data-cn-qidx-sheet role="dialog" aria-label="Índice de secciones" aria-modal="true">
+        <div class="cn-qidx-grabber"></div>
+        <div class="cn-qidx-title">Ir a sección</div>
+        <nav class="cn-qidx-list" data-cn-qidx-list>
+          <button type="button" class="cn-qidx-row" data-cn-qidx-row data-target="inicio"><span class="cn-qidx-dot"></span><span class="cn-qidx-label">Inicio</span><span class="cn-qidx-tag">Viendo</span></button>
+          <button type="button" class="cn-qidx-row" data-cn-qidx-row data-target="resultados"><span class="cn-qidx-dot"></span><span class="cn-qidx-label">Resultados</span><span class="cn-qidx-tag">Viendo</span></button>
+          <button type="button" class="cn-qidx-row" data-cn-qidx-row data-target="contenido"><span class="cn-qidx-dot"></span><span class="cn-qidx-label">Programa</span><span class="cn-qidx-tag">Viendo</span></button>
+          <button type="button" class="cn-qidx-row" data-cn-qidx-row data-target="testimonios"><span class="cn-qidx-dot"></span><span class="cn-qidx-label">Testimonios</span><span class="cn-qidx-tag">Viendo</span></button>
+          <button type="button" class="cn-qidx-row" data-cn-qidx-row data-target="oferta"><span class="cn-qidx-dot"></span><span class="cn-qidx-label">Oferta</span><span class="cn-qidx-tag">Viendo</span></button>
+          <button type="button" class="cn-qidx-row" data-cn-qidx-row data-target="faq"><span class="cn-qidx-dot"></span><span class="cn-qidx-label">FAQ</span><span class="cn-qidx-tag">Viendo</span></button>
+        </nav>
+      </div>
+    </div>
 
     <!-- 1. HERO -->
     <section id="inicio" data-reveal="" style="position:relative;overflow:hidden;max-width:none;margin:0;padding:0;">
@@ -2189,6 +2236,54 @@ class Component extends DCLogic {
     }
 
     this._initNova();
+    this._initQuickIdx();
+  }
+
+  _initQuickIdx() {
+    const root = document.querySelector('[data-cn-qidx]');
+    if (!root) return;
+    const fab = root.querySelector('[data-cn-qidx-toggle]');
+    const scrim = root.querySelector('[data-cn-qidx-scrim]');
+    const marker = root.querySelector('[data-cn-qidx-marker]');
+    const rows = Array.from(root.querySelectorAll('[data-cn-qidx-row]'));
+    const SEEN_KEY = 'cnQuickIdxSeen';
+
+    const hideMarker = () => { if (marker) marker.classList.add('is-hidden'); };
+    try { if (localStorage.getItem(SEEN_KEY)) hideMarker(); } catch (e) {}
+
+    const setOpen = (open) => {
+      root.classList.toggle('is-open', open);
+      if (fab) fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        hideMarker();
+        try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
+      }
+    };
+
+    if (fab) fab.addEventListener('click', () => setOpen(!root.classList.contains('is-open')));
+    if (scrim) scrim.addEventListener('click', () => setOpen(false));
+
+    rows.forEach((row) => {
+      row.addEventListener('click', () => {
+        const id = row.getAttribute('data-target');
+        const target = document.getElementById(id);
+        setOpen(false);
+        if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 260);
+      });
+    });
+
+    const ids = rows.map((r) => r.getAttribute('data-target'));
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    if (sections.length) {
+      const setActive = (id) => {
+        rows.forEach((r) => r.classList.toggle('is-active', r.getAttribute('data-target') === id));
+      };
+      this._qidxObs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+      sections.forEach((s) => this._qidxObs.observe(s));
+      setActive(ids[0]);
+    }
   }
 
   _initNova() {
@@ -2411,6 +2506,7 @@ class Component extends DCLogic {
     if (this._novaCheck) window.removeEventListener('scroll', this._novaCheck);
     if (this._novaFallback) clearTimeout(this._novaFallback);
     if (this._novaRaf) cancelAnimationFrame(this._novaRaf);
+    if (this._qidxObs) this._qidxObs.disconnect();
   }
 
   toggleObj(i) { this.setState((s) => ({ openObj: s.openObj === i ? null : i })); }
