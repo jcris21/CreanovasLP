@@ -55,9 +55,13 @@ fbq('track', 'PageView');
 <!-- Meta Conversions API Parameter Builder: improves fbc/fbp match-key quality and coverage.
      Docs: https://developers.facebook.com/docs/marketing-api/conversions-api/parameter-builder-feature-library/client-side-onboarding
      Repo: https://github.com/facebook/capi-param-builder/tree/main/client_js -->
-<script src="https://cdn.jsdelivr.net/npm/meta-capi-param-builder-clientjs@1.3.3/dist/clientParamBuilder.bundle.js"></script>
+<!-- defer: this is a pure analytics/tracking library with no effect on layout or the
+     visible page, so it doesn't need to be on the critical rendering path. The init
+     script right below it is wrapped in DOMContentLoaded (deferred scripts always run,
+     in order, before that event) so it still only runs once this library is available. -->
+<script defer src="https://cdn.jsdelivr.net/npm/meta-capi-param-builder-clientjs@1.3.3/dist/clientParamBuilder.bundle.js"></script>
 <script>
-(function(){
+document.addEventListener('DOMContentLoaded', function(){
   try {
     if (typeof clientParamBuilder !== 'undefined') {
       // Capture _fbc/_fbp as early as possible on the landing page load (Meta best practice:
@@ -72,7 +76,7 @@ fbq('track', 'PageView');
   } catch (e) {
     console.warn('Meta CAPI Parameter Builder: init failed', e);
   }
-})();
+});
 </script>
 <!-- End Meta Conversions API Parameter Builder -->
 <!-- Meta Conversions API: InitiateCheckout on Hotmart CTA clicks, correlated server-side with the
@@ -149,9 +153,22 @@ fbq('track', 'PageView');
 })();
 </script>
 <!-- End Meta Conversions API CTA tracking -->
-<script src="./image-slot.js"></script>
+<!-- defer: image-slot.js only registers the <image-slot> custom element
+     (customElements.define at the bottom of the file) and doesn't query the DOM at
+     load time, so deferring it is safe - the browser auto-upgrades the <image-slot>
+     elements already in the page once the definition lands, just slightly later. -->
+<script defer src="./image-slot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Non-render-blocking Google Fonts load (the standard loadCSS/"preload swap" pattern):
+     the stylesheet downloads with low priority and in parallel instead of blocking the
+     first paint, then "media=print" + onload flips it to "all" once it's ready. The
+     fonts.css itself already requests display=swap, so text shows immediately in a
+     fallback font and swaps to the real one when it arrives either way; <noscript>
+     keeps this working with JS disabled. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
 <style>
   *{box-sizing:border-box;}
   body{margin:0;}
