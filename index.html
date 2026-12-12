@@ -4,18 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<!-- Serve React/ReactDOM/Babel from this same domain instead of unpkg.com: the dc-runtime
+<!-- Serve React/ReactDOM from this same domain instead of unpkg.com: the dc-runtime
      (support.js) checks window.__resources before falling back to the unpkg CDN (see
      cdnScriptFor() in support.js). unpkg was a single point of failure on real mobile
      connections (slow/blocked/unavailable third-party host => the page never finishes
      hydrating => visitors can see raw "{{ ... }}" template text and a mobile PageSpeed
      run that times out before it can even score the page). Versions pinned in vendor/
-     must match REACT_URL/REACT_DOM_URL/BABEL_URL in support.js. -->
+     must match REACT_URL/REACT_DOM_URL in support.js.
+     Babel-standalone (~3 MB) is intentionally NOT listed/vendored here anymore: nothing
+     imports a .jsx/.tsx file at runtime any more (animations-v3.jsx is pre-compiled to
+     animations-v3.compiled.js — see that file's header), so the runtime never calls
+     ensureBabel() and loading it would be dead weight. If a future edit reintroduces a
+     .jsx/.tsx x-import, either re-add a vendor/babel.min.js entry here or precompile that
+     file the same way. -->
 <script>
 window.__resources = {
   "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "./vendor/react.production.min.js",
-  "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "./vendor/react-dom.production.min.js",
-  "https://unpkg.com/@babel/standalone@7.29.0/babel.min.js": "./vendor/babel.min.js"
+  "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "./vendor/react-dom.production.min.js"
 };
 </script>
 <script src="./support.js"></script>
@@ -435,7 +440,7 @@ fbq('track', 'PageView');
     <!-- 1. HERO -->
     <section id="inicio" data-reveal="" style="position:relative;overflow:hidden;max-width:none;margin:0;padding:0;">
       <div style="position:absolute;inset:0;z-index:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 42%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse 75% 65% at 50% 42%,#000 0%,transparent 78%);">
-        <x-import component-from-global-scope="CompositionStage" from="./animations-v3.jsx" width="1920" height="1080" bg="#150F2E" chromeless="true" scenes="{{ heroScenes }}" hint-size="100%,100%">
+        <x-import component-from-global-scope="CompositionStage" from="./animations-v3.compiled.js" width="1920" height="1080" bg="#150F2E" chromeless="true" scenes="{{ heroScenes }}" hint-size="100%,100%">
           <x-import component-from-global-scope="RocketPiece" from="./rocket-piece.js" star-density="180" glow-intensity="1.3" line-color="#FFC857" hint-size="100%,100%"></x-import>
         </x-import>
       </div>
