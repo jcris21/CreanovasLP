@@ -2254,18 +2254,13 @@ class Component extends DCLogic {
     const scrim = root.querySelector('[data-cn-qidx-scrim]');
     const marker = root.querySelector('[data-cn-qidx-marker]');
     const rows = Array.from(root.querySelectorAll('[data-cn-qidx-row]'));
-    const SEEN_KEY = 'cnQuickIdxSeen';
 
     const hideMarker = () => { if (marker) marker.classList.add('is-hidden'); };
-    try { if (localStorage.getItem(SEEN_KEY)) hideMarker(); } catch (e) {}
 
     const setOpen = (open) => {
       root.classList.toggle('is-open', open);
       if (fab) fab.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) {
-        hideMarker();
-        try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
-      }
+      if (open) hideMarker();
     };
 
     if (fab) {
@@ -2277,7 +2272,6 @@ class Component extends DCLogic {
         if (!moved && Math.hypot(dx, dy) > 6) {
           moved = true;
           hideMarker();
-          try { localStorage.setItem(SEEN_KEY, '1'); } catch (err) {}
         }
         if (!moved) return;
         const w = fab.offsetWidth || 52;
