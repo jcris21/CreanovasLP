@@ -333,15 +333,16 @@ fbq('track', 'PageView');
     .cn-qidx.is-open .cn-qidx-sheet{transform:translateY(0);}
     .cn-qidx-grabber{width:36px;height:4px;background:#3C3168;border-radius:2px;margin:4px auto 14px;}
     .cn-qidx-title{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:13px;color:#8579B0;letter-spacing:.08em;text-transform:uppercase;padding:0 10px 10px;}
-    .cn-qidx-list{display:flex;flex-direction:column;}
-    .cn-qidx-row{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:12px 10px;border-radius:12px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:14px;color:#B4A9DE;transition:transform .12s ease, background .12s ease, color .12s ease;}
+    .cn-qidx-list{display:flex;flex-direction:column;gap:6px;}
+    .cn-qidx-row{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:14px 10px;border-radius:12px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:14px;color:#B4A9DE;border-bottom:1px solid rgba(60,49,104,.35);transition:transform .12s ease, background .12s ease, color .12s ease;}
     .cn-qidx-row .cn-qidx-dot{width:8px;height:8px;border-radius:50%;background:#3C3168;flex:0 0 auto;transition:background .2s ease;}
     .cn-qidx-row .cn-qidx-tag{margin-left:auto;font-size:11px;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;display:none;}
-    .cn-qidx-row:active{transform:translateX(3px) scale(1.02);background:rgba(94,234,212,.22) !important;color:#F5F1FF !important;}
+    .cn-qidx-row:active{transform:translateX(3px);background:rgba(94,234,212,.22) !important;color:#F5F1FF !important;}
     .cn-qidx-row:active .cn-qidx-dot{background:#5EEAD4 !important;}
     .cn-qidx-row.is-active{color:#F5F1FF;background:rgba(94,234,212,.08);}
     .cn-qidx-row.is-active .cn-qidx-dot{background:#5EEAD4;}
     .cn-qidx-row.is-active .cn-qidx-tag{display:inline;}
+    .cn-qidx-row:last-child{border-bottom:none;}
   }
   @media (prefers-reduced-motion:reduce){
     .cn-qidx-marker{animation:none;}
@@ -2309,7 +2310,7 @@ class Component extends DCLogic {
         setOpen(false);
         if (target) {
           setTimeout(() => {
-            const navEl = document.querySelector('nav');
+            const navEl = document.querySelector('nav:not(.cn-qidx-list)');
             const navH = navEl ? navEl.getBoundingClientRect().height : 0;
             const y = target.getBoundingClientRect().top + window.pageYOffset - navH - 8;
             window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
