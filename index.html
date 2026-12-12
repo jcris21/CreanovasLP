@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<!-- Serve React/ReactDOM/Babel from this same domain instead of unpkg.com: the dc-runtime
+     (support.js) checks window.__resources before falling back to the unpkg CDN (see
+     cdnScriptFor() in support.js). unpkg was a single point of failure on real mobile
+     connections (slow/blocked/unavailable third-party host => the page never finishes
+     hydrating => visitors can see raw "{{ ... }}" template text and a mobile PageSpeed
+     run that times out before it can even score the page). Versions pinned in vendor/
+     must match REACT_URL/REACT_DOM_URL/BABEL_URL in support.js. -->
+<script>
+window.__resources = {
+  "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "./vendor/react.production.min.js",
+  "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "./vendor/react-dom.production.min.js",
+  "https://unpkg.com/@babel/standalone@7.29.0/babel.min.js": "./vendor/babel.min.js"
+};
+</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -40,15 +54,16 @@ fbq('track', 'PageView');
 <script>
 (function(){
   try {
-    if (typeof clientParamBuilder === 'undefined') return;
-    // Capture _fbc/_fbp as early as possible on the landing page load (Meta best practice:
-    // don't wait for a down-funnel event). No getIpFn is passed here: client_ip_address for the
-    // server-side Conversions API events below is read directly from the /track and /hotmart
-    // request headers in capi-worker/ (the visitor's or Hotmart's real connecting IP), which is
-    // more reliable than a client-side IP lookup service.
-    clientParamBuilder.processAndCollectAllParams().catch(function (e) {
-      console.warn('Meta CAPI Parameter Builder: collection failed', e);
-    });
+    if (typeof clientParamBuilder !== 'undefined') {
+      // Capture _fbc/_fbp as early as possible on the landing page load (Meta best practice:
+      // don't wait for a down-funnel event). No getIpFn is passed here: client_ip_address for the
+      // server-side Conversions API events below is read directly from the /track and /hotmart
+      // request headers in capi-worker/ (the visitor's or Hotmart's real connecting IP), which is
+      // more reliable than a client-side IP lookup service.
+      clientParamBuilder.processAndCollectAllParams().catch(function (e) {
+        console.warn('Meta CAPI Parameter Builder: collection failed', e);
+      });
+    }
   } catch (e) {
     console.warn('Meta CAPI Parameter Builder: init failed', e);
   }
@@ -66,12 +81,12 @@ fbq('track', 'PageView');
       return v.toString(16);
     });
   }
-  var externalId;
+  var extid;
   try {
-    externalId = localStorage.getItem(EXT_ID_KEY);
-    if (!externalId) { externalId = uuidv4(); localStorage.setItem(EXT_ID_KEY, externalId); }
+    extid = localStorage.getItem(EXT_ID_KEY);
+    if (!extid) { extid = uuidv4(); localStorage.setItem(EXT_ID_KEY, extid); }
   } catch (e) {
-    externalId = uuidv4(); // private/blocked storage: still works for this single click
+    extid = uuidv4(); // private/blocked storage: still works for this single click
   }
 
   // Set once capi-worker/ is deployed — see capi-worker/README.md step 6.
@@ -90,7 +105,7 @@ fbq('track', 'PageView');
     if (CAPI_WORKER_URL) {
       var body = JSON.stringify({
         event_name: 'InitiateCheckout',
-        external_id: externalId,
+        external_id: extid,
         fbc: fbc,
         fbp: fbp,
         event_source_url: location.href
@@ -110,7 +125,7 @@ fbq('track', 'PageView');
     // so the two can be deduplicated by Meta if you ever add a browser Purchase event too.
     try {
       if (typeof fbq === 'function') {
-        fbq('track', 'InitiateCheckout', {}, { eventID: externalId + '-InitiateCheckout' });
+        fbq('track', 'InitiateCheckout', {}, { eventID: extid + '-InitiateCheckout' });
       }
     } catch (e) {}
   }
@@ -120,7 +135,7 @@ fbq('track', 'PageView');
     ctas.forEach(function(a){
       try {
         var url = new URL(a.href);
-        if (!url.searchParams.has('sck')) url.searchParams.set('sck', externalId);
+        if (!url.searchParams.has('sck')) url.searchParams.set('sck', extid);
         a.href = url.toString();
       } catch (e) {}
       a.addEventListener('click', trackCheckoutClick);
