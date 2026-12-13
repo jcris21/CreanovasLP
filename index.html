@@ -2427,6 +2427,14 @@ class Component extends DCLogic {
 
     const hideMarker = () => { if (marker) marker.classList.add('is-hidden'); };
 
+    if (marker) {
+      const startY = window.scrollY || window.pageYOffset || 0;
+      window.addEventListener('scroll', () => {
+        if (Math.abs((window.scrollY || window.pageYOffset || 0) - startY) > 150) hideMarker();
+      }, { passive: true, once: true });
+      window.setTimeout(hideMarker, 5000);
+    }
+
     const setOpen = (open) => {
       root.classList.toggle('is-open', open);
       if (fab) fab.setAttribute('aria-expanded', open ? 'true' : 'false');
