@@ -23,19 +23,28 @@ window.__resources = {
   "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "./vendor/react-dom.production.min.js"
 };
 </script>
+<!-- Preload the runtime's critical chain (React vendor files + the hero modules fetched by
+     x-import) so they download in parallel with support.js instead of being discovered only
+     after it executes. Script preloads match loadScript() (no crossorigin); the x-import
+     modules are read with fetch(), hence as="fetch" crossorigin. -->
+<link rel="preload" as="script" href="./vendor/react.production.min.js">
+<link rel="preload" as="script" href="./vendor/react-dom.production.min.js">
+<link rel="preload" as="fetch" crossorigin href="./animations-v3.compiled.js">
+<link rel="preload" as="fetch" crossorigin href="./rocket-piece.js">
+<!-- Paint the brand background immediately: the page body is rendered by JS, so without this
+     the visitor sees white until the runtime finishes. Matches the root div's gradient. -->
+<style>html,body{background:#150F2E;}</style>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<script async="" src="https://www.googletagmanager.com/gtm.js?id=GTM-TVG9R52S"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
 <!-- Contentsquare Tag -->
-<script src="https://t.contentsquare.net/uxa/cf7549b7362e3.js" defer></script>
 <!-- End Contentsquare Tag -->
 <!-- Meta Pixel Code -->
 <script>
@@ -45,7 +54,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
+window.__cnFbEvents={t:t,s:s}}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1700778161539075');
 fbq('track', 'PageView');
@@ -59,24 +68,47 @@ fbq('track', 'PageView');
      visible page, so it doesn't need to be on the critical rendering path. The init
      script right below it is wrapped in DOMContentLoaded (deferred scripts always run,
      in order, before that event) so it still only runs once this library is available. -->
-<script defer src="https://cdn.jsdelivr.net/npm/meta-capi-param-builder-clientjs@1.3.3/dist/clientParamBuilder.bundle.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded', function(){
-  try {
-    if (typeof clientParamBuilder !== 'undefined') {
-      // Capture _fbc/_fbp as early as possible on the landing page load (Meta best practice:
-      // don't wait for a down-funnel event). No getIpFn is passed here: client_ip_address for the
-      // server-side Conversions API events below is read directly from the /track and /hotmart
-      // request headers in capi-worker/ (the visitor's or Hotmart's real connecting IP), which is
-      // more reliable than a client-side IP lookup service.
-      clientParamBuilder.processAndCollectAllParams().catch(function (e) {
-        console.warn('Meta CAPI Parameter Builder: collection failed', e);
-      });
-    }
-  } catch (e) {
-    console.warn('Meta CAPI Parameter Builder: init failed', e);
+// Deferred tracking loader. GTM, Contentsquare, the Meta Pixel library (fbevents.js) and the CAPI
+// param builder used to load on the critical path (~530 KB of JS on mobile). They now load 3 s
+// after window "load". fbq() calls made before that (init, PageView, InitiateCheckout) are
+// buffered by the fbq stub above and flushed by fbevents.js once it arrives, so no event is lost
+// for visitors who stay >3 s. Same for dataLayer/gtag.
+(function(){
+  var done = false;
+  function addScript(src, onload){
+    var el = document.createElement('script');
+    el.src = src; el.async = true;
+    if (onload) el.onload = onload;
+    document.head.appendChild(el);
   }
-});
+  function loadTracking(){
+    if (done) return; done = true;
+    try {
+      var fb = window.__cnFbEvents;
+      if (fb && fb.t) { (fb.s && fb.s.parentNode ? fb.s.parentNode : document.head).insertBefore(fb.t, fb.s && fb.s.parentNode ? fb.s : null); }
+    } catch (e) {}
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    addScript('https://www.googletagmanager.com/gtm.js?id=GTM-TVG9R52S');
+    addScript('https://t.contentsquare.net/uxa/cf7549b7362e3.js');
+    addScript('https://cdn.jsdelivr.net/npm/meta-capi-param-builder-clientjs@1.3.3/dist/clientParamBuilder.bundle.js', function(){
+      try {
+        // Capture _fbc/_fbp (Meta best practice). No getIpFn: client_ip_address for the server-side
+        // Conversions API events is read from the request headers in capi-worker/.
+        if (typeof clientParamBuilder !== 'undefined') {
+          clientParamBuilder.processAndCollectAllParams().catch(function (e) {
+            console.warn('Meta CAPI Parameter Builder: collection failed', e);
+          });
+        }
+      } catch (e) { console.warn('Meta CAPI Parameter Builder: init failed', e); }
+    });
+  }
+  function schedule(){ setTimeout(loadTracking, 3000); }
+  if (document.readyState === 'complete') schedule(); else window.addEventListener('load', schedule);
+  // Safety net: if "load" is held up by slow assets, still start tracking after 8 s.
+  setTimeout(loadTracking, 8000);
+})();
 </script>
 <!-- End Meta Conversions API Parameter Builder -->
 <!-- Meta Conversions API: InitiateCheckout on Hotmart CTA clicks, correlated server-side with the
@@ -521,7 +553,7 @@ document.addEventListener('DOMContentLoaded', function(){
         </svg>
       </div>
       <div style="position:relative;z-index:1;max-width:720px;margin:0 auto;padding:52px 24px 40px;text-align:center;">
-      <img src="./assets/creanovas-logo.png" alt="CreaNovas" style="height:64px;width:auto;margin-bottom:18px;">
+      <img src="./assets/creanovas-logo.webp" alt="CreaNovas" width="64" height="64" style="height:64px;width:auto;margin-bottom:18px;">
       <h1 id="cn-hero-h1" style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.16;margin:0 0 18px;text-wrap:pretty;">Tu hij@ ya sabe usar tecnología. Ahora enséñale a <span id="cn-hero-typed" style="color:#FFC857;"></span><span id="cn-hero-cursor" style="display:inline-block;width:3px;height:0.9em;background:#5EEAD4;vertical-align:-0.12em;margin-left:2px;animation:cnCursorPulse 0.9s ease-in-out infinite;">&nbsp;</span></h1>
       <p style="color:#B4A9DE;font-size:17px;line-height:1.65;max-width:600px;margin:0 auto 28px;text-wrap:pretty;">Desbloqueamos su potencial como creador de soluciones mediante habilidades de tecnoemprendimiento social&nbsp;</p>
       <div style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(255,200,87,.14),rgba(94,234,212,.08));border:1px solid #3C3168;border-radius:16px;padding:12px 18px;margin:0 0 28px;text-align:left;max-width:480px;">
@@ -717,7 +749,7 @@ document.addEventListener('DOMContentLoaded', function(){
           </div>
         </div>
           <div class="mil-gif" style="grid-column:2;grid-row:1 / span 3;position:relative;border-radius:22px;overflow:hidden;border:1px solid #8A08AB;background:#0B0D0F;box-shadow:0 0 44px rgba(138,8,171,.35),0 24px 60px rgba(6,3,20,.55);">
-            <img src="./assets/planeta-estudiantes.gif" alt="Estudiantes frente a un planeta que gira, lleno de proyectos" style="display:block;width:100%;height:auto;object-fit:contain;">
+            <img src="./assets/planeta-estudiantes.webp" width="270" height="480" loading="lazy" decoding="async" alt="Estudiantes frente a un planeta que gira, lleno de proyectos" style="display:block;width:100%;height:auto;object-fit:contain;">
           </div>
         </div>
       </div>
@@ -1264,7 +1296,7 @@ document.addEventListener('DOMContentLoaded', function(){
               </div>
               <div>
                 <div onClick="{{ openL1Demo }}" style="position:relative;border-radius:12px;overflow:hidden;background:#150F2E;border:1px solid #3C3168;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:8px;cursor:pointer;">
-                  <img src="https://img.youtube.com/vi/6SqYJ937OuU/hqdefault.jpg" alt="Demo L1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+                  <img src="https://img.youtube.com/vi/6SqYJ937OuU/hqdefault.jpg" loading="lazy" decoding="async" alt="Demo L1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
                   <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,15,46,.1),rgba(21,15,46,.55));"></span>
                   <div style="position:relative;width:38px;height:38px;border-radius:50%;background:rgba(255,200,87,.9);color:#2A1A00;display:flex;align-items:center;justify-content:center;font-size:14px;">▶</div>
                 </div>
@@ -1436,7 +1468,7 @@ document.addEventListener('DOMContentLoaded', function(){
             <p style="color:#B4A9DE;font-size:12.5px;line-height:1.55;margin:0;">7 momentos para que tu hijo/a nunca aprenda de memoria: conecta, se inspira, descubre, refuerza, crea, comparte en familia y celebra cada logro.</p>
           </div>
           <div style="position:relative;background:#150F2E;min-height:220px;display:flex;align-items:center;justify-content:center;">
-            <img src="./assets/7-momentos.png" alt="Los 7 momentos de la metodología CreaNova" style="width:100%;height:100%;object-fit:contain;">
+            <img src="./assets/7-momentos.webp" width="1100" height="619" loading="lazy" decoding="async" alt="Los 7 momentos de la metodología CreaNova" style="width:100%;height:100%;object-fit:contain;">
           </div>
         </div>
 
@@ -1447,7 +1479,7 @@ document.addEventListener('DOMContentLoaded', function(){
             <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0;">Tu hijo/a no construye solo/a. Se une a una comunidad de estudiantes que sueñan, crean y transforman el mundo con IA — comparte ideas, participa en retos y crece junto a otros jóvenes creadores.</p>
           </div>
           <div style="position:relative;background:#150F2E;min-height:220px;">
-            <img src="./assets/comunidad-creanova.png" alt="Comunidad de creadores CreaNova" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+            <img src="./assets/comunidad-creanova.webp" width="1000" height="667" loading="lazy" decoding="async" alt="Comunidad de creadores CreaNova" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
           </div>
         </div>
 
@@ -1458,7 +1490,7 @@ document.addEventListener('DOMContentLoaded', function(){
             <p style="color:#B4A9DE;font-size:14.5px;line-height:1.65;margin:0;">Si tu hij@ progresa internamente, también hacemos que lo estimule un sistema de puntaje que acumule junto a sus demás compañeros.</p>
           </div>
           <div style="position:relative;background:#150F2E;min-height:220px;display:flex;align-items:center;justify-content:center;">
-            <img src="./assets/sistema-ranking.png" alt="Sistema de ranking y XP CreaNova" style="width:100%;height:100%;object-fit:contain;">
+            <img src="./assets/sistema-ranking.webp" width="1000" height="667" loading="lazy" decoding="async" alt="Sistema de ranking y XP CreaNova" style="width:100%;height:100%;object-fit:contain;">
           </div>
         </div>
       </div>
@@ -1560,7 +1592,7 @@ document.addEventListener('DOMContentLoaded', function(){
             </sc-if>
             <sc-if value="{{ !testimonialVideoPlaying }}" hint-placeholder-val="{{ true }}">
               <div onClick="{{ playTestimonialVideo }}" style="position:absolute;inset:0;cursor:pointer;">
-                <img src="https://img.youtube.com/vi/tnkB5_rDKLA/maxresdefault.jpg" alt="Testimonio Familia CreaNova" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+                <img src="https://img.youtube.com/vi/tnkB5_rDKLA/maxresdefault.jpg" loading="lazy" decoding="async" alt="Testimonio Familia CreaNova" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
                 <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,15,46,.1),rgba(21,15,46,.6));"></span>
                 <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(255,200,87,.95);color:#2A1A00;display:flex;align-items:center;justify-content:center;font-size:20px;">▶</span>
               </div>
@@ -1783,7 +1815,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <p style="color:#B4A9DE;font-size:15px;line-height:1.6;text-align:center;max-width:600px;margin:0 auto 32px;">Hoy tienes acceso inmediato al Tópico 0 completo. Los Tópicos 1 al 4 están en construcción y se ofrecen por separado a medida que cada uno esté disponible — como Familia Fundadora tendrás acceso prioritario y un precio preferencial cuando se liberen.</p>
 
       <div style="background:#211A42;border:1px solid #3C3168;border-radius:20px;padding:28px;">
-        <img src="./assets/masterclass-tecnoemprendedores.png" alt="Masterclass: Educa Hijos Tecnoemprendedores en la Era IA" style="display:block;width:100%;height:auto;border-radius:14px;margin-bottom:24px;box-shadow:0 16px 36px rgba(6,3,20,.45);">
+        <img src="./assets/masterclass-tecnoemprendedores.webp" width="1100" height="618" loading="lazy" decoding="async" alt="Masterclass: Educa Hijos Tecnoemprendedores en la Era IA" style="display:block;width:100%;height:auto;border-radius:14px;margin-bottom:24px;box-shadow:0 16px 36px rgba(6,3,20,.45);">
         <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #3C3168;font-size:14px;"><span>Tópico 0 — Emprende con Propósito (disponible hoy)</span><span>$60</span></div>
         <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #3C3168;font-size:14px;"><span>🎁 Diagnóstico&nbsp; EMF: “Evaluación de Mentalidad de Fundador”</span><span style="text-decoration-line: line-through">$47</span><span style="display:inline-block;background:rgba(94,234,212,.16);color:#5EEAD4;border:1px solid #0F766E;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:10.5px;padding:2px 8px;border-radius:999px;margin-left:8px;">Hoy Gratis</span></div>
         <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #3C3168;font-size:14px;"><span>🎁 Kit de plantillas imprimibles</span><span style="text-decoration-line: line-through">$27</span><span style="display:inline-block;background:rgba(94,234,212,.16);color:#5EEAD4;border:1px solid #0F766E;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:10.5px;padding:2px 8px;border-radius:999px;margin-left:8px;">Hoy Gratis</span></div>
