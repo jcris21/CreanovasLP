@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CreaNovas | Tecnoemprendimiento con IA para hijos y familias</title>
+<meta name="description" content="Tu hij@ ya sabe usar tecnología. Enséñale a crear con IA: habilidades de tecnoemprendimiento social para hacer en familia. Acceso inmediato al Tópico 0.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <!-- Serve React/ReactDOM from this same domain instead of unpkg.com: the dc-runtime
      (support.js) checks window.__resources before falling back to the unpkg CDN (see
@@ -1390,7 +1391,7 @@ fbq('track', 'PageView');
                   <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,15,46,.1),rgba(21,15,46,.55));"></span>
                   <div style="position:relative;width:38px;height:38px;border-radius:50%;background:rgba(255,200,87,.9);color:#2A1A00;display:flex;align-items:center;justify-content:center;font-size:14px;">▶</div>
                 </div>
-                <a onClick="{{ openL1Demo }}" style="display:block;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:13px;color:#2A1A00;background:linear-gradient(135deg,#FFC857,#FFB020);padding:9px;border-radius:9px;text-decoration:none;cursor:pointer;">▶ Ver demo gratis</a>
+                <a href="https://vimeo.com/1248592652" onClick="{{ openL1Demo }}" style="display:block;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:13px;color:#2A1A00;background:linear-gradient(135deg,#FFC857,#FFB020);padding:9px;border-radius:9px;text-decoration:none;cursor:pointer;">▶ Ver demo gratis</a>
               </div>
             </div>
 
@@ -2760,7 +2761,7 @@ class Component extends DCLogic {
       popupOverlayDisplay: this.state.popupVideoId ? 'flex' : 'none',
       popupVideoSrc: this.state.popupVideoId === 'vimeo:1248592652' ? 'https://player.vimeo.com/video/1248592652?autoplay=1' : (this.state.popupVideoId ? `https://www.youtube-nocookie.com/embed/${this.state.popupVideoId}?autoplay=1&rel=0&playsinline=1` : ''),
       popupVideoWatchUrl: this.state.popupVideoId === 'vimeo:1248592652' ? 'https://vimeo.com/1248592652?share=copy&fl=sv&fe=ci' : (this.state.popupVideoId ? `https://www.youtube.com/watch?v=${this.state.popupVideoId}` : ''),
-      openL1Demo: () => this.setState({ popupVideoId: 'vimeo:1248592652' }),
+      openL1Demo: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ popupVideoId: 'vimeo:1248592652' }); },
       closePopupVideo: (e) => { if (!e || e.target === e.currentTarget) this.setState({ popupVideoId: null }); },
       obj0Open: o === 0, obj1Open: o === 1, obj2Open: o === 2, obj3Open: o === 3, obj4Open: o === 4,
       obj0Rot: rot(o === 0), obj1Rot: rot(o === 1), obj2Rot: rot(o === 2), obj3Rot: rot(o === 3), obj4Rot: rot(o === 4),
