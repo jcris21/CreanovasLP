@@ -34,20 +34,18 @@ window.__resources = {
 <link rel="preload" as="fetch" crossorigin href="./rocket-piece.js">
 <!-- Paint the brand background immediately: the page body is rendered by JS, so without this
      the visitor sees white until the runtime finishes. Matches the root div's gradient. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Non-render-blocking Google Fonts load (the standard loadCSS/"preload swap" pattern):
-     the stylesheet downloads with low priority and in parallel instead of blocking the
-     first paint, then "media=print" + onload flips it to "all" once it's ready. The
-     fonts.css itself already requests display=swap, so text shows immediately in a
-     fallback font and swaps to the real one when it arrives either way; <noscript>
-     keeps this working with JS disabled. -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
+<!-- Fonts are self-hosted (latin subset of Google Fonts' Baloo 2 / Inter / Caveat, OFL licence) and the
+     two used above the fold are preloaded. Before, they came from fonts.googleapis.com via a late,
+     non-blocking stylesheet, so the hero text first painted in a fallback face and re-flowed when the
+     web font arrived (the main source of CLS). Same-origin + preload makes them available at first paint. -->
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/baloo2-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/inter-latin.woff2">
 <style>
 /* Static first-paint shell (see #cn-static-shell in <body>). The page proper is rendered by JS,
    so these rules must live in the real <head> (not inside <helmet>) to apply before it boots. */
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:500 800;font-display:swap;src:url(./assets/fonts/baloo2-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(./assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:600 700;font-display:swap;src:url(./assets/fonts/caveat-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 /* Metric-adjusted local fallbacks (size-adjust measured against the real Baloo 2 800 / Inter latin
    files) so text in the static shell wraps almost the same before and after the web fonts swap in. */
 @font-face{font-family:'Baloo 2 Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Helvetica Bold'),local('Liberation Sans Bold'),local('Roboto Bold');font-weight:800;size-adjust:94.7%;}
@@ -1983,7 +1981,7 @@ fbq('track', 'PageView');
     <section data-reveal="" data-nova-zone="dim" style="max-width:860px;margin:0 auto;padding:48px 24px;">
       <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:28px;text-align:center;margin:0 0 28px;">BONOS: lo que tu hijo/a y tu obtienen al ingresar</h2>
 
-      <img src="./assets/bonos-composicion-3d.webp" alt="Composición 3D de todos los bonos: EMF, kit de plantillas, insignia y certificado, acceso a comunidad, guía para padres" style="width:100%;height:auto;border-radius:20px;margin-bottom:28px;display:block;">
+      <img src="./assets/bonos-composicion-3d.webp" width="1376" height="768" loading="lazy" decoding="async" alt="Composición 3D de todos los bonos: EMF, kit de plantillas, insignia y certificado, acceso a comunidad, guía para padres" style="width:100%;height:auto;border-radius:20px;margin-bottom:28px;display:block;">
 
       <div style="background:linear-gradient(135deg,rgba(255,200,87,.14),rgba(94,234,212,.08));border:1px solid #3C3168;border-radius:20px;padding:0;margin-bottom:20px;display:flex;align-items:stretch;flex-wrap:wrap;overflow:hidden;">
         <div style="flex:1 1 280px;display:flex;align-items:center;justify-content:center;background:#0B0D0F;min-height:260px;">
@@ -2064,7 +2062,7 @@ fbq('track', 'PageView');
     <section data-reveal="" style="max-width:820px;margin:0 auto;padding:0 24px 48px;">
       <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:28px;text-align:center;margin:0 0 28px;">Certificado de finalización</h2>
       <div style="background:#211A42;border:1px solid #3C3168;border-radius:20px;padding:28px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;">
-        <img src="./assets/certificado.png" alt="Certificado Creanovas Academy" style="flex:0 0 auto;width:220px;height:auto;border-radius:10px;box-shadow:0 16px 36px rgba(6,3,20,.45);">
+        <img src="./assets/certificado.png" width="500" height="500" loading="lazy" decoding="async" alt="Certificado Creanovas Academy" style="flex:0 0 auto;width:220px;height:auto;border-radius:10px;box-shadow:0 16px 36px rgba(6,3,20,.45);">
         <div style="flex:1;min-width:220px;">
           <p style="color:#F5F1FF;font-size:15px;line-height:1.7;margin:0 0 10px;">Tu hijo/a recibe su certificado al completar todas las lecciones.</p>
           <p style="color:#B4A9DE;font-size:13.5px;line-height:1.6;margin:0;">¿Tienes más de un hijo/a? Escríbenos por correo.</p>
