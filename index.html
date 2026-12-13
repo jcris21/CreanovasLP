@@ -194,6 +194,9 @@ fbq('track', 'PageView');
      eventual Purchase webhook via Hotmart's `sck` tracking param. See capi-worker/README.md. -->
 <script>
 (function(){
+  // The runtime can execute this inline script more than once (parse time + helmet mount): bind only once.
+  if (window.__cnCheckoutTracking) return;
+  window.__cnCheckoutTracking = true;
   var EXT_ID_KEY = 'cn_ext_id';
   function uuidv4(){
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c){
@@ -250,17 +253,32 @@ fbq('track', 'PageView');
     } catch (e) {}
   }
 
-  document.addEventListener('DOMContentLoaded', function(){
-    var ctas = document.querySelectorAll('a[href*="pay.hotmart.com"]');
-    ctas.forEach(function(a){
-      try {
-        var url = new URL(a.href);
-        if (!url.searchParams.has('sck')) url.searchParams.set('sck', extid);
-        a.href = url.toString();
-      } catch (e) {}
-      a.addEventListener('click', trackCheckoutClick);
-    });
-  });
+  // The page body is rendered by the JS runtime *after* DOMContentLoaded, so the Hotmart CTAs do not
+  // exist yet when DOMContentLoaded fires (querySelectorAll there found none, so no `sck` was added
+  // and no click listener was bound). Handle it with a delegated click listener + a MutationObserver
+  // that stamps `sck` on CTAs as they are rendered. Works for the static shell and the real page.
+  var CTA_SEL = 'a[href*="pay.hotmart.com"]';
+  function stamp(a){
+    try {
+      var url = new URL(a.href);
+      if (!url.searchParams.has('sck')) { url.searchParams.set('sck', extid); a.href = url.toString(); }
+    } catch (e) {}
+  }
+  function stampAll(root){
+    if (!root || !root.querySelectorAll) return;
+    if (root.matches && root.matches(CTA_SEL)) stamp(root);
+    root.querySelectorAll(CTA_SEL).forEach(stamp);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest(CTA_SEL) : null;
+    if (!a) return;
+    stamp(a);
+    trackCheckoutClick();
+  }, true);
+  stampAll(document);
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){ m.addedNodes.forEach(function(n){ if (n.nodeType === 1) stampAll(n); }); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
 <!-- End Meta Conversions API CTA tracking -->
