@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreaNovas | Tecnoemprendimiento con IA para hijos y familias</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <!-- Serve React/ReactDOM from this same domain instead of unpkg.com: the dc-runtime
      (support.js) checks window.__resources before falling back to the unpkg CDN (see
@@ -63,6 +64,11 @@ html,body{margin:0;background:#150F2E;}
   #cn-static-shell .cn-nav-group{order:1 !important;flex-wrap:nowrap !important;gap:6px !important;}
   #cn-static-shell .cn-nav-cta{order:2 !important;font-size:10.5px !important;padding:5px 10px !important;}
   #cn-static-shell .cn-nav-live{order:1 !important;font-size:10px !important;padding:5px 9px !important;gap:4px !important;}
+}
+/* 761-799px: the real nav wraps its links onto a 2nd row once the web fonts load (60px -> 101px).
+   Reserve that height up front so the font swap doesn't push the whole page down. */
+@media (min-width:761px) and (max-width:799px){
+  #cn-static-shell nav > div{min-height:100px;}
 }
 </style>
 <script src="./support.js"></script>
