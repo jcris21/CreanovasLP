@@ -33,10 +33,89 @@ window.__resources = {
 <link rel="preload" as="fetch" crossorigin href="./rocket-piece.js">
 <!-- Paint the brand background immediately: the page body is rendered by JS, so without this
      the visitor sees white until the runtime finishes. Matches the root div's gradient. -->
-<style>html,body{background:#150F2E;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Non-render-blocking Google Fonts load (the standard loadCSS/"preload swap" pattern):
+     the stylesheet downloads with low priority and in parallel instead of blocking the
+     first paint, then "media=print" + onload flips it to "all" once it's ready. The
+     fonts.css itself already requests display=swap, so text shows immediately in a
+     fallback font and swaps to the real one when it arrives either way; <noscript>
+     keeps this working with JS disabled. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
+<style>
+/* Static first-paint shell (see #cn-static-shell in <body>). The page proper is rendered by JS,
+   so these rules must live in the real <head> (not inside <helmet>) to apply before it boots. */
+/* Metric-adjusted local fallbacks (size-adjust measured against the real Baloo 2 800 / Inter latin
+   files) so text in the static shell wraps almost the same before and after the web fonts swap in. */
+@font-face{font-family:'Baloo 2 Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Helvetica Bold'),local('Liberation Sans Bold'),local('Roboto Bold');font-weight:800;size-adjust:94.7%;}
+@font-face{font-family:'Inter Fallback';src:local('Arial'),local('Helvetica'),local('Roboto'),local('Liberation Sans');size-adjust:90.2%;}
+html,body{margin:0;background:#150F2E;}
+#cn-static-shell,#cn-static-shell *{box-sizing:border-box;}
+@keyframes cnCursorPulse{0%,100%{opacity:1;}50%{opacity:.1;}}
+@media (max-width:760px){
+  #cn-static-shell .nav-link-extra{display:none !important;}
+  /* fixed height: the nav text reflows when web fonts swap in, which would shift the whole hero */
+  #cn-static-shell nav > div{padding:8px 14px !important;gap:6px !important;height:44px;}
+  #cn-static-shell .cn-nav-icon{display:none !important;}
+  #cn-static-shell .cn-nav-logo{order:2 !important;margin-left:auto !important;margin-right:0 !important;font-size:16px !important;}
+  #cn-static-shell .cn-nav-group{order:1 !important;flex-wrap:nowrap !important;gap:6px !important;}
+  #cn-static-shell .cn-nav-cta{order:2 !important;font-size:10.5px !important;padding:5px 10px !important;}
+  #cn-static-shell .cn-nav-live{order:1 !important;font-size:10px !important;padding:5px 9px !important;gap:4px !important;}
+}
+</style>
 <script src="./support.js"></script>
 </head>
 <body>
+<!-- Static first-paint shell: the real page is built client-side (support.js + React), so the hero
+     h1 only appeared after ~all of that ran (LCP 5-7 s on slow phones). This is a lightweight copy of
+     the nav brand + hero text/CTA, visible straight from the HTML. It is removed the instant the
+     runtime paints the real hero (same position/size, so no layout shift). If the runtime never
+     boots, the shell simply stays. Keep its text/styles in sync with the hero in the <x-dc> template. -->
+<div id="cn-static-shell" style="background:radial-gradient(circle at 20% -10%, #2A2158 0%, #150F2E 55%);min-height:100vh;position:relative;overflow-x:clip;font-family:'Inter','Inter Fallback',sans-serif;color:#F5F1FF;">
+  <nav style="position:sticky;top:0;z-index:100;background:rgba(21,15,46,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(60,49,104,.5);">
+      <div style="max-width:960px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:10px;">
+        <div class="cn-nav-icon" style="position:relative;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#FFC857,#FF6B6B);display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto;">🚀
+        </div>
+        <a href="#inicio" class="cn-nav-logo" style="font-family:'Baloo 2','Baloo 2 Fallback',sans-serif;font-weight:800;font-size:20px;text-decoration:none;color:#F5F1FF;margin-right:auto;">crea<span style="color:#FFC857;">novas</span></a>
+        <div class="cn-nav-group" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <a href="#resultados" class="nav-link-extra" style="font-family:'Inter','Inter Fallback',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Resultados</a>
+          <a href="#contenido" class="nav-link-extra" style="font-family:'Inter','Inter Fallback',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Programa</a>
+          <a href="#testimonios" class="nav-link-extra" style="font-family:'Inter','Inter Fallback',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Testimonios</a>
+          <a href="#faq" class="nav-link-extra" style="font-family:'Inter','Inter Fallback',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">FAQ</a>
+          <a href="#oferta" class="cn-nav-cta" style="font-family:'Baloo 2','Baloo 2 Fallback',sans-serif;font-size:13px;font-weight:700;color:#2A1A00;text-decoration:none;background:linear-gradient(135deg,#FFC857,#FFB020);padding:7px 16px;border-radius:999px;white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 4px 12px rgba(255,200,87,.25);" style-hover="transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,200,87,.55),0 0 24px rgba(255,200,87,.4);" style-active="transform:translateY(0);">Inscríbete</a>
+          <a href="https://inspire-canvas-spark.lovable.app/" target="_blank" rel="noopener" class="cn-nav-live" style="display:inline-flex;align-items:center;gap:6px;font-family:'Baloo 2','Baloo 2 Fallback',sans-serif;font-size:13px;font-weight:700;color:#5EEAD4;text-decoration:none;border:1px solid #0F766E;padding:6px 14px;border-radius:999px;white-space:nowrap;transition:background .2s ease;" style-hover="background:rgba(94,234,212,.1);"><span style="width:8px;height:8px;border-radius:50%;background:#5EEAD4;box-shadow:0 0 6px 2px rgba(94,234,212,.7),0 0 16px 5px rgba(94,234,212,.3);animation:twinkle 1.6s ease-in-out infinite;flex:0 0 auto;"></span>Ver CreaNova en Vivo</a>
+        </div>
+      </div>
+    </nav>
+  <section style="position:relative;overflow:hidden;max-width:none;margin:0;padding:0;">
+    <div style="position:relative;z-index:1;max-width:720px;margin:0 auto;padding:52px 24px 40px;text-align:center;">
+      <img src="./assets/creanovas-logo.webp" alt="CreaNovas" width="64" height="64" fetchpriority="high" style="height:64px;width:auto;margin-bottom:18px;">
+      <h1 style="font-family:'Baloo 2','Baloo 2 Fallback',sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.16;margin:0 0 18px;text-wrap:pretty;">Tu hij@ ya sabe usar tecnología. Ahora enséñale a <span style="color:#FFC857;">crear soluciones que transformen su mundo.</span><span style="display:inline-block;width:3px;height:0.9em;background:#5EEAD4;vertical-align:-0.12em;margin-left:2px;animation:cnCursorPulse 0.9s ease-in-out infinite;">&nbsp;</span></h1>
+      <p style="color:#B4A9DE;font-size:17px;line-height:1.65;max-width:600px;margin:0 auto 28px;text-wrap:pretty;">Desbloqueamos su potencial como creador de soluciones mediante habilidades de tecnoemprendimiento social&nbsp;</p>
+      <div style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(255,200,87,.14),rgba(94,234,212,.08));border:1px solid #3C3168;border-radius:16px;padding:12px 18px;margin:0 0 28px;text-align:left;max-width:480px;">
+        <span style="font-size:22px;">🏆</span>
+        <span style="font-size: 14px; line-height: 1.4; text-align: center"><strong style="font-family:'Baloo 2','Baloo 2 Fallback',sans-serif;">De la mano de una Finalista de Concurso Global de Emprendimiento tecnológico .</strong><br><span style="color: rgb(180, 169, 222);">La metodología detrás de su caso de éxito real</span></span>
+      </div>
+      <div>
+        <a href="https://pay.hotmart.com/Q108125564Y?offDiscount=OFERTA-FUNDADOR26&amp;bid=1796672107815" target="_blank" rel="noopener" style="display:inline-block;font-family:'Baloo 2','Baloo 2 Fallback',sans-serif;font-weight:700;font-size:17px;color:#2A1A00;background:linear-gradient(135deg,#FFC857,#FFB020);padding:16px 32px;border-radius:14px;text-decoration:none;box-shadow:0 10px 24px rgba(255,200,87,.25);">Quiero que mi hijo/a construya, no solo consuma →</a>
+      </div>
+      <p style="color:#8579B0;font-size:13px;margin-top:14px;">Acceso inmediato al Tópico 0 · Precio Fundador · Para hacer en familia</p>
+    </div>
+  </section>
+</div>
+<script>
+// Drop the static shell as soon as the runtime has rendered the real hero (same task as its DOM
+// insertion, i.e. before the next paint). Shell stays if the runtime never boots.
+(function(){
+  var shell = document.getElementById('cn-static-shell');
+  if (!shell) return;
+  function done(){ if (document.querySelector('#dc-root #cn-hero-h1')) { shell.remove(); mo.disconnect(); return true; } return false; }
+  var mo = new MutationObserver(done);
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
 <x-dc>
 <helmet>
 <script>
@@ -190,17 +269,6 @@ fbq('track', 'PageView');
      load time, so deferring it is safe - the browser auto-upgrades the <image-slot>
      elements already in the page once the definition lands, just slightly later. -->
 <script defer src="./image-slot.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Non-render-blocking Google Fonts load (the standard loadCSS/"preload swap" pattern):
-     the stylesheet downloads with low priority and in parallel instead of blocking the
-     first paint, then "media=print" + onload flips it to "all" once it's ready. The
-     fonts.css itself already requests display=swap, so text shows immediately in a
-     fallback font and swaps to the real one when it arrives either way; <noscript>
-     keeps this working with JS disabled. -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
 <style>
   *{box-sizing:border-box;}
   body{margin:0;}
