@@ -153,11 +153,24 @@ fbq('track', 'PageView');
      script right below it is wrapped in DOMContentLoaded (deferred scripts always run,
      in order, before that event) so it still only runs once this library is available. -->
 <script>
-// Deferred tracking loader. GTM, Contentsquare, the Meta Pixel library (fbevents.js) and the CAPI
-// param builder used to load on the critical path (~530 KB of JS on mobile). They now load 3 s
-// after window "load". fbq() calls made before that (init, PageView, InitiateCheckout) are
-// buffered by the fbq stub above and flushed by fbevents.js once it arrives, so no event is lost
-// for visitors who stay >3 s. Same for dataLayer/gtag.
+// Meta Pixel: loaded as soon as the stub above registers it, independent of the heavier
+// deferred bundle below. fbevents.js is ~12 KB and async, so it was never the reason the old
+// combined loader waited — GTM + Contentsquare (the ~530 KB) were. Decoupling this means
+// PageView (and any fbq() call fired before this, like InitiateCheckout) reaches Meta for
+// essentially every click, not just visitors who stay several seconds.
+(function(){
+  try {
+    var fb = window.__cnFbEvents;
+    if (fb && fb.t) { (fb.s && fb.s.parentNode ? fb.s.parentNode : document.head).insertBefore(fb.t, fb.s && fb.s.parentNode ? fb.s : null); }
+  } catch (e) {}
+})();
+</script>
+<script>
+// Deferred tracking loader. GTM, Contentsquare and the CAPI param builder (fbc/fbp capture for
+// server-side event match quality) are the heavy part (~500 KB of JS on mobile) and aren't
+// needed for the Pixel's base PageView, so they still load after window "load" to protect
+// PageSpeed — now 0.5 s after load (was 3 s), with a 2 s safety net (was 8 s) in case "load" is
+// held up by slow assets.
 (function(){
   var done = false;
   function addScript(src, onload){
@@ -168,10 +181,6 @@ fbq('track', 'PageView');
   }
   function loadTracking(){
     if (done) return; done = true;
-    try {
-      var fb = window.__cnFbEvents;
-      if (fb && fb.t) { (fb.s && fb.s.parentNode ? fb.s.parentNode : document.head).insertBefore(fb.t, fb.s && fb.s.parentNode ? fb.s : null); }
-    } catch (e) {}
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     addScript('https://www.googletagmanager.com/gtm.js?id=GTM-TVG9R52S');
@@ -188,10 +197,10 @@ fbq('track', 'PageView');
       } catch (e) { console.warn('Meta CAPI Parameter Builder: init failed', e); }
     });
   }
-  function schedule(){ setTimeout(loadTracking, 3000); }
+  function schedule(){ setTimeout(loadTracking, 500); }
   if (document.readyState === 'complete') schedule(); else window.addEventListener('load', schedule);
-  // Safety net: if "load" is held up by slow assets, still start tracking after 8 s.
-  setTimeout(loadTracking, 8000);
+  // Safety net: if "load" is held up by slow assets, still start tracking after 2 s.
+  setTimeout(loadTracking, 2000);
 })();
 </script>
 <!-- End Meta Conversions API Parameter Builder -->
