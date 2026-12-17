@@ -425,6 +425,11 @@ fbq('track', 'PageView');
   @media (max-width:620px){[data-wall]{columns:1;}[data-wall]>div{transform:none !important;}[data-float-deco]{display:none !important;}}
   @media (prefers-reduced-motion:reduce){[data-float-deco]{animation:none !important;}}
   @media (max-width:520px){[data-notif-wrap]{left:10px;bottom:10px;right:10px;}[data-notif-wrap]>div{max-width:none !important;}}
+  /* On mobile the sticky price/CTA bar (~58-70px tall, fixed to the bottom, z-index:90) can
+     cover this bottom-left corner. The notif cards now sit above it in stacking order
+     (z-index:95), and this clears their resting position above the bar's height too, so a
+     purchase-notification card never looks tucked behind or clipped by the bar. */
+  @media (max-width:760px){[data-notif-wrap]{bottom:calc(78px + env(safe-area-inset-bottom));}}
   @keyframes waFabPulse{0%,100%{box-shadow:0 10px 28px rgba(6,3,20,.45),0 0 0 0 rgba(37,211,102,.5);}50%{box-shadow:0 10px 28px rgba(6,3,20,.45),0 0 0 10px rgba(37,211,102,0);}}
   @media (prefers-reduced-motion:reduce){[href^="https://wa.me/"]{animation:none !important;}}
   @media (max-width:520px){[href^="https://wa.me/"]{right:14px !important;bottom:14px !important;width:52px !important;height:52px !important;}}
@@ -2369,7 +2374,7 @@ fbq('track', 'PageView');
 
     <footer style="text-align:center;padding:0 24px 32px;color:#8579B0;font-size:12px;">© 2026 CreaNova</footer>
 
-  <div data-notif-wrap="" style="position:fixed;left:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;gap:10px;pointer-events:none;">
+  <div data-notif-wrap="" style="position:fixed;left:16px;bottom:16px;z-index:95;display:flex;flex-direction:column;gap:10px;pointer-events:none;">
     <sc-for list="{{ notifs }}" as="n" hint-placeholder-count="0">
       <div style="pointer-events:auto;display:flex;align-items:center;gap:12px;background:#211A42;border:1px solid #3C3168;border-radius:14px;padding:12px 16px;box-shadow:0 16px 36px rgba(6,3,20,.5);max-width:290px;animation:notifIn .4s cubic-bezier(.22,1,.36,1);">
         <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#FFC857,#FFB020);display:flex;align-items:center;justify-content:center;font-size:17px;">{{ n.icon }}</span>
