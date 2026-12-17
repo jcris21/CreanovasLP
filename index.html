@@ -354,6 +354,13 @@ fbq('track', 'PageView');
        listed here defaults to order:0, i.e. keeps its original relative sequence, now appearing
        after the pulled-up pair. */
     .cn-content-flow{display:flex;flex-direction:column;}
+    /* Flex items default to min-width:auto, i.e. they refuse to shrink below their content's
+       intrinsic (min-content) width — unlike normal block children, which just wrap/shrink to
+       the container. Several sections have wide inner content (long headings, image grids) that
+       doesn't naturally break below ~800px, so without this they overflowed past the 390-760px
+       viewport instead of reflowing to it. Forcing min-width:0 restores ordinary block-shrinking
+       behavior for every section while keeping the `order` reshuffle below. */
+    .cn-content-flow > *{min-width:0;}
     .cn-content-flow > nav,
     .cn-content-flow > .cn-qidx,
     .cn-content-flow > #inicio,
@@ -361,6 +368,11 @@ fbq('track', 'PageView');
     .cn-content-flow > .cn-sec-cfunciona{order:-10;}
     .cn-content-flow > #testimonios,
     .cn-content-flow > #oferta{order:-9;}
+    /* The reorder above makes the "01 Resultados / 02 La ruta / … / 06 Acceso" step numbering
+       read out of sequence on mobile (06 now appears before 01-05). Rather than renumber copy
+       that's also shown, unchanged, on desktop, just hide these wayfinding badges on mobile —
+       they're decorative sequencing, not sales copy. */
+    .cn-step-badge{display:none !important;}
   }
   /* Sticky price/CTA bar: price + live coupon count + countdown, so a visitor doesn't have to
      scroll to the end of the curriculum to see the offer. Shown only between "scrolled past the
@@ -857,7 +869,7 @@ fbq('track', 'PageView');
 
     <!-- 4. RESULTADOS -->
     <section id="resultados" data-reveal="" data-nova-zone="transform" style="max-width:1080px;margin:0 auto;padding:48px 24px;">
-      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">01</span><span style="width:18px;height:1px;background:#3C3168;"></span><span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8579B0;">Resultados</span></div>
+      <div class="cn-step-badge" style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">01</span><span style="width:18px;height:1px;background:#3C3168;"></span><span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8579B0;">Resultados</span></div>
       <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(24px,4vw,32px);line-height:1.2;text-align:center;margin:0 auto 14px;max-width:700px;text-wrap:pretty;">De una idea a algo que existe <span style="color:#C4B5FD;">de verdad</span>.</h2>
       <p style="color:#B4A9DE;font-size:16px;line-height:1.65;text-align:center;max-width:640px;margin:0 auto 40px;">En el camino, cada estudiante descubre qué le importa, encuentra una idea que vale la pena y aprende a convertirla en un proyecto propio.</p>
 
@@ -936,7 +948,7 @@ fbq('track', 'PageView');
 
     <!-- 4b. RUTA -->
     <section data-reveal="" style="max-width:1100px;margin:0 auto;padding:48px 24px;">
-      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">02</span><span style="width:18px;height:1px;background:#3C3168;"></span><span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8579B0;">La ruta</span></div>
+      <div class="cn-step-badge" style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">02</span><span style="width:18px;height:1px;background:#3C3168;"></span><span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8579B0;">La ruta</span></div>
       <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:28px;text-align:center;margin:0 0 10px;text-wrap:pretty;">Ruta de nuestros emprendedores CreaNova</h2>
       <p style="color:#B4A9DE;font-size:15px;text-align:center;margin:0 auto 24px;max-width:560px;">Cinco tópicos, un viaje. Cada parada desbloquea una insignia y acerca a tu hij@ a su primer proyecto real.</p>
 
@@ -1423,7 +1435,7 @@ fbq('track', 'PageView');
 
     <!-- 5. CONTENIDO -->
     <section id="contenido" data-reveal="" style="max-width:820px;margin:0 auto;padding:48px 24px;">
-      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;flex-wrap:wrap;"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">03</span><span style="width:18px;height:1px;background:#3C3168;"></span><span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8579B0;">Contenido</span><span style="background:rgba(94,234,212,.16);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;">Disponible hoy</span></div>
+      <div class="cn-step-badge" style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;flex-wrap:wrap;"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">03</span><span style="width:18px;height:1px;background:#3C3168;"></span><span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8579B0;">Contenido</span><span style="background:rgba(94,234,212,.16);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;">Disponible hoy</span></div>
       <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:28px;text-align:center;margin:0 0 10px;">Contenido del programa</h2>
       <p style="color:#B4A9DE;font-size:15px;text-align:center;margin:0 0 24px;">5 módulos (Tópico 0 al 4) · insignias y XP en cada uno · Acceso Fundador: los incluye todos.</p>
       <div aria-hidden="true" style="position:relative;height:150px;margin:0 0 28px;">
@@ -1680,7 +1692,7 @@ fbq('track', 'PageView');
 
     <!-- 6. OBJECIONES -->
     <section data-reveal="" style="max-width:900px;margin:0 auto;padding:48px 24px;">
-      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">04</span><span style="width:18px;height:1px;background:#3C3168;"></span><span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8579B0;">Dudas</span></div>
+      <div class="cn-step-badge" style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">04</span><span style="width:18px;height:1px;background:#3C3168;"></span><span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8579B0;">Dudas</span></div>
       <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:28px;text-align:center;margin:0 0 28px;">Preguntas honestas antes de decidir</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start;">
 
@@ -1787,7 +1799,7 @@ fbq('track', 'PageView');
 
     <!-- 7b. MENTOR -->
     <section data-reveal="" data-nova-zone="mentor" style="max-width:760px;margin:0 auto;padding:0 24px 48px;">
-      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">05</span><span style="width:18px;height:1px;background:#3C3168;"></span><span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8579B0;">Acompañamiento</span></div>
+      <div class="cn-step-badge" style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">05</span><span style="width:18px;height:1px;background:#3C3168;"></span><span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8579B0;">Acompañamiento</span></div>
       <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;text-align:center;margin:0 0 28px;">¿Quienes acompañaran a tu campeon@?</h2>
       <div style="display:flex;gap:24px;align-items:center;background:#211A42;border:1px solid #3C3168;border-radius:20px;padding:28px;flex-wrap:wrap;margin-bottom:20px;">
         <img src="./assets/mentor-photo.webp" alt="Mentor CreaNova" style="width:140px;height:140px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:3px solid #FFC857;box-shadow:0 12px 26px rgba(6,3,20,.4);">
@@ -1992,7 +2004,7 @@ fbq('track', 'PageView');
 
     <!-- 8. OFERTA -->
     <section id="oferta" data-reveal="" data-nova-zone="dim" data-pricing-section="" style="max-width:760px;margin:0 auto;padding:48px 24px;">
-      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;flex-wrap:wrap;"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">06</span><span style="width:18px;height:1px;background:#3C3168;"></span><span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8579B0;">Acceso</span><span style="background:rgba(255,200,87,.16);border:1px solid #8A6A1F;color:#FFC857;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;">Fundador</span></div>
+      <div class="cn-step-badge" style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;flex-wrap:wrap;"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">06</span><span style="width:18px;height:1px;background:#3C3168;"></span><span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8579B0;">Acceso</span><span style="background:rgba(255,200,87,.16);border:1px solid #8A6A1F;color:#FFC857;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;">Fundador</span></div>
       <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;text-align:center;margin:0 0 14px;text-wrap:pretty;">CreaNova: Hijos que Crean el Futuro — Acceso Fundador</h2>
       <p style="color:#B4A9DE;font-size:15px;line-height:1.6;text-align:center;max-width:600px;margin:0 auto 32px;">Hoy tienes acceso inmediato al Tópico 0 completo. Los Tópicos 1 al 4 están en construcción y se ofrecen por separado a medida que cada uno esté disponible — como Familia Fundadora tendrás acceso prioritario y un precio preferencial cuando se liberen.</p>
 
@@ -2238,7 +2250,7 @@ fbq('track', 'PageView');
 
     <!-- 13. BLOG -->
     <section id="blog" data-reveal="" style="max-width:900px;margin:0 auto;padding:48px 24px;">
-      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;flex-wrap:wrap;"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">13</span><span style="width:18px;height:1px;background:#3C3168;"></span><span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8579B0;">Blog</span></div>
+      <div class="cn-step-badge" style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;flex-wrap:wrap;"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">13</span><span style="width:18px;height:1px;background:#3C3168;"></span><span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8579B0;">Blog</span></div>
       <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;text-align:center;margin:0 0 14px;text-wrap:pretty;">Más guías para familias en el Blog CreaNova</h2>
       <p style="color:#B4A9DE;font-size:15px;line-height:1.6;text-align:center;max-width:600px;margin:0 auto 32px;">Artículos sobre tecnoemprendimiento, crianza en la era de la IA y cómo acompañar a tu hij@ a crear, no solo a consumir.</p>
 
