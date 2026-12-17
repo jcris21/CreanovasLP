@@ -61,7 +61,8 @@ html,body{margin:0;background:#150F2E;}
   #cn-static-shell .cn-nav-icon{display:none !important;}
   #cn-static-shell .cn-nav-logo{order:2 !important;margin-left:auto !important;margin-right:0 !important;font-size:16px !important;}
   #cn-static-shell .cn-nav-group{order:1 !important;flex-wrap:nowrap !important;gap:6px !important;}
-  #cn-static-shell .cn-nav-cta{order:2 !important;font-size:10.5px !important;padding:5px 10px !important;}
+  #cn-static-shell .cn-nav-cta{display:none !important;}
+  #cn-static-shell .cn-nav-demo{display:inline-block !important;order:2 !important;font-size:10.5px !important;padding:5px 10px !important;}
   #cn-static-shell .cn-nav-live{order:1 !important;font-size:10px !important;padding:5px 9px !important;gap:4px !important;}
 }
 /* 761-799px: the real nav wraps its links onto a 2nd row once the web fonts load (60px -> 101px).
@@ -90,6 +91,7 @@ html,body{margin:0;background:#150F2E;}
           <a href="#testimonios" class="nav-link-extra" style="font-family:'Inter','Inter Fallback',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Testimonios</a>
           <a href="#faq" class="nav-link-extra" style="font-family:'Inter','Inter Fallback',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">FAQ</a>
           <a href="#oferta" class="cn-nav-cta" style="font-family:'Baloo 2','Baloo 2 Fallback',sans-serif;font-size:13px;font-weight:700;color:#2A1A00;text-decoration:none;background:linear-gradient(135deg,#FFC857,#FFB020);padding:7px 16px;border-radius:999px;white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 4px 12px rgba(255,200,87,.25);" style-hover="transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,200,87,.55),0 0 24px rgba(255,200,87,.4);" style-active="transform:translateY(0);">Inscríbete</a>
+          <a href="https://vimeo.com/1248592652" target="_blank" rel="noopener" class="cn-nav-demo" style="display:none;font-family:'Baloo 2','Baloo 2 Fallback',sans-serif;font-size:13px;font-weight:700;color:#2A1A00;text-decoration:none;background:linear-gradient(135deg,#FFC857,#FFB020);padding:7px 16px;border-radius:999px;white-space:nowrap;">▶ Ver demo gratis</a>
           <a href="https://inspire-canvas-spark.lovable.app/" target="_blank" rel="noopener" class="cn-nav-live" style="display:inline-flex;align-items:center;gap:6px;font-family:'Baloo 2','Baloo 2 Fallback',sans-serif;font-size:13px;font-weight:700;color:#5EEAD4;text-decoration:none;border:1px solid #0F766E;padding:6px 14px;border-radius:999px;white-space:nowrap;transition:background .2s ease;" style-hover="background:rgba(94,234,212,.1);"><span style="width:8px;height:8px;border-radius:50%;background:#5EEAD4;box-shadow:0 0 6px 2px rgba(94,234,212,.7),0 0 16px 5px rgba(94,234,212,.3);animation:twinkle 1.6s ease-in-out infinite;flex:0 0 auto;"></span>Ver CreaNova en Vivo</a>
         </div>
       </div>
@@ -121,6 +123,19 @@ html,body{margin:0;background:#150F2E;}
   mo.observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
+<!-- Sticky mobile price/CTA bar: plain static markup (no x-dc bindings needed — it's just a
+     price, a live-read coupon count, a countdown and a link) so it is present from first paint
+     and untouched by the template compiler. _initStickyBar() in the component class wires its
+     visibility + countdown once the runtime boots. Hidden on desktop via CSS, see cn-sticky-bar
+     rules above. -->
+<div id="cn-sticky-bar" class="cn-sticky-bar" aria-hidden="true">
+  <div class="cn-sticky-bar-info">
+    <span class="cn-sticky-bar-price">$30 USD</span>
+    <span class="cn-sticky-bar-coupons"><span data-sticky-coupons>27</span> cupones Fundador disponibles</span>
+    <span class="cn-sticky-bar-timer" data-sticky-timer>00:00:00</span>
+  </div>
+  <a href="https://pay.hotmart.com/Q108125564Y?offDiscount=OFERTA-FUNDADOR26&amp;bid=1796672107815" target="_blank" rel="noopener" class="cn-sticky-bar-cta">🛒 Acceso</a>
+</div>
 <x-dc>
 <helmet>
 <script>
@@ -324,8 +339,42 @@ fbq('track', 'PageView');
     .cn-nav-icon{display:none !important;}
     .cn-nav-logo{order:2 !important;margin-left:auto !important;margin-right:0 !important;font-size:16px !important;}
     .cn-nav-group{order:1 !important;flex-wrap:nowrap !important;gap:6px !important;}
-    .cn-nav-cta{order:2 !important;font-size:10.5px !important;padding:5px 10px !important;}
+    /* Mobile banner swaps "Inscríbete" for a duplicate "Ver demo gratis" CTA: letting a visitor
+       preview the class free, right from the nav, converts better than asking for a purchase
+       decision before they've seen a second of content. Desktop keeps "Inscríbete" unchanged. */
+    .cn-nav-cta{display:none !important;}
+    .cn-nav-demo{display:inline-block !important;order:2 !important;font-size:10.5px !important;padding:5px 10px !important;}
     .cn-nav-live{order:1 !important;font-size:10px !important;padding:5px 9px !important;gap:4px !important;}
+  }
+  @media (max-width:760px){
+    /* Mobile reorder: pull Testimonios + Oferta up to right after "Cómo funciona", instead of
+       making visitors scroll past the full curriculum to reach social proof and price. Implemented
+       with flex order (not a physical DOM move) so desktop's original order is untouched and the
+       "Ir a sección" quick-nav / #anchors keep working off real element positions. Everything not
+       listed here defaults to order:0, i.e. keeps its original relative sequence, now appearing
+       after the pulled-up pair. */
+    .cn-content-flow{display:flex;flex-direction:column;}
+    .cn-content-flow > nav,
+    .cn-content-flow > .cn-qidx,
+    .cn-content-flow > #inicio,
+    .cn-content-flow > .cn-sec-video,
+    .cn-content-flow > .cn-sec-cfunciona{order:-10;}
+    .cn-content-flow > #testimonios,
+    .cn-content-flow > #oferta{order:-9;}
+  }
+  /* Sticky price/CTA bar: price + live coupon count + countdown, so a visitor doesn't have to
+     scroll to the end of the curriculum to see the offer. Shown only between "scrolled past the
+     hero" and "the real #oferta section is in view" — see _initStickyBar(). Desktop never shows
+     it (no scarcity bar crowding a page that already puts the offer a normal scroll away). */
+  .cn-sticky-bar{display:none;}
+  @media (max-width:760px){
+    .cn-sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;align-items:center;justify-content:space-between;gap:10px;background:rgba(21,15,46,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #3C3168;padding:9px 14px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(6,3,20,.35);}
+    .cn-sticky-bar.is-visible{display:flex;}
+    .cn-sticky-bar-info{display:flex;flex-direction:column;gap:1px;min-width:0;}
+    .cn-sticky-bar-price{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:16px;color:#FFC857;line-height:1.15;}
+    .cn-sticky-bar-coupons{font-size:10px;color:#C9BEE8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw;}
+    .cn-sticky-bar-timer{font-size:10.5px;color:#5EEAD4;font-variant-numeric:tabular-nums;}
+    .cn-sticky-bar-cta{flex:0 0 auto;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:13.5px;color:#2A1A00;text-decoration:none;background:linear-gradient(135deg,#FFC857,#FFB020);padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px rgba(255,200,87,.3);}
   }
   @media (max-width:640px){
     .lesson-row{grid-template-columns:1fr !important;}
@@ -429,6 +478,32 @@ fbq('track', 'PageView');
   }
   @media (prefers-reduced-motion:reduce){
     .sv-clip,.sv-panel{transition:none !important;}
+  }
+  @media (max-width:760px){
+    /* The "7 momentos" story is already told in full in section 4c (sv-sticky/sv-mobile), right
+       after "La ruta". This condensed recap card restates the same claim with a static image — on
+       mobile, where screen space is scarce, that's pure repetition, so we drop just this one card.
+       Desktop keeps it (it reads as a quick visual anchor alongside Comunidad/Gamificación there). */
+    [data-swap-card="0"]{display:none !important;}
+  }
+  /* Curricular accordion: the T1-T4 "en construcción" modules are reference info, not what closes
+     the sale (the FAQ right below already answers "¿cuándo se liberan?"). Collapsed by default is
+     the native <details> behavior (no `open` attribute in the markup), which we only want on
+     mobile — desktop keeps showing all four modules open, exactly as before this change. */
+  details.cn-curricular-accordion{border-top:1px dashed #3C3168;padding-top:14px;margin-top:2px;}
+  .cn-curricular-accordion-summary{list-style:none;cursor:pointer;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:13.5px;color:#5EEAD4;padding:6px 2px;}
+  .cn-curricular-accordion-summary::-webkit-details-marker{display:none;}
+  .cn-curricular-accordion-summary::after{content:" ▾";}
+  details.cn-curricular-accordion[open] > .cn-curricular-accordion-summary::after{content:" ▴";}
+  @media (min-width:761px){
+    /* Desktop: ignore the collapse entirely, same four cards visible as before this change.
+       Chromium hides closed-<details> content via the internal ::details-content box (not a
+       plain `display` on the light-DOM children), so that's the pseudo-element we have to
+       override — a child-selector display override alone does nothing here. */
+    .cn-curricular-accordion-summary{display:none;}
+    details.cn-curricular-accordion{border-top:none;padding-top:0;margin-top:0;}
+    details.cn-curricular-accordion::details-content{content-visibility:visible !important;overflow:visible !important;height:auto !important;}
+    details.cn-curricular-accordion > :not(summary){display:block !important;}
   }
   @media (max-width:680px){
     [data-swap]{display:flex !important;flex-direction:column;gap:14px;}
@@ -539,7 +614,7 @@ fbq('track', 'PageView');
     </sc-for>
   </div>
 
-  <div style="position:relative;z-index:1;">
+  <div class="cn-content-flow" style="position:relative;z-index:1;">
 
     <div data-nova-rail="" aria-hidden="true" style="position:fixed;top:0;bottom:0;right:30px;width:20px;z-index:30;pointer-events:none;">
       <div data-nova-trail="" style="position:absolute;left:9px;top:86px;width:2px;height:0;border-radius:2px;background:linear-gradient(180deg,rgba(255,200,87,0),rgba(255,200,87,.6));opacity:.3;"></div>
@@ -564,6 +639,7 @@ fbq('track', 'PageView');
           <a href="#testimonios" class="nav-link-extra" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">Testimonios</a>
           <a href="#faq" class="nav-link-extra" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B4A9DE;text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;" style-hover="color:#F5F1FF;background:rgba(255,255,255,.06);">FAQ</a>
           <a href="#oferta" class="cn-nav-cta" style="font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:700;color:#2A1A00;text-decoration:none;background:linear-gradient(135deg,#FFC857,#FFB020);padding:7px 16px;border-radius:999px;white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 4px 12px rgba(255,200,87,.25);" style-hover="transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,200,87,.55),0 0 24px rgba(255,200,87,.4);" style-active="transform:translateY(0);">Inscríbete</a>
+          <a href="https://vimeo.com/1248592652" onClick="{{ openL1Demo }}" class="cn-nav-demo" style="display:none;font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:700;color:#2A1A00;text-decoration:none;background:linear-gradient(135deg,#FFC857,#FFB020);padding:7px 16px;border-radius:999px;white-space:nowrap;cursor:pointer;">▶ Ver demo gratis</a>
           <a href="https://inspire-canvas-spark.lovable.app/" target="_blank" rel="noopener" class="cn-nav-live" style="display:inline-flex;align-items:center;gap:6px;font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:700;color:#5EEAD4;text-decoration:none;border:1px solid #0F766E;padding:6px 14px;border-radius:999px;white-space:nowrap;transition:background .2s ease;" style-hover="background:rgba(94,234,212,.1);"><span style="width:8px;height:8px;border-radius:50%;background:#5EEAD4;box-shadow:0 0 6px 2px rgba(94,234,212,.7),0 0 16px 5px rgba(94,234,212,.3);animation:twinkle 1.6s ease-in-out infinite;flex:0 0 auto;"></span>Ver CreaNova en Vivo</a>
         </div>
       </div>
@@ -580,10 +656,10 @@ fbq('track', 'PageView');
         <div class="cn-qidx-title">Ir a sección</div>
         <nav class="cn-qidx-list" data-cn-qidx-list>
           <button type="button" class="cn-qidx-row" data-cn-qidx-row data-target="inicio"><span class="cn-qidx-dot"></span><span class="cn-qidx-label">Inicio</span><span class="cn-qidx-tag">Viendo</span></button>
-          <button type="button" class="cn-qidx-row" data-cn-qidx-row data-target="resultados"><span class="cn-qidx-dot"></span><span class="cn-qidx-label">Resultados</span><span class="cn-qidx-tag">Viendo</span></button>
-          <button type="button" class="cn-qidx-row" data-cn-qidx-row data-target="contenido"><span class="cn-qidx-dot"></span><span class="cn-qidx-label">Programa</span><span class="cn-qidx-tag">Viendo</span></button>
           <button type="button" class="cn-qidx-row" data-cn-qidx-row data-target="testimonios"><span class="cn-qidx-dot"></span><span class="cn-qidx-label">Testimonios</span><span class="cn-qidx-tag">Viendo</span></button>
           <button type="button" class="cn-qidx-row" data-cn-qidx-row data-target="oferta"><span class="cn-qidx-dot"></span><span class="cn-qidx-label">Oferta</span><span class="cn-qidx-tag">Viendo</span></button>
+          <button type="button" class="cn-qidx-row" data-cn-qidx-row data-target="resultados"><span class="cn-qidx-dot"></span><span class="cn-qidx-label">Resultados</span><span class="cn-qidx-tag">Viendo</span></button>
+          <button type="button" class="cn-qidx-row" data-cn-qidx-row data-target="contenido"><span class="cn-qidx-dot"></span><span class="cn-qidx-label">Programa</span><span class="cn-qidx-tag">Viendo</span></button>
           <button type="button" class="cn-qidx-row" data-cn-qidx-row data-target="faq"><span class="cn-qidx-dot"></span><span class="cn-qidx-label">FAQ</span><span class="cn-qidx-tag">Viendo</span></button>
         </nav>
       </div>
@@ -671,7 +747,7 @@ fbq('track', 'PageView');
     </section>
 
     <!-- 2. VIDEO -->
-    <section data-reveal="" style="max-width:760px;margin:0 auto;padding:32px 24px;">
+    <section class="cn-sec-video" data-reveal="" style="max-width:760px;margin:0 auto;padding:32px 24px;">
       <div style="position:relative;border-radius:24px;background:#211A42;border:1px solid #3C3168;aspect-ratio:16/9;box-shadow:0 20px 50px rgba(6,3,20,.45);">
         <div style="position:absolute;inset:0;border-radius:24px;overflow:hidden;">
         <sc-if value="{{ heroVideoPlaying }}" hint-placeholder-val="{{ false }}">
@@ -690,7 +766,7 @@ fbq('track', 'PageView');
     </section>
 
     <!-- 2b. CÓMO FUNCIONA -->
-    <section data-reveal="" style="max-width:1080px;margin:0 auto;padding:40px 24px 8px;">
+    <section class="cn-sec-cfunciona" data-reveal="" style="max-width:1080px;margin:0 auto;padding:40px 24px 8px;">
       <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 26px;">
         <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFC857;">Cómo funciona</span>
         <span style="width:18px;height:1px;background:#3C3168;"></span>
@@ -1517,6 +1593,8 @@ fbq('track', 'PageView');
             <li>Un problema real identificado y expresado mediante un Problem Statement.</li>
           </ul>
         </div>
+        <details class="cn-curricular-accordion" style="display:flex;flex-direction:column;gap:14px;">
+          <summary class="cn-curricular-accordion-summary">📂 Ver Tópicos 1 al 4 — en construcción (referencia)</summary>
         <div style="background:#211A42;border:1px solid #3C3168;border-radius:18px;padding:20px;">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
             <div>
@@ -1557,8 +1635,9 @@ fbq('track', 'PageView');
           </div>
           <div style="height:6px;border-radius:3px;background:#2B2153;overflow:hidden;"><div class="bar-fill" data-reveal="" style="--tw:10%;background:#FFC857;"></div></div>
         </div>
+        </details>
       </div>
-      
+
     </section>
 
     <!-- 5b. METODOLOGÍA + COMUNIDAD -->
@@ -2454,6 +2533,66 @@ class Component extends DCLogic {
 
     this._initNova();
     this._initQuickIdx();
+    this._initStickyBar();
+
+    // The M2-M5 "en construcción" cards live inside a <details> on mobile (collapsed by
+    // default); their scroll-reveal/progress-bar elements never get measured while hidden,
+    // so re-run the same reveal check the moment a visitor opens the accordion.
+    document.querySelectorAll('.cn-curricular-accordion').forEach((acc) => {
+      acc.addEventListener('toggle', () => { if (acc.open) this._checkReveals(); });
+    });
+  }
+
+  _initStickyBar() {
+    const bar = document.getElementById('cn-sticky-bar');
+    if (!bar) return;
+    const hero = document.getElementById('inicio');
+    const oferta = document.getElementById('oferta');
+    let hero_gone = false;
+    let oferta_visible = false;
+    const sync = () => {
+      if (hero_gone && !oferta_visible) bar.classList.add('is-visible');
+      else bar.classList.remove('is-visible');
+    };
+    if (hero && 'IntersectionObserver' in window) {
+      const hero_obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { hero_gone = !entry.isIntersecting; });
+        sync();
+      }, { threshold: 0 });
+      hero_obs.observe(hero);
+    }
+    if (oferta && 'IntersectionObserver' in window) {
+      const oferta_obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { oferta_visible = entry.isIntersecting; });
+        sync();
+      }, { threshold: 0.1 });
+      oferta_obs.observe(oferta);
+    }
+
+    // Read the live coupon count straight from the offer section's own SVG counter instead of
+    // hardcoding a second number here, so the two can never drift out of sync.
+    const coupon_src = document.querySelector('#oferta svg text');
+    const coupon_dst = bar.querySelector('[data-sticky-coupons]');
+    if (coupon_src && coupon_dst) coupon_dst.textContent = coupon_src.textContent;
+
+    // Countdown to local midnight: honest and consistent with the "Precio Fundador hoy" copy,
+    // not an arbitrary fake deadline.
+    const timer_el = bar.querySelector('[data-sticky-timer]');
+    const pad = (n) => String(n).padStart(2, '0');
+    const tick = () => {
+      const now = new Date();
+      const end = new Date();
+      end.setHours(24, 0, 0, 0);
+      let diff = Math.max(0, end.getTime() - now.getTime());
+      const hrs = Math.floor(diff / 3600000);
+      diff -= hrs * 3600000;
+      const mins = Math.floor(diff / 60000);
+      diff -= mins * 60000;
+      const secs = Math.floor(diff / 1000);
+      if (timer_el) timer_el.textContent = pad(hrs) + ':' + pad(mins) + ':' + pad(secs);
+    };
+    tick();
+    this._stickyTimerId = setInterval(tick, 1000);
   }
 
   _initQuickIdx() {
