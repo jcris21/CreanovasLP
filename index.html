@@ -131,8 +131,11 @@ html,body{margin:0;background:#150F2E;}
 <div id="cn-sticky-bar" class="cn-sticky-bar" aria-hidden="true">
   <div class="cn-sticky-bar-info">
     <span class="cn-sticky-bar-price">$30 USD</span>
-    <span class="cn-sticky-bar-coupons"><span data-sticky-coupons>27</span> cupones Fundador disponibles</span>
-    <span class="cn-sticky-bar-timer" data-sticky-timer>00:00:00</span>
+    <span class="cn-sticky-bar-coupons"><span data-sticky-coupons>27</span> cupones Fundador</span>
+  </div>
+  <div class="cn-sticky-bar-timer-wrap">
+    <span class="cn-sticky-bar-timer-label">Oferta termina en</span>
+    <span class="cn-sticky-bar-timer" data-sticky-timer>04:00:00</span>
   </div>
   <a href="https://pay.hotmart.com/Q108125564Y?offDiscount=OFERTA-FUNDADOR26&amp;bid=1796672107815" target="_blank" rel="noopener" class="cn-sticky-bar-cta">🛒 Acceso</a>
 </div>
@@ -382,11 +385,16 @@ fbq('track', 'PageView');
   @media (max-width:760px){
     .cn-sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;align-items:center;justify-content:space-between;gap:10px;background:rgba(21,15,46,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #3C3168;padding:9px 14px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(6,3,20,.35);}
     .cn-sticky-bar.is-visible{display:flex;}
-    .cn-sticky-bar-info{display:flex;flex-direction:column;gap:1px;min-width:0;}
-    .cn-sticky-bar-price{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:16px;color:#FFC857;line-height:1.15;}
-    .cn-sticky-bar-coupons{font-size:10px;color:#C9BEE8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw;}
-    .cn-sticky-bar-timer{font-size:10.5px;color:#5EEAD4;font-variant-numeric:tabular-nums;}
-    .cn-sticky-bar-cta{flex:0 0 auto;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:13.5px;color:#2A1A00;text-decoration:none;background:linear-gradient(135deg,#FFC857,#FFB020);padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px rgba(255,200,87,.3);}
+    .cn-sticky-bar-info{display:flex;flex-direction:column;gap:1px;min-width:0;flex:0 1 auto;max-width:27vw;}
+    .cn-sticky-bar-price{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;color:#FFC857;line-height:1.15;white-space:nowrap;}
+    .cn-sticky-bar-coupons{font-size:9px;color:#C9BEE8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+    /* Timer is the focal point of the bar: enlarged and centered between the price/coupons
+       block and the CTA button, with its own label so the bigger number still reads clearly
+       as a countdown rather than a price. */
+    .cn-sticky-bar-timer-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1 1 auto;min-width:0;gap:1px;}
+    .cn-sticky-bar-timer-label{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:#8579B0;line-height:1;}
+    .cn-sticky-bar-timer{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:23px;line-height:1;color:#5EEAD4;font-variant-numeric:tabular-nums;white-space:nowrap;}
+    .cn-sticky-bar-cta{flex:0 0 auto;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:13px;color:#2A1A00;text-decoration:none;background:linear-gradient(135deg,#FFC857,#FFB020);padding:9px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px rgba(255,200,87,.3);}
   }
   @media (max-width:640px){
     .lesson-row{grid-template-columns:1fr !important;}
@@ -2672,15 +2680,28 @@ class Component extends DCLogic {
     const coupon_dst = bar.querySelector('[data-sticky-coupons]');
     if (coupon_src && coupon_dst) coupon_dst.textContent = coupon_src.textContent;
 
-    // Countdown to local midnight: honest and consistent with the "Precio Fundador hoy" copy,
-    // not an arbitrary fake deadline.
+    // 4-hour countdown per visitor: persisted in localStorage so a reload or a later tab
+    // doesn't restart the clock to a fresh 4h (which would look fake), but a *new* visitor
+    // (or the same one returning after the window lapsed) gets a genuine new 4h window.
     const timer_el = bar.querySelector('[data-sticky-timer]');
     const pad = (n) => String(n).padStart(2, '0');
+    const DURATION_MS = 4 * 60 * 60 * 1000;
+    const STORAGE_KEY = 'cn_offer_deadline';
+    let deadline;
+    try {
+      const stored = Number(localStorage.getItem(STORAGE_KEY));
+      deadline = (stored && stored > Date.now()) ? stored : Date.now() + DURATION_MS;
+      localStorage.setItem(STORAGE_KEY, String(deadline));
+    } catch (e) {
+      deadline = Date.now() + DURATION_MS;
+    }
     const tick = () => {
-      const now = new Date();
-      const end = new Date();
-      end.setHours(24, 0, 0, 0);
-      let diff = Math.max(0, end.getTime() - now.getTime());
+      let diff = deadline - Date.now();
+      if (diff <= 0) {
+        deadline = Date.now() + DURATION_MS;
+        try { localStorage.setItem(STORAGE_KEY, String(deadline)); } catch (e) {}
+        diff = DURATION_MS;
+      }
       const hrs = Math.floor(diff / 3600000);
       diff -= hrs * 3600000;
       const mins = Math.floor(diff / 60000);
