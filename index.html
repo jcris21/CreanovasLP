@@ -360,7 +360,7 @@ fbq('track', 'PageView');
        doesn't naturally break below ~800px, so without this they overflowed past the 390-760px
        viewport instead of reflowing to it. Forcing min-width:0 restores ordinary block-shrinking
        behavior for every section while keeping the `order` reshuffle below. */
-    .cn-content-flow > *{min-width:0;}
+    .cn-content-flow > *{min-width:0;width:100%;}
     .cn-content-flow > nav,
     .cn-content-flow > .cn-qidx,
     .cn-content-flow > #inicio,
