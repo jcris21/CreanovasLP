@@ -452,6 +452,15 @@ fbq('track', 'PageView');
   @media (max-width:760px){
     .fam-grid{grid-template-columns:1fr !important;}
     .fam-close{flex-direction:column;gap:14px;padding:26px 22px !important;}
+    /* Mobile-only shortening of "¿CreaNova encaja...?": a 2-line compact summary replaces the
+       4-bullet list (desktop keeps the full list), the "En otro momento" card is dropped (it's
+       a disqualifier, lower priority than the compatible-profile pitch on a short mobile page),
+       and this callout is dropped too — its content is recycled as a FAQ entry instead so the
+       claim survives, just lower in the page, in the format visitors expect to scan quickly. */
+    .fam-mobile-summary{display:block !important;margin-bottom:18px !important;}
+    .fam-full-list{display:none !important;}
+    .fam-card-other{display:none !important;}
+    .fam-close{display:none !important;}
   }
   @media (prefers-reduced-motion:reduce){
     .fam-item,.fam-close{opacity:1 !important;filter:none !important;transform:none !important;transition:none !important;}
@@ -480,7 +489,7 @@ fbq('track', 'PageView');
   .sv-sticky{position:sticky;top:5vh;height:86vh;z-index:1;}
   .sv-steps{position:relative;margin-top:-86vh;pointer-events:none;}
   .sv-step{height:62vh;}
-  .sv-mobile{display:none;}
+  .sv-carousel-hint,.sv-carousel{display:none;}
   .sv-clip{position:relative;flex:1 1 0;min-width:104px;background:#211A42;border:1px solid #3C3168;border-radius:12px;padding:7px;opacity:.5;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s ease,box-shadow .3s ease,opacity .3s ease;}
   .sv-clip.is-active{opacity:1;border-color:#FFC857;box-shadow:0 0 0 1px rgba(255,200,87,.35),0 10px 26px rgba(138,8,171,.45);transform:translateY(-6px) scale(1.06);}
   .sv-clip.is-active [data-clip-play]{opacity:1;transform:scale(1);}
@@ -488,7 +497,22 @@ fbq('track', 'PageView');
   .sv-panel.is-active{opacity:1;transform:translateY(0);}
   @media (max-width:860px){
     .sv-sticky,.sv-steps{display:none;}
-    .sv-mobile{display:flex;}
+    .sv-carousel-hint{display:block;}
+    /* Horizontal swipeable carousel: one card (with a little of the next peeking in) per
+       scroll-snap stop, so a thumb-swipe is all it takes to move through the 7 momentos
+       instead of a long vertical scroll. Each card is a native <details>/<summary> — the
+       summary is the compact view (image + title + attribute) and IS the visible accordion
+       button: tapping it expands the <p> description in place, no extra JS state needed
+       (same pattern already used for the curricular T1-T4 accordion above). */
+    .sv-carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none;}
+    .sv-carousel::-webkit-scrollbar{display:none;}
+    .sv-carousel-card{flex:0 0 86%;scroll-snap-align:center;background:#211A42;border:1px solid #3C3168;border-radius:18px;overflow:hidden;}
+    .sv-carousel-summary{list-style:none;cursor:pointer;}
+    .sv-carousel-summary::-webkit-details-marker{display:none;}
+    .sv-carousel-card[open] .sv-chevron{transform:rotate(180deg);background:#FFC857;color:#2A1A00;}
+  }
+  @media (max-width:860px) and (prefers-reduced-motion:reduce){
+    .sv-carousel{scroll-behavior:auto;}
   }
   @media (prefers-reduced-motion:reduce){
     .sv-clip,.sv-panel{transition:none !important;}
@@ -824,7 +848,8 @@ fbq('track', 'PageView');
         <div class="fam-card fam-card-main" style="position:relative;background:linear-gradient(165deg,rgba(138,8,171,.28),#211A42 62%);border:1px solid #8A08AB;border-radius:20px;padding:32px;box-shadow:0 0 0 1px rgba(138,8,171,.18),0 24px 56px rgba(6,3,20,.55);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease;">
           <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.07em;padding:5px 11px;border-radius:999px;margin-bottom:16px;">PERFIL COMPATIBLE</div>
           <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;color:#FFFFFF;margin:0 0 20px;">Esto es para ustedes si...</h3>
-          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px;">
+          <p class="fam-mobile-summary" style="display:none;color:#F5F1FF;font-size:15px;line-height:1.6;margin:0;">Su hijo/a (10-17) ya usa pantallas y quieren que, además de consumir, <strong style="font-weight:700;">también construya</strong> — con una formación STEAM práctica que ustedes acompañan de cerca.</p>
+          <ul class="fam-full-list" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px;">
             <li class="fam-item" style="display:flex;gap:12px;color:#F5F1FF;font-size:15.5px;line-height:1.6;transition-delay:120ms;">
               <span style="flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:rgba(94,234,212,.14);border:1px solid #0F766E;color:#5EEAD4;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px;">✓</span>
               <span>Su hijo/a tiene <strong style="font-weight: 700;">entre 10 y 17 años</strong> y pasa tiempo frente a pantallas — pero ustedes quieren que ese tiempo <strong style="font-weight: 700;">también construya algo</strong>, no solo lo consuma.</span>
@@ -844,13 +869,13 @@ fbq('track', 'PageView');
           </ul>
         </div>
 
-        <div class="fam-card" style="position:relative;background:#1B1636;border:1px solid #3C3168;border-radius:20px;padding:28px;box-shadow:0 14px 34px rgba(6,3,20,.4);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease;">
+        <div class="fam-card fam-card-other" style="position:relative;background:#1B1636;border:1px solid #3C3168;border-radius:20px;padding:28px;box-shadow:0 14px 34px rgba(6,3,20,.4);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease;">
           <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(138,8,171,.18);border:1px solid #6B21A8;color:#D8B4FE;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.07em;padding:5px 11px;border-radius:999px;margin-bottom:16px;">EN OTRO MOMENTO</div>
           <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;color:#E6DEFF;margin:0 0 18px;">Quizá no es para ustedes si...</h3>
           <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;">
             <li class="fam-item" style="display:flex;gap:11px;color:#CFC6EC;font-size:14.5px;line-height:1.6;transition-delay:260ms;">
-              
-              
+
+
             </li>
             <li class="fam-item" style="display:flex;gap:11px;color:#CFC6EC;font-size:14.5px;line-height:1.6;transition-delay:360ms;">
               <span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(138,8,171,.22);border:1px solid #6B21A8;color:#D8B4FE;display:flex;align-items:center;justify-content:center;font-size:11px;margin-top:2px;">—</span>
@@ -1236,105 +1261,155 @@ fbq('track', 'PageView');
         </div>
       </div>
 
-      <div class="sv-mobile" style="flex-direction:column;gap:14px;">
-        <div style="background:#211A42;border:1px solid #3C3168;border-radius:18px;overflow:hidden;">
-          <div style="aspect-ratio:16/10;position:relative;border-bottom:1px solid #3C3168;">
-            <image-slot id="L1m" shape="rect" radius="0" placeholder="Imagen momento 1" src="./assets/momento-1.webp"></image-slot>
-          </div>
-          <div style="padding:20px;">
-            <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
-              <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;color:#FFC857;letter-spacing:.08em;">01</span>
-              <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;color:#C4B5FD;">CONEXIÓN</span>
+      <p class="sv-carousel-hint" style="margin:0 0 10px;color:#8579B0;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;letter-spacing:.04em;">Desliza para ver los 7 momentos → · toca una tarjeta para ver el detalle</p>
+      <div class="sv-carousel">
+        <details class="sv-carousel-card">
+          <summary class="sv-carousel-summary">
+            <div style="aspect-ratio:16/10;position:relative;border-bottom:1px solid #3C3168;">
+              <image-slot id="L1m" shape="rect" radius="0" placeholder="Imagen momento 1" src="./assets/momento-1.webp"></image-slot>
             </div>
-            <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:0 0 10px;text-wrap:pretty;">Despierta su propósito</h3>
-            <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0 0 14px;">Cada lección comienza con una bienvenida y un reto conectado con situaciones o problemas que importan al estudiante. Despertamos su curiosidad y motivación para descubrir qué puede lograr.</p>
-            <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;">✦ Conecta con un propósito</div>
-          </div>
-        </div>
-        <div style="background:#211A42;border:1px solid #3C3168;border-radius:18px;overflow:hidden;">
-          <div style="aspect-ratio:16/10;position:relative;border-bottom:1px solid #3C3168;">
-            <image-slot id="L2m" shape="rect" radius="0" placeholder="Imagen momento 2" src="./assets/momento-2.webp"></image-slot>
-          </div>
-          <div style="padding:20px;">
-            <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
-              <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;color:#FFC857;letter-spacing:.08em;">02</span>
-              <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;color:#C4B5FD;">INSPIRACIÓN</span>
+            <div style="padding:16px 18px 18px;">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+                <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;color:#FFC857;letter-spacing:.08em;">01</span>
+                <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;color:#C4B5FD;">CONEXIÓN</span>
+              </div>
+              <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:0 0 10px;text-wrap:pretty;">Despierta su propósito</h3>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;">✦ Conecta con un propósito</div>
+                <span class="sv-chevron" aria-hidden="true" style="flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#2B2153;color:#C4B5FD;display:flex;align-items:center;justify-content:center;font-size:13px;transition:transform .25s ease;">▾</span>
+              </div>
             </div>
-            <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:0 0 10px;text-wrap:pretty;">Aprende de historias que inspiran</h3>
-            <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0 0 14px;">Presentamos historias y experiencias concretas de jóvenes innovadores, sus mentores y sus desafíos, para demostrar que las grandes ideas también pueden comenzar a su edad.</p>
-            <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;">✦ Cree en tu potencial</div>
+          </summary>
+          <div style="padding:0 18px 20px;">
+            <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0;">Cada lección comienza con una bienvenida y un reto conectado con situaciones o problemas que importan al estudiante. Despertamos su curiosidad y motivación para descubrir qué puede lograr.</p>
           </div>
-        </div>
-        <div style="background:#211A42;border:1px solid #3C3168;border-radius:18px;overflow:hidden;">
-          <div style="aspect-ratio:16/10;position:relative;border-bottom:1px solid #3C3168;">
-            <image-slot id="L3m" shape="rect" radius="0" placeholder="Imagen momento 3" src="./assets/momento-3.webp"></image-slot>
-          </div>
-          <div style="padding:20px;">
-            <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
-              <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;color:#FFC857;letter-spacing:.08em;">03</span>
-              <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;color:#C4B5FD;">DESCUBRIMIENTO</span>
+        </details>
+        <details class="sv-carousel-card">
+          <summary class="sv-carousel-summary">
+            <div style="aspect-ratio:16/10;position:relative;border-bottom:1px solid #3C3168;">
+              <image-slot id="L2m" shape="rect" radius="0" placeholder="Imagen momento 2" src="./assets/momento-2.webp"></image-slot>
             </div>
-            <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:0 0 10px;text-wrap:pretty;">Domina una herramienta clave</h3>
-            <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0 0 14px;">Introducimos conceptos, metodologías y herramientas prácticas que le permiten comprender el desafío y descubrir cómo convertir sus ideas en soluciones.</p>
-            <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;">✦ Explora y experimenta</div>
-          </div>
-        </div>
-        <div style="background:#211A42;border:1px solid #3C3168;border-radius:18px;overflow:hidden;">
-          <div style="aspect-ratio:16/10;position:relative;border-bottom:1px solid #3C3168;">
-            <image-slot id="L4m" shape="rect" radius="0" placeholder="Imagen momento 4" src="./assets/momento-4.webp"></image-slot>
-          </div>
-          <div style="padding:20px;">
-            <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
-              <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;color:#FFC857;letter-spacing:.08em;">04</span>
-              <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;color:#C4B5FD;">COMPRENSIÓN VISUAL</span>
+            <div style="padding:16px 18px 18px;">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+                <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;color:#FFC857;letter-spacing:.08em;">02</span>
+                <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;color:#C4B5FD;">INSPIRACIÓN</span>
+              </div>
+              <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:0 0 10px;text-wrap:pretty;">Aprende de historias que inspiran</h3>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;">✦ Cree en tu potencial</div>
+                <span class="sv-chevron" aria-hidden="true" style="flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#2B2153;color:#C4B5FD;display:flex;align-items:center;justify-content:center;font-size:13px;transition:transform .25s ease;">▾</span>
+              </div>
             </div>
-            <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:0 0 10px;text-wrap:pretty;">Aprende de forma divertida y memorable</h3>
-            <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0 0 14px;">Reforzamos los aprendizajes con animaciones protagonizadas por la tripulación CreaNovas, que resumen las ideas esenciales y hacen más cercana y entretenida cada lección.</p>
-            <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;">✦ Aprende divertido</div>
+          </summary>
+          <div style="padding:0 18px 20px;">
+            <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0;">Presentamos historias y experiencias concretas de jóvenes innovadores, sus mentores y sus desafíos, para demostrar que las grandes ideas también pueden comenzar a su edad.</p>
           </div>
-        </div>
-        <div style="background:#211A42;border:1px solid #3C3168;border-radius:18px;overflow:hidden;">
-          <div style="aspect-ratio:16/10;position:relative;border-bottom:1px solid #3C3168;">
-            <image-slot id="L5m" shape="rect" radius="0" placeholder="Imagen momento 5" src="./assets/momento-5.webp"></image-slot>
-          </div>
-          <div style="padding:20px;">
-            <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
-              <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;color:#FFC857;letter-spacing:.08em;">05</span>
-              <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;color:#C4B5FD;">CREACIÓN</span>
+        </details>
+        <details class="sv-carousel-card">
+          <summary class="sv-carousel-summary">
+            <div style="aspect-ratio:16/10;position:relative;border-bottom:1px solid #3C3168;">
+              <image-slot id="L3m" shape="rect" radius="0" placeholder="Imagen momento 3" src="./assets/momento-3.webp"></image-slot>
             </div>
-            <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:0 0 10px;text-wrap:pretty;">Transforma lo aprendido en algo propio</h3>
-            <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0 0 14px;">Aplicamos los conocimientos en un Workbook práctico para desarrollar un entregable concreto. Cada creación se conserva y conecta con las siguientes lecciones, construyendo progresivamente su emprendimiento.</p>
-            <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;">✦ Construye tu idea</div>
-          </div>
-        </div>
-        <div style="background:#211A42;border:1px solid #3C3168;border-radius:18px;overflow:hidden;">
-          <div style="aspect-ratio:16/10;position:relative;border-bottom:1px solid #3C3168;">
-            <image-slot id="L6m" shape="rect" radius="0" placeholder="Imagen momento 6" src="./assets/momento-6.webp"></image-slot>
-          </div>
-          <div style="padding:20px;">
-            <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
-              <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;color:#FFC857;letter-spacing:.08em;">06</span>
-              <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;color:#C4B5FD;">CONEXIÓN FAMILIAR</span>
+            <div style="padding:16px 18px 18px;">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+                <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;color:#FFC857;letter-spacing:.08em;">03</span>
+                <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;color:#C4B5FD;">DESCUBRIMIENTO</span>
+              </div>
+              <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:0 0 10px;text-wrap:pretty;">Domina una herramienta clave</h3>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;">✦ Explora y experimenta</div>
+                <span class="sv-chevron" aria-hidden="true" style="flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#2B2153;color:#C4B5FD;display:flex;align-items:center;justify-content:center;font-size:13px;transition:transform .25s ease;">▾</span>
+              </div>
             </div>
-            <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:0 0 10px;text-wrap:pretty;">Comparte sus logros con quienes más importan</h3>
-            <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0 0 14px;">Incorporamos momentos mágicos de reflexión y conexión entre hijos y padres. En determinadas lecciones, invitamos a padres o tutores a escuchar, hacer preguntas y ofrecer retroalimentación.</p>
-            <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;">✦ Crece junto a tu familia</div>
+          </summary>
+          <div style="padding:0 18px 20px;">
+            <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0;">Introducimos conceptos, metodologías y herramientas prácticas que le permiten comprender el desafío y descubrir cómo convertir sus ideas en soluciones.</p>
           </div>
-        </div>
-        <div style="background:#211A42;border:1px solid #3C3168;border-radius:18px;overflow:hidden;">
-          <div style="aspect-ratio:16/10;position:relative;border-bottom:1px solid #3C3168;">
-            <image-slot id="L7m" shape="rect" radius="0" placeholder="Imagen momento 7" src="./assets/momento-7.webp"></image-slot>
-          </div>
-          <div style="padding:20px;">
-            <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
-              <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;color:#FFC857;letter-spacing:.08em;">07</span>
-              <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;color:#C4B5FD;">LOGRO Y RECONOCIMIENTO</span>
+        </details>
+        <details class="sv-carousel-card">
+          <summary class="sv-carousel-summary">
+            <div style="aspect-ratio:16/10;position:relative;border-bottom:1px solid #3C3168;">
+              <image-slot id="L4m" shape="rect" radius="0" placeholder="Imagen momento 4" src="./assets/momento-4.webp"></image-slot>
             </div>
-            <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:0 0 10px;text-wrap:pretty;">Celebra cada avance y desbloquea su potencial</h3>
-            <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0 0 14px;">Cerramos cada lección recapitulando lo aprendido y reconociendo el progreso mediante puntos, insignias o logros, reforzando su motivación para afrontar el siguiente desafío.</p>
-            <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;">✦ Alcanza tu máximo potencial</div>
+            <div style="padding:16px 18px 18px;">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+                <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;color:#FFC857;letter-spacing:.08em;">04</span>
+                <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;color:#C4B5FD;">COMPRENSIÓN VISUAL</span>
+              </div>
+              <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:0 0 10px;text-wrap:pretty;">Aprende de forma divertida y memorable</h3>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;">✦ Aprende divertido</div>
+                <span class="sv-chevron" aria-hidden="true" style="flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#2B2153;color:#C4B5FD;display:flex;align-items:center;justify-content:center;font-size:13px;transition:transform .25s ease;">▾</span>
+              </div>
+            </div>
+          </summary>
+          <div style="padding:0 18px 20px;">
+            <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0;">Reforzamos los aprendizajes con animaciones protagonizadas por la tripulación CreaNovas, que resumen las ideas esenciales y hacen más cercana y entretenida cada lección.</p>
           </div>
-        </div>
+        </details>
+        <details class="sv-carousel-card">
+          <summary class="sv-carousel-summary">
+            <div style="aspect-ratio:16/10;position:relative;border-bottom:1px solid #3C3168;">
+              <image-slot id="L5m" shape="rect" radius="0" placeholder="Imagen momento 5" src="./assets/momento-5.webp"></image-slot>
+            </div>
+            <div style="padding:16px 18px 18px;">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+                <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;color:#FFC857;letter-spacing:.08em;">05</span>
+                <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;color:#C4B5FD;">CREACIÓN</span>
+              </div>
+              <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:0 0 10px;text-wrap:pretty;">Transforma lo aprendido en algo propio</h3>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;">✦ Construye tu idea</div>
+                <span class="sv-chevron" aria-hidden="true" style="flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#2B2153;color:#C4B5FD;display:flex;align-items:center;justify-content:center;font-size:13px;transition:transform .25s ease;">▾</span>
+              </div>
+            </div>
+          </summary>
+          <div style="padding:0 18px 20px;">
+            <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0;">Aplicamos los conocimientos en un Workbook práctico para desarrollar un entregable concreto. Cada creación se conserva y conecta con las siguientes lecciones, construyendo progresivamente su emprendimiento.</p>
+          </div>
+        </details>
+        <details class="sv-carousel-card">
+          <summary class="sv-carousel-summary">
+            <div style="aspect-ratio:16/10;position:relative;border-bottom:1px solid #3C3168;">
+              <image-slot id="L6m" shape="rect" radius="0" placeholder="Imagen momento 6" src="./assets/momento-6.webp"></image-slot>
+            </div>
+            <div style="padding:16px 18px 18px;">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+                <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;color:#FFC857;letter-spacing:.08em;">06</span>
+                <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;color:#C4B5FD;">CONEXIÓN FAMILIAR</span>
+              </div>
+              <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:0 0 10px;text-wrap:pretty;">Comparte sus logros con quienes más importan</h3>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;">✦ Crece junto a tu familia</div>
+                <span class="sv-chevron" aria-hidden="true" style="flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#2B2153;color:#C4B5FD;display:flex;align-items:center;justify-content:center;font-size:13px;transition:transform .25s ease;">▾</span>
+              </div>
+            </div>
+          </summary>
+          <div style="padding:0 18px 20px;">
+            <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0;">Incorporamos momentos mágicos de reflexión y conexión entre hijos y padres. En determinadas lecciones, invitamos a padres o tutores a escuchar, hacer preguntas y ofrecer retroalimentación.</p>
+          </div>
+        </details>
+        <details class="sv-carousel-card">
+          <summary class="sv-carousel-summary">
+            <div style="aspect-ratio:16/10;position:relative;border-bottom:1px solid #3C3168;">
+              <image-slot id="L7m" shape="rect" radius="0" placeholder="Imagen momento 7" src="./assets/momento-7.webp"></image-slot>
+            </div>
+            <div style="padding:16px 18px 18px;">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+                <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;color:#FFC857;letter-spacing:.08em;">07</span>
+                <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;color:#C4B5FD;">LOGRO Y RECONOCIMIENTO</span>
+              </div>
+              <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin:0 0 10px;text-wrap:pretty;">Celebra cada avance y desbloquea su potencial</h3>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(94,234,212,.12);border:1px solid #0F766E;color:#5EEAD4;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;">✦ Alcanza tu máximo potencial</div>
+                <span class="sv-chevron" aria-hidden="true" style="flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#2B2153;color:#C4B5FD;display:flex;align-items:center;justify-content:center;font-size:13px;transition:transform .25s ease;">▾</span>
+              </div>
+            </div>
+          </summary>
+          <div style="padding:0 18px 20px;">
+            <p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:0;">Cerramos cada lección recapitulando lo aprendido y reconociendo el progreso mediante puntos, insignias o logros, reforzando su motivación para afrontar el siguiente desafío.</p>
+          </div>
+        </details>
       </div>
 
       <div style="margin-top:36px;background:linear-gradient(135deg,rgba(138,8,171,.25),rgba(255,200,87,.08));border:1px solid #3C3168;border-radius:22px;padding:34px 28px;text-align:center;">
@@ -2234,6 +2309,14 @@ fbq('track', 'PageView');
           <sc-if value="{{ faq6Open }}"><p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:12px 0 0;">Sí. Puedes pagar en 3 cuotas de $10 USD sin tarifas adicionales (Meses Sin Intereses), disponible en varios países de Latinoamérica.</p></sc-if>
         </div>
 
+        <div style="background:#211A42;border:1px solid #3C3168;border-radius:16px;padding:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;" onClick="{{ toggleFaq7 }}">
+            <span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;">¿Por qué empezar a esta edad (10-17) y no esperar a que sea mayor?</span>
+            <span style="color:#8579B0;transition:transform .25s ease;transform:{{ faq7Rot }};">▾</span>
+          </div>
+          <sc-if value="{{ faq7Open }}"><p style="color:#B4A9DE;font-size:14px;line-height:1.6;margin:12px 0 0;">Cuanto antes empiezan a transformar su curiosidad en proyectos reales, más oportunidades tienen de desarrollar iniciativa, confianza y pensamiento crítico. No hace falta esperar a la universidad para empezar a construir con propósito.</p></sc-if>
+        </div>
+
       </div>
     </section>
 
@@ -2967,11 +3050,11 @@ class Component extends DCLogic {
       obj0Rot: rot(o === 0), obj1Rot: rot(o === 1), obj2Rot: rot(o === 2), obj3Rot: rot(o === 3), obj4Rot: rot(o === 4),
       toggleObj0: () => this.toggleObj(0), toggleObj1: () => this.toggleObj(1), toggleObj2: () => this.toggleObj(2),
       toggleObj3: () => this.toggleObj(3), toggleObj4: () => this.toggleObj(4),
-      faq0Open: f === 0, faq1Open: f === 1, faq2Open: f === 2, faq3Open: f === 3, faq4Open: f === 4, faq5Open: f === 5, faq6Open: f === 6,
-      faq0Rot: rot(f === 0), faq1Rot: rot(f === 1), faq2Rot: rot(f === 2), faq3Rot: rot(f === 3), faq4Rot: rot(f === 4), faq5Rot: rot(f === 5), faq6Rot: rot(f === 6),
+      faq0Open: f === 0, faq1Open: f === 1, faq2Open: f === 2, faq3Open: f === 3, faq4Open: f === 4, faq5Open: f === 5, faq6Open: f === 6, faq7Open: f === 7,
+      faq0Rot: rot(f === 0), faq1Rot: rot(f === 1), faq2Rot: rot(f === 2), faq3Rot: rot(f === 3), faq4Rot: rot(f === 4), faq5Rot: rot(f === 5), faq6Rot: rot(f === 6), faq7Rot: rot(f === 7),
       toggleFaq0: () => this.toggleFaq(0), toggleFaq1: () => this.toggleFaq(1), toggleFaq2: () => this.toggleFaq(2),
       toggleFaq3: () => this.toggleFaq(3), toggleFaq4: () => this.toggleFaq(4), toggleFaq5: () => this.toggleFaq(5),
-      toggleFaq6: () => this.toggleFaq(6)
+      toggleFaq6: () => this.toggleFaq(6), toggleFaq7: () => this.toggleFaq(7)
     };
   }
 }
