@@ -394,6 +394,8 @@ fbq('track', 'PageView');
   }
   @media (max-width:760px){
     .nb-book{grid-template-columns:1fr !important;}
+    .nb-page{min-width:0 !important;overflow-wrap:break-word !important;}
+    .nb-page h3,.nb-page p,.nb-page div{overflow-wrap:break-word !important;word-break:break-word !important;}
     .nb-rings{flex-direction:row !important;top:0 !important;bottom:auto !important;left:0 !important;right:0 !important;transform:none !important;width:auto !important;height:34px;justify-content:space-evenly;padding:0 12px !important;}
     .nb-rings span{width:15px !important;height:32px !important;transform:rotate(7deg) !important;background:linear-gradient(90deg,#FFFFFF 0%,#D8D3E4 30%,#8D86A4 62%,#6B6482 78%,#C2BCD2 100%) !important;}
     .nb-rings span span{top:7px !important;bottom:7px !important;left:4px !important;right:4px !important;background:linear-gradient(90deg,rgba(21,15,46,.6),rgba(21,15,46,.12)) !important;}
